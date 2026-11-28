@@ -31,7 +31,5 @@ show_icon_preview = False
 icon_size = 144
 text_size = 14
 label_pos = "bottom"
-# Either side of the arrow, whose centre is at x=479 on VLEAPP's background: 44 points to
-# the right of where iLEAPP, ALEAPP and RLEAPP draw theirs, so both icons sit 44 further
-# right than in their settings, (260, 290) and (610, 290).
+# Either side of the arrow, whose centre is at x=479 on the background.
 icon_locations = {appname: (304, 290), "Applications": (654, 290)}
