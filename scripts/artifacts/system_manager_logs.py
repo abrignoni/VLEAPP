@@ -78,8 +78,8 @@ __artifacts_v2__ = {
                  "figures and are not listed; each block is folded into one row, and a block "
                  "with no sample gives no row. Tested on one unit, a 2018 Ford Expedition "
                  "(SYNC Gen3), read from its export: 1,513 blocks, 1,409 of them with samples, "
-                 "111,366 samples in all, boot counts 18 to 1,822. The two tested GM GA-130 "
-                 "units have no such file. A line starts with a clock reading in angle "
+                 "111,366 samples in all, boot counts 18 to 1,822. On the two tested GM GA-130 "
+                 "units no file matched that path. A line starts with a clock reading in angle "
                  "brackets, month first. The files record no time zone, so the time is the "
                  "unit's clock reading, written out as if it were UTC with no offset applied. "
                  "A reading with the year 1970 was written before the unit's clock was set; it "
@@ -95,9 +95,9 @@ __artifacts_v2__ = {
             "adams_ford_syncgen3_iva": "2018 Ford Expedition, SYNC Gen3, Berla iVe export | "
                                        "1409 rows",
             "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, raw disk image | 0 rows, no "
-                             "sys_cpu_usage file in the image",
+                             "file matched logs/sys_cpu_usage* in the image",
             "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 0 rows, no "
-                             "sys_cpu_usage file in the extracted set",
+                             "file matched logs/sys_cpu_usage* in the extracted set",
         },
         "output_types": "standard",
         "artifact_icon": "activity",
