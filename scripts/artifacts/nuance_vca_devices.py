@@ -43,9 +43,9 @@ __artifacts_v2__ = {
                  "listed the device. It does not establish who carried it.",
         "paths": ('*/Nuance/VCA/device.sqlite*',),
         "sample_data": {
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 8 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 2 rows",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 10 rows",
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 8 rows",
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 2 rows",
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 10 rows",
         },
         "output_types": "standard",
         "artifact_icon": "bluetooth",
@@ -91,9 +91,9 @@ __artifacts_v2__ = {
             '*/Nuance/VCA/phone????????????_*.sqlite*',
         ),
         "sample_data": {
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 108 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 47 rows",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 7 rows",
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 108 rows",
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 47 rows",
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 7 rows",
         },
         "output_types": "standard",
         "artifact_icon": "book-open",
@@ -127,10 +127,10 @@ __artifacts_v2__ = {
                  "from a media source. It does not establish that the item was played.",
         "paths": ('*/Nuance/VCA/[Mm]edia[0-9]*',),
         "sample_data": {
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 2065 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 2065 rows",
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
                              "media database under Nuance/VCA",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 6915 "
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 6915 "
                              "rows",
         },
         "output_types": "standard",
@@ -159,11 +159,11 @@ __artifacts_v2__ = {
                  "artifact.",
         "paths": ('*/Nuance/VCA/[Mm]edia[0-9]*',),
         "sample_data": {
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 0 rows, the "
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 0 rows, the "
                              "media databases have no info table",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
                              "media database under Nuance/VCA",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 1 row",
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 1 row",
         },
         "output_types": "standard",
         "artifact_icon": "hard-drive",

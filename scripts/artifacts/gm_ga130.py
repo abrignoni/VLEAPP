@@ -77,7 +77,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | 0 rows, the "
                              "PhoneBook tables held no rows",
-            "xtrmp_item061": "2015 Chevrolet Malibu, GA-130, extracted file set | 1160 rows, "
+            "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 1160 rows, "
                              "741 table rows and 419 freelist rows",
         },
         "output_types": "standard",
@@ -114,7 +114,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | 0 rows, the "
                              "call tables held no rows",
-            "xtrmp_item061": "2015 Chevrolet Malibu, GA-130, extracted file set | 147 rows",
+            "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 147 rows",
         },
         "output_types": "standard",
         "artifact_icon": "phone",
@@ -149,7 +149,7 @@ __artifacts_v2__ = {
         "paths": ('*/HMI_DB/pasa_addressbook_data*.db*',),
         "sample_data": {
             "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | 437 rows",
-            "xtrmp_item061": "2015 Chevrolet Malibu, GA-130, extracted file set | 1623 rows",
+            "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 1623 rows",
         },
         "output_types": "standard",
         "artifact_icon": "users",
@@ -183,7 +183,7 @@ __artifacts_v2__ = {
         "paths": ('*/storage/bk*/mme*',),
         "sample_data": {
             "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | 378 rows",
-            "xtrmp_item061": "2015 Chevrolet Malibu, GA-130, extracted file set | 207 rows",
+            "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 207 rows",
         },
         "output_types": "standard",
         "artifact_icon": "hard-drive",
@@ -219,7 +219,7 @@ __artifacts_v2__ = {
         "paths": ('*/storage/bk*/mme*',),
         "sample_data": {
             "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | 31 rows",
-            "xtrmp_item061": "2015 Chevrolet Malibu, GA-130, extracted file set | 120 rows",
+            "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 120 rows",
         },
         "output_types": "standard",
         "artifact_icon": "music",
@@ -268,7 +268,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | "
                              "729 rows",
-            "xtrmp_item061": "2015 Chevrolet Malibu, GA-130, extracted file set | "
+            "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | "
                              "1409 rows",
         },
         "output_types": "standard",
@@ -302,7 +302,7 @@ __artifacts_v2__ = {
         "paths": ('*/HMI_DB/pasa_media_data*.db*',),
         "sample_data": {
             "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | 2356 rows",
-            "xtrmp_item061": "2015 Chevrolet Malibu, GA-130, extracted file set | 2700 rows",
+            "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 2700 rows",
         },
         "output_types": "standard",
         "artifact_icon": "music",

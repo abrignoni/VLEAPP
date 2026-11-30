@@ -95,19 +95,19 @@ __artifacts_v2__ = {
                  "enu was available to test.",
         "paths": ('*/Windows/*_ddg2p_person_name_cache.cac',),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 988 rows",
+            "xtrmp_item002_acq": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 988 rows",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2, acquisition folder | 626 rows",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 159 rows",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 609 rows",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 0 rows, no "
+            "xtrmp_item004_acq": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 159 rows",
+            "xtrmp_item008_acq": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 609 rows",
+            "xtrmp_item010_acq": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 0 rows, no "
                              "name cache file",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 0 rows, no "
+            "xtrmp_item012_acq": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 0 rows, no "
                              "name cache file",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 0 rows, no "
+            "xtrmp_item014_acq": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 0 rows, no "
                              "name cache file",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 0 rows, no "
+            "xtrmp_item065_acq": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 0 rows, no "
                              "name cache file",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 378 rows",
+            "xtrmp_item066_acq": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 378 rows",
         },
         "output_types": "standard",
         "artifact_icon": "mic",

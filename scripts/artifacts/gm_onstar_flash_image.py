@@ -90,12 +90,12 @@ __artifacts_v2__ = {
                  "generation 9 image says Yes.",
         "paths": ('*/LargeOutputFiles/image.bin',),
         "sample_data": {
-            "xtrmp_item020": "2012 Chevrolet Cruze LT, OnStar Gen9 (LG), flash image | 0 rows, "
+            "xtrmp_item020_flash": "2012 Chevrolet Cruze LT, OnStar Gen9 (LG), flash image | 0 rows, "
                              "no run of position records in the image",
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9 (LG), flash image | 30554 rows",
-            "xtrmp_item030": "2014 GMC Sierra 1500 SLE, OnStar Gen9 (LG), flash image | 0 "
+            "xtrmp_item027_flash": "2012 GMC Acadia, OnStar Gen9 (LG), flash image | 30554 rows",
+            "xtrmp_item030_flash": "2014 GMC Sierra 1500 SLE, OnStar Gen9 (LG), flash image | 0 "
                              "rows, no run of position records in the image",
-            "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9 (LG), flash image | 0 rows, no "
+            "xtrmp_item031_flash": "2011 Buick Enclave, OnStar Gen9 (LG), flash image | 0 rows, no "
                              "run of position records in the image",
             "xtrmp_item033": "2011 Cadillac CTS, OnStar Gen8 (Continental), flash image | "
                              "12580 rows",
@@ -157,12 +157,12 @@ __artifacts_v2__ = {
                  "or lost. No reported row in the tested images says Yes.",
         "paths": ('*/LargeOutputFiles/image.bin',),
         "sample_data": {
-            "xtrmp_item020": "2012 Chevrolet Cruze LT, OnStar Gen9 (LG), flash image | 0 rows, "
+            "xtrmp_item020_flash": "2012 Chevrolet Cruze LT, OnStar Gen9 (LG), flash image | 0 rows, "
                              "no destination line in the image",
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9 (LG), flash image | 38 rows",
-            "xtrmp_item030": "2014 GMC Sierra 1500 SLE, OnStar Gen9 (LG), flash image | 0 "
+            "xtrmp_item027_flash": "2012 GMC Acadia, OnStar Gen9 (LG), flash image | 38 rows",
+            "xtrmp_item030_flash": "2014 GMC Sierra 1500 SLE, OnStar Gen9 (LG), flash image | 0 "
                              "rows, no destination line in the image",
-            "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9 (LG), flash image | 0 rows, no "
+            "xtrmp_item031_flash": "2011 Buick Enclave, OnStar Gen9 (LG), flash image | 0 rows, no "
                              "destination line in the image",
             "xtrmp_item033": "2011 Cadillac CTS, OnStar Gen8 (Continental), flash image | 21 "
                              "rows",
@@ -227,12 +227,12 @@ __artifacts_v2__ = {
                  "images say Yes.",
         "paths": ('*/LargeOutputFiles/image.bin',),
         "sample_data": {
-            "xtrmp_item020": "2012 Chevrolet Cruze LT, OnStar Gen9 (LG), flash image | 0 rows, "
+            "xtrmp_item020_flash": "2012 Chevrolet Cruze LT, OnStar Gen9 (LG), flash image | 0 rows, "
                              "no guidance prompt line in the image",
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9 (LG), flash image | 362 rows",
-            "xtrmp_item030": "2014 GMC Sierra 1500 SLE, OnStar Gen9 (LG), flash image | 0 "
+            "xtrmp_item027_flash": "2012 GMC Acadia, OnStar Gen9 (LG), flash image | 362 rows",
+            "xtrmp_item030_flash": "2014 GMC Sierra 1500 SLE, OnStar Gen9 (LG), flash image | 0 "
                              "rows, no guidance prompt line in the image",
-            "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9 (LG), flash image | 0 rows, no "
+            "xtrmp_item031_flash": "2011 Buick Enclave, OnStar Gen9 (LG), flash image | 0 rows, no "
                              "guidance prompt line in the image",
             "xtrmp_item033": "2011 Cadillac CTS, OnStar Gen8 (Continental), flash image | 241 "
                              "rows",

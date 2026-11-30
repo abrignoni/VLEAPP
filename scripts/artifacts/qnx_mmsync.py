@@ -51,7 +51,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "adams_ford_syncgen3_iva": "2018 Ford Expedition, SYNC Gen3, Berla iVe export | 8 "
                                        "rows",
-            "xtrmp_item061": "2015 Chevrolet Malibu, GA-130, extracted file set | 0 rows, no "
+            "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 0 rows, no "
                              "media sync database",
             "ford_syncg4_logical": "Ford Sync 4, logical zip | 0 rows, no media sync database",
         },
@@ -90,7 +90,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "adams_ford_syncgen3_iva": "2018 Ford Expedition, SYNC Gen3, Berla iVe export | "
                                        "43064 rows",
-            "xtrmp_item061": "2015 Chevrolet Malibu, GA-130, extracted file set | 0 rows, no "
+            "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 0 rows, no "
                              "media sync database",
             "ford_syncg4_logical": "Ford Sync 4, logical zip | 0 rows, no media sync database",
         },
@@ -126,7 +126,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "adams_ford_syncgen3_iva": "2018 Ford Expedition, SYNC Gen3, Berla iVe export | "
                                        "281 rows",
-            "xtrmp_item061": "2015 Chevrolet Malibu, GA-130, extracted file set | 0 rows, no "
+            "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 0 rows, no "
                              "media sync database",
             "ford_syncg4_logical": "Ford Sync 4, logical zip | 0 rows, no media sync database",
         },

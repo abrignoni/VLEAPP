@@ -58,7 +58,7 @@ __artifacts_v2__ = {
         ),
         "sample_data": {
             "xtrmp_item021": "2014 Chevrolet Silverado 1500, HMI 2.0 | 3 rows",
-            "xtrmp_item022": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 1 "
+            "xtrmp_item022_files": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 1 "
                              "row",
             "xtrmp_item023": "2016 GMC Sierra 1500 SLE, HMI 2.5 | 6 rows",
             "xtrmp_item120": "2018 Chevy Camaro SS, HMI 2.5 | 2 rows",
@@ -109,7 +109,7 @@ __artifacts_v2__ = {
         ),
         "sample_data": {
             "xtrmp_item021": "2014 Chevrolet Silverado 1500, HMI 2.0 | 1397 rows",
-            "xtrmp_item022": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 459 "
+            "xtrmp_item022_files": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 459 "
                              "rows",
             "xtrmp_item023": "2016 GMC Sierra 1500 SLE, HMI 2.5 | 963 rows",
             "xtrmp_item120": "2018 Chevy Camaro SS, HMI 2.5 | 1384 rows",
@@ -161,7 +161,7 @@ __artifacts_v2__ = {
         ),
         "sample_data": {
             "xtrmp_item021": "2014 Chevrolet Silverado 1500, HMI 2.0 | 50 rows",
-            "xtrmp_item022": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 135 "
+            "xtrmp_item022_files": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 135 "
                              "rows",
             "xtrmp_item023": "2016 GMC Sierra 1500 SLE, HMI 2.5 | 50 rows",
             "xtrmp_item120": "2018 Chevy Camaro SS, HMI 2.5 | 63 rows",
@@ -211,7 +211,7 @@ __artifacts_v2__ = {
         "paths": ('*/media/db/MyMedia.db*',),
         "sample_data": {
             "xtrmp_item021": "2014 Chevrolet Silverado 1500, HMI 2.0 | 5 rows",
-            "xtrmp_item022": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 28 "
+            "xtrmp_item022_files": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 28 "
                              "rows",
             "xtrmp_item023": "2016 GMC Sierra 1500 SLE, HMI 2.5 | 22 rows",
             "xtrmp_item120": "2018 Chevy Camaro SS, HMI 2.5 | 14 rows",
@@ -249,7 +249,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "xtrmp_item021": "2014 Chevrolet Silverado 1500, HMI 2.0 | 0 rows, "
                              "spi/DeviceHistory.db not present",
-            "xtrmp_item022": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 7 "
+            "xtrmp_item022_files": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 7 "
                              "rows",
             "xtrmp_item023": "2016 GMC Sierra 1500 SLE, HMI 2.5 | 9 rows",
             "xtrmp_item120": "2018 Chevy Camaro SS, HMI 2.5 | 1 row",
@@ -289,7 +289,7 @@ __artifacts_v2__ = {
         "paths": ('*/navstorage/navstore.db*',),
         "sample_data": {
             "xtrmp_item021": "2014 Chevrolet Silverado 1500, HMI 2.0 | 128 rows",
-            "xtrmp_item022": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 0 "
+            "xtrmp_item022_files": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 0 "
                              "rows, navstore.db not present",
             "xtrmp_item023": "2016 GMC Sierra 1500 SLE, HMI 2.5 | 0 rows, navstore.db not "
                              "present",
@@ -325,7 +325,7 @@ __artifacts_v2__ = {
         "paths": ('*/navstorage/navstore.db*',),
         "sample_data": {
             "xtrmp_item021": "2014 Chevrolet Silverado 1500, HMI 2.0 | 9 rows",
-            "xtrmp_item022": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 0 "
+            "xtrmp_item022_files": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 0 "
                              "rows, navstore.db not present",
             "xtrmp_item023": "2016 GMC Sierra 1500 SLE, HMI 2.5 | 0 rows, navstore.db not "
                              "present",
@@ -368,7 +368,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "xtrmp_item021": "2014 Chevrolet Silverado 1500, HMI 2.0 | 0 rows, every "
                              "PredefMsgTable row had creation type 1",
-            "xtrmp_item022": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 2 "
+            "xtrmp_item022_files": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 2 "
                              "rows",
             "xtrmp_item023": "2016 GMC Sierra 1500 SLE, HMI 2.5 | 0 rows, every PredefMsgTable "
                              "row had creation type 1",
@@ -420,7 +420,7 @@ __artifacts_v2__ = {
         "paths": ('*/interactionlogger/pcm_recordings/record*.pcm*',),
         "sample_data": {
             "xtrmp_item021": "2014 Chevrolet Silverado 1500, HMI 2.0 | 10 rows",
-            "xtrmp_item022": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 10 "
+            "xtrmp_item022_files": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 10 "
                              "rows",
             "xtrmp_item023": "2016 GMC Sierra 1500 SLE, HMI 2.5 | 10 rows",
             "xtrmp_item120": "2018 Chevy Camaro SS, HMI 2.5 | 3 rows",
@@ -455,7 +455,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "xtrmp_item021": "2014 Chevrolet Silverado 1500, HMI 2.0 | 0 rows, deviceTable "
                              "held no rows",
-            "xtrmp_item022": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 0 "
+            "xtrmp_item022_files": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 0 "
                              "rows, deviceTable held no rows",
             "xtrmp_item023": "2016 GMC Sierra 1500 SLE, HMI 2.5 | 0 rows, deviceTable held no "
                              "rows",
@@ -501,7 +501,7 @@ __artifacts_v2__ = {
         ),
         "sample_data": {
             "xtrmp_item021": "2014 Chevrolet Silverado 1500, HMI 2.0 | 4 rows",
-            "xtrmp_item022": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 5 "
+            "xtrmp_item022_files": "2016 Chevrolet Silverado 1500, HMI 2.5, extracted file set | 5 "
                              "rows",
             "xtrmp_item023": "2016 GMC Sierra 1500 SLE, HMI 2.5 | 7 rows",
             "xtrmp_item120": "2018 Chevy Camaro SS, HMI 2.5 | 12 rows",

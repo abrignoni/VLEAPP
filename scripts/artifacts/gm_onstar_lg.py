@@ -68,13 +68,13 @@ __artifacts_v2__ = {
                  "xtrmp_item031 4 rows against 4.",
         "paths": ('*/sysinfo/BT.dat*', '*/$Deleted/*/BT.dat.deleted-*'),
         "sample_data": {
-            "xtrmp_item020": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 4 "
+            "xtrmp_item020_files": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 4 "
                              "rows",
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9, extracted file set | 4 rows",
-            "xtrmp_item030": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item027_files": "2012 GMC Acadia, OnStar Gen9, extracted file set | 4 rows",
+            "xtrmp_item030_files": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
                              "rows, BT.dat held no occupied slot",
-            "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9, extracted file set | 4 rows",
-            "xtrmp_item081": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 0 rows, "
+            "xtrmp_item031_files": "2011 Buick Enclave, OnStar Gen9, extracted file set | 4 rows",
+            "xtrmp_item081_files": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 0 rows, "
                              "no BT.dat on generation 10",
             "xtrmp_item115": "2017 Buick Encore, OnStar Gen10 | 0 rows, no BT.dat on "
                              "generation 10",
@@ -120,14 +120,14 @@ __artifacts_v2__ = {
         "paths": ('*/var/BTfeature/phone*.pb*', '*/BTpb/phone*.pb*',
                   '*/$Deleted/*/phone*.pb.deleted-*'),
         "sample_data": {
-            "xtrmp_item020": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 244 "
+            "xtrmp_item020_files": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 244 "
                              "rows",
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9, extracted file set | 1119 rows",
-            "xtrmp_item030": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item027_files": "2012 GMC Acadia, OnStar Gen9, extracted file set | 1119 rows",
+            "xtrmp_item030_files": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
                              "rows, no phoneNN.pb file in the extracted set",
-            "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, no "
+            "xtrmp_item031_files": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, no "
                              "phoneNN.pb file in the extracted set",
-            "xtrmp_item081": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 0 rows, "
+            "xtrmp_item081_files": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 0 rows, "
                              "no phoneNN.pb file in the extracted set",
             "xtrmp_item115": "2017 Buick Encore, OnStar Gen10 | 0 rows, no phoneNN.pb file in "
                              "the extracted set",
@@ -217,15 +217,15 @@ __artifacts_v2__ = {
         "paths": ('*/sysinfo/*.dat*', '*/DiskImages/NORimage.bin',
                   '*/$Deleted/*/*.dat.deleted-*'),
         "sample_data": {
-            "xtrmp_item020": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item020_files": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 0 "
                              "rows, no gps.dat on generation 9",
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9, extracted file set | 0 rows, no "
+            "xtrmp_item027_files": "2012 GMC Acadia, OnStar Gen9, extracted file set | 0 rows, no "
                              "gps.dat on generation 9",
-            "xtrmp_item030": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item030_files": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
                              "rows, no gps.dat on generation 9",
-            "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, no "
+            "xtrmp_item031_files": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, no "
                              "gps.dat on generation 9",
-            "xtrmp_item081": "2016 Chevrolet Cruze, OnStar Gen10, acquisition folder with "
+            "xtrmp_item081_acq": "2016 Chevrolet Cruze, OnStar Gen10, acquisition folder with "
                              "flash image | 1141 rows",
             "xtrmp_item115": "2017 Buick Encore, OnStar Gen10 | 541 rows",
         },
@@ -279,13 +279,13 @@ __artifacts_v2__ = {
                  "set not among them.",
         "paths": ('*/log/poweroff.log*', '*/$Deleted/*/poweroff.log.deleted-*'),
         "sample_data": {
-            "xtrmp_item020": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 6 "
+            "xtrmp_item020_files": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 6 "
                              "rows",
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9, extracted file set | 5 rows",
-            "xtrmp_item030": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 6 "
+            "xtrmp_item027_files": "2012 GMC Acadia, OnStar Gen9, extracted file set | 5 rows",
+            "xtrmp_item030_files": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 6 "
                              "rows",
-            "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9, extracted file set | 13 rows",
-            "xtrmp_item081": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 113 "
+            "xtrmp_item031_files": "2011 Buick Enclave, OnStar Gen9, extracted file set | 13 rows",
+            "xtrmp_item081_files": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 113 "
                              "rows",
             "xtrmp_item115": "2017 Buick Encore, OnStar Gen10 | 185 rows",
         },
@@ -343,15 +343,15 @@ __artifacts_v2__ = {
         "paths": ('*/sysinfo/*.dat*', '*/DiskImages/NORimage.bin',
                   '*/$Deleted/*/*.dat.deleted-*'),
         "sample_data": {
-            "xtrmp_item020": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item020_files": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 0 "
                              "rows, generation 9 files are not in the text format",
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9, extracted file set | 0 rows, "
+            "xtrmp_item027_files": "2012 GMC Acadia, OnStar Gen9, extracted file set | 0 rows, "
                              "generation 9 files are not in the text format",
-            "xtrmp_item030": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item030_files": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
                              "rows, generation 9 files are not in the text format",
-            "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, "
+            "xtrmp_item031_files": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, "
                              "generation 9 files are not in the text format",
-            "xtrmp_item081": "2016 Chevrolet Cruze, OnStar Gen10, acquisition folder with "
+            "xtrmp_item081_acq": "2016 Chevrolet Cruze, OnStar Gen10, acquisition folder with "
                              "flash image | 15 rows",
             "xtrmp_item115": "2017 Buick Encore, OnStar Gen10 | 35 rows",
         },
@@ -405,14 +405,14 @@ __artifacts_v2__ = {
                  "among them.",
         "paths": ('*/storage/gps*', '*/$Deleted/*/gps.deleted-*'),
         "sample_data": {
-            "xtrmp_item020": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item020_files": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 0 "
                              "rows, obn/storage/gps was zero bytes",
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9, extracted file set | 12800 rows",
-            "xtrmp_item030": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item027_files": "2012 GMC Acadia, OnStar Gen9, extracted file set | 12800 rows",
+            "xtrmp_item030_files": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
                              "rows, obn/storage/gps was zero bytes",
-            "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, "
+            "xtrmp_item031_files": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, "
                              "obn/storage/gps was zero bytes",
-            "xtrmp_item081": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 0 rows, "
+            "xtrmp_item081_files": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 0 rows, "
                              "obn/storage/gps was zero bytes",
             "xtrmp_item115": "2017 Buick Encore, OnStar Gen10 | 0 rows, obn/storage/gps was "
                              "zero bytes",
@@ -537,14 +537,14 @@ __artifacts_v2__ = {
                  "file set not among them.",
         "paths": ('*/storage/flight*', '*/$Deleted/*/flight.deleted-*'),
         "sample_data": {
-            "xtrmp_item020": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item020_files": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 0 "
                              "rows, obn/storage/flight was zero bytes",
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9, extracted file set | 26 rows",
-            "xtrmp_item030": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item027_files": "2012 GMC Acadia, OnStar Gen9, extracted file set | 26 rows",
+            "xtrmp_item030_files": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
                              "rows, obn/storage/flight was zero bytes",
-            "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, "
+            "xtrmp_item031_files": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, "
                              "obn/storage/flight was zero bytes",
-            "xtrmp_item081": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 0 rows, "
+            "xtrmp_item081_files": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 0 rows, "
                              "obn/storage/flight was zero bytes",
             "xtrmp_item115": "2017 Buick Encore, OnStar Gen10 | 0 rows, obn/storage/flight was "
                              "zero bytes",
@@ -593,14 +593,14 @@ __artifacts_v2__ = {
                  "file set and 0 of the file set not among them.",
         "paths": ('*/storage/flight*', '*/$Deleted/*/flight.deleted-*'),
         "sample_data": {
-            "xtrmp_item020": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item020_files": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 0 "
                              "rows, obn/storage/flight was zero bytes",
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9, extracted file set | 226 rows",
-            "xtrmp_item030": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item027_files": "2012 GMC Acadia, OnStar Gen9, extracted file set | 226 rows",
+            "xtrmp_item030_files": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
                              "rows, obn/storage/flight was zero bytes",
-            "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, "
+            "xtrmp_item031_files": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, "
                              "obn/storage/flight was zero bytes",
-            "xtrmp_item081": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 0 rows, "
+            "xtrmp_item081_files": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 0 rows, "
                              "obn/storage/flight was zero bytes",
             "xtrmp_item115": "2017 Buick Encore, OnStar Gen10 | 0 rows, obn/storage/flight was "
                              "zero bytes",
@@ -645,7 +645,7 @@ __artifacts_v2__ = {
                  "prompt was played or that the road was driven.",
         "paths": ('*/storage/flight*', '*/$Deleted/*/flight.deleted-*'),
         "sample_data": {
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9, extracted file set | 530 rows",
+            "xtrmp_item027_files": "2012 GMC Acadia, OnStar Gen9, extracted file set | 530 rows",
         },
         "output_types": "standard",
         "artifact_icon": "list",
@@ -691,14 +691,14 @@ __artifacts_v2__ = {
                  "xtrmp_item027 10 rows against 10.",
         "paths": ('*/sysinfo/phone.dat*', '*/$Deleted/*/phone.dat.deleted-*'),
         "sample_data": {
-            "xtrmp_item020": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 2 "
+            "xtrmp_item020_files": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 2 "
                              "rows",
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9, extracted file set | 10 rows",
-            "xtrmp_item030": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item027_files": "2012 GMC Acadia, OnStar Gen9, extracted file set | 10 rows",
+            "xtrmp_item030_files": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
                              "rows, phone.dat has a different size, not read",
-            "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, "
+            "xtrmp_item031_files": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, "
                              "phone.dat has a different version tag, not read",
-            "xtrmp_item081": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 0 rows, "
+            "xtrmp_item081_files": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 0 rows, "
                              "phone.dat is the generation 10 text format",
             "xtrmp_item115": "2017 Buick Encore, OnStar Gen10 | 0 rows, phone.dat is the "
                              "generation 10 text format",
@@ -750,7 +750,7 @@ __artifacts_v2__ = {
         "paths": ('*/dtc.dat*', '*/DiskImages/NORimage.bin',
                   '*/$Deleted/*/dtc.dat.deleted-*'),
         "sample_data": {
-            "xtrmp_item081": "2016 Chevrolet Cruze, OnStar Gen10, acquisition folder with "
+            "xtrmp_item081_acq": "2016 Chevrolet Cruze, OnStar Gen10, acquisition folder with "
                              "flash image | 41 rows",
             "xtrmp_item115": "2017 Buick Encore, OnStar Gen10 | 42 rows",
         },
@@ -808,13 +808,13 @@ __artifacts_v2__ = {
             '*/rr_db.dat*',
         ),
         "sample_data": {
-            "xtrmp_item020": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 6 "
+            "xtrmp_item020_files": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 6 "
                              "rows",
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9, extracted file set | 6 rows",
-            "xtrmp_item030": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 6 "
+            "xtrmp_item027_files": "2012 GMC Acadia, OnStar Gen9, extracted file set | 6 rows",
+            "xtrmp_item030_files": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 6 "
                              "rows",
-            "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9, extracted file set | 6 rows",
-            "xtrmp_item081": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 7 rows",
+            "xtrmp_item031_files": "2011 Buick Enclave, OnStar Gen9, extracted file set | 6 rows",
+            "xtrmp_item081_files": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 7 rows",
             "xtrmp_item115": "2017 Buick Encore, OnStar Gen10 | 9 rows",
         },
         "output_types": "standard",
@@ -867,12 +867,12 @@ __artifacts_v2__ = {
         "paths": ('*/obn/storage/ViamotoRoute.mem*', '*/route/ViamotoRoute.mem*',
                   '*/$Deleted/*/ViamotoRoute.mem.deleted-*'),
         "sample_data": {
-            "xtrmp_item020": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item020_files": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 0 "
                              "rows, no ViamotoRoute.mem in the extracted set",
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9, extracted file set | 11 rows",
-            "xtrmp_item030": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item027_files": "2012 GMC Acadia, OnStar Gen9, extracted file set | 11 rows",
+            "xtrmp_item030_files": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
                              "rows, no ViamotoRoute.mem in the extracted set",
-            "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, no "
+            "xtrmp_item031_files": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, no "
                              "ViamotoRoute.mem in the extracted set",
         },
         "output_types": "standard",
@@ -928,12 +928,12 @@ __artifacts_v2__ = {
         "paths": ('*/obn/storage/ViamotoRoute.mem*', '*/route/ViamotoRoute.mem*',
                   '*/$Deleted/*/ViamotoRoute.mem.deleted-*'),
         "sample_data": {
-            "xtrmp_item020": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item020_files": "2012 Chevrolet Cruze LT, OnStar Gen9, extracted file set | 0 "
                              "rows, no ViamotoRoute.mem in the extracted set",
-            "xtrmp_item027": "2012 GMC Acadia, OnStar Gen9, extracted file set | 331 rows",
-            "xtrmp_item030": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
+            "xtrmp_item027_files": "2012 GMC Acadia, OnStar Gen9, extracted file set | 331 rows",
+            "xtrmp_item030_files": "2014 GMC Sierra 1500 SLE, OnStar Gen9, extracted file set | 0 "
                              "rows, no ViamotoRoute.mem in the extracted set",
-            "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, no "
+            "xtrmp_item031_files": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, no "
                              "ViamotoRoute.mem in the extracted set",
         },
         "output_types": "standard",
@@ -986,7 +986,7 @@ __artifacts_v2__ = {
             "xtrmp_item031": "2011 Buick Enclave, OnStar Gen9, raw flash image | 0 rows, no "
                              "hostapd.conf in the image's listing",
             "xtrmp_item081": "2016 Chevrolet Cruze, OnStar Gen10, raw flash image | 1 row",
-            "xtrmp_item115": "2017 Buick Encore, OnStar Gen10, flash image inside the zip, run as "
+            "xtrmp_item115_raw": "2017 Buick Encore, OnStar Gen10, flash image inside the zip, run as "
                              "raw input | 1 row. The zip as input gives 0 rows",
         },
         "output_types": ["html", "tsv", "lava"],

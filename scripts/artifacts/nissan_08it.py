@@ -64,8 +64,8 @@ __artifacts_v2__ = {
                  "establish who used the handset.",
         "paths": ('*/TEL/CALLLOGS/f_*',),
         "sample_data": {
-            "xtrmp_item057": "Nissan 08IT generation 3000, extracted file set | 20 rows",
-            "xtrmp_item059": "Nissan 08IT generation 8000, extracted file set | 32 rows",
+            "xtrmp_item057_files": "Nissan 08IT generation 3000, extracted file set | 20 rows",
+            "xtrmp_item059_files": "Nissan 08IT generation 8000, extracted file set | 32 rows",
         },
         "output_types": "standard",
         "artifact_icon": "phone",
@@ -96,9 +96,9 @@ __artifacts_v2__ = {
                  "number was dialled.",
         "paths": ('*/TEL/HF_MEMORY/f_hf_memory*',),
         "sample_data": {
-            "xtrmp_item057": "Nissan 08IT generation 3000, extracted file set | 0 rows, no "
+            "xtrmp_item057_files": "Nissan 08IT generation 3000, extracted file set | 0 rows, no "
                              "HF_MEMORY folder in the extracted set",
-            "xtrmp_item059": "Nissan 08IT generation 8000, extracted file set | 270 rows",
+            "xtrmp_item059_files": "Nissan 08IT generation 8000, extracted file set | 270 rows",
         },
         "output_types": "standard",
         "artifact_icon": "book-open",
@@ -131,8 +131,8 @@ __artifacts_v2__ = {
                  "Backup Records artifact.",
         "paths": ('*/TEL/INFO/f_info.txt*', '*/TEL/INFO/f_phonebookinfo.txt*'),
         "sample_data": {
-            "xtrmp_item057": "Nissan 08IT generation 3000, extracted file set | 4 rows",
-            "xtrmp_item059": "Nissan 08IT generation 8000, extracted file set | 5 rows",
+            "xtrmp_item057_files": "Nissan 08IT generation 3000, extracted file set | 4 rows",
+            "xtrmp_item059_files": "Nissan 08IT generation 8000, extracted file set | 5 rows",
         },
         "output_types": "standard",
         "artifact_icon": "bluetooth",
@@ -177,9 +177,9 @@ __artifacts_v2__ = {
                  "not establish who was in it.",
         "paths": ('*/DEBUG/LOC/LOC_DS*.log*',),
         "sample_data": {
-            "xtrmp_item057": "Nissan 08IT generation 3000, extracted file set | 0 rows, no "
+            "xtrmp_item057_files": "Nissan 08IT generation 3000, extracted file set | 0 rows, no "
                              "DEBUG/LOC folder in the extracted set",
-            "xtrmp_item059": "Nissan 08IT generation 8000, extracted file set | 159085 rows",
+            "xtrmp_item059_files": "Nissan 08IT generation 8000, extracted file set | 159085 rows",
         },
         "output_types": "all",
         "artifact_icon": "navigation",
@@ -215,9 +215,9 @@ __artifacts_v2__ = {
                  "here.",
         "paths": ('*/DEBUG/LOC/LOC_DS*.log*',),
         "sample_data": {
-            "xtrmp_item057": "Nissan 08IT generation 3000, extracted file set | 0 rows, no "
+            "xtrmp_item057_files": "Nissan 08IT generation 3000, extracted file set | 0 rows, no "
                              "DEBUG/LOC folder in the extracted set",
-            "xtrmp_item059": "Nissan 08IT generation 8000, extracted file set | 139 rows",
+            "xtrmp_item059_files": "Nissan 08IT generation 8000, extracted file set | 139 rows",
         },
         "output_types": "standard",
         "artifact_icon": "list",
@@ -249,9 +249,9 @@ __artifacts_v2__ = {
                  "a file of that name. It does not establish that the file was played.",
         "paths": ('*/USBA/file.lst*', '*/USBV/file.lst*', '*/DATACD/file.lst*'),
         "sample_data": {
-            "xtrmp_item057": "Nissan 08IT generation 3000, extracted file set | 0 rows, no "
+            "xtrmp_item057_files": "Nissan 08IT generation 3000, extracted file set | 0 rows, no "
                              "file.lst in the extracted set",
-            "xtrmp_item059": "Nissan 08IT generation 8000, extracted file set | 869 rows",
+            "xtrmp_item059_files": "Nissan 08IT generation 8000, extracted file set | 869 rows",
         },
         "output_types": "standard",
         "artifact_icon": "music",
@@ -289,8 +289,8 @@ __artifacts_v2__ = {
                  "not in the extracted set.",
         "paths": ('*/USER/CLIB/cl.dtb*',),
         "sample_data": {
-            "xtrmp_item057": "Nissan 08IT generation 3000, extracted file set | 136 rows",
-            "xtrmp_item059": "Nissan 08IT generation 8000, extracted file set | 0 rows, no "
+            "xtrmp_item057_files": "Nissan 08IT generation 3000, extracted file set | 136 rows",
+            "xtrmp_item059_files": "Nissan 08IT generation 8000, extracted file set | 0 rows, no "
                              "CLIB folder in the extracted set",
         },
         "output_types": "standard",
@@ -324,8 +324,8 @@ __artifacts_v2__ = {
                  "Dates are the unit's own clock with no zone and are shown as stored.",
         "paths": ('*/USER/CLIB/cl.dtb*',),
         "sample_data": {
-            "xtrmp_item057": "Nissan 08IT generation 3000, extracted file set | 10 rows",
-            "xtrmp_item059": "Nissan 08IT generation 8000, extracted file set | 0 rows, no "
+            "xtrmp_item057_files": "Nissan 08IT generation 3000, extracted file set | 10 rows",
+            "xtrmp_item059_files": "Nissan 08IT generation 8000, extracted file set | 0 rows, no "
                              "CLIB folder in the extracted set",
         },
         "output_types": "standard",
@@ -361,9 +361,9 @@ __artifacts_v2__ = {
                  "when the disc was in the unit or that it was played.",
         "paths": ('*/USER/CUSTOM/*.edb*',),
         "sample_data": {
-            "xtrmp_item057": "Nissan 08IT generation 3000, extracted file set | 0 rows, no "
+            "xtrmp_item057_files": "Nissan 08IT generation 3000, extracted file set | 0 rows, no "
                              "CUSTOM folder in the extracted set",
-            "xtrmp_item059": "Nissan 08IT generation 8000, extracted file set | 100 rows",
+            "xtrmp_item059_files": "Nissan 08IT generation 8000, extracted file set | 100 rows",
         },
         "output_types": "standard",
         "artifact_icon": "disc",
@@ -426,9 +426,9 @@ __artifacts_v2__ = {
                  "establish that the vehicle went there.",
         "paths": ('*/BUP/*BACKUP.CUR*', '*/BUP/*BACKUP.PRE*'),
         "sample_data": {
-            "xtrmp_item057": "Nissan 08IT generation 3000, extracted file set | 0 rows, "
+            "xtrmp_item057_files": "Nissan 08IT generation 3000, extracted file set | 0 rows, "
                              "the backup files start with OPEN and are not read",
-            "xtrmp_item059": "Nissan 08IT generation 8000, extracted file set | 32 rows",
+            "xtrmp_item059_files": "Nissan 08IT generation 8000, extracted file set | 32 rows",
         },
         "output_types": "standard",
         "artifact_icon": "map-pin",

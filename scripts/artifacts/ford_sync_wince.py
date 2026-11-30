@@ -59,17 +59,17 @@ __artifacts_v2__ = {
                  "no time attribute, and it is read the same way.",
         "paths": ('*/Windows/phonebook/CH*.xml*',),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 27 rows",
+            "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 27 rows",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2 | 34 rows",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 161 rows",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 214 rows",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 299 rows",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 59 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 68 rows",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
+            "xtrmp_item004_files": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 161 rows",
+            "xtrmp_item008_files": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 214 rows",
+            "xtrmp_item010_files": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 299 rows",
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 59 rows",
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 68 rows",
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
                              "no CH file in the extracted set",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 212 rows",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 264 rows",
+            "xtrmp_item065_files": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 212 rows",
+            "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 264 rows",
         },
         "output_types": "standard",
         "artifact_icon": "phone",
@@ -103,18 +103,18 @@ __artifacts_v2__ = {
                  "that handset. It does not establish that any number was dialled.",
         "paths": ('*/Windows/phonebook/PB*',),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 21 rows",
+            "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 21 rows",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2 | 932 rows",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 191 rows",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 80 rows",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 1828 rows",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 102 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
+            "xtrmp_item004_files": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 191 rows",
+            "xtrmp_item008_files": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 80 rows",
+            "xtrmp_item010_files": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 1828 rows",
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 102 rows",
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
                              "PB file in the extracted set",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
                              "no PB file in the extracted set",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 478 rows",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 175 rows",
+            "xtrmp_item065_files": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 478 rows",
+            "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 175 rows",
         },
         "output_types": "standard",
         "artifact_icon": "book-open",
@@ -145,22 +145,22 @@ __artifacts_v2__ = {
         "output_types": "standard",
         "artifact_icon": "book-open",
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 0 rows, no "
+            "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 0 rows, no "
                              "persistentPhonebook file in the extracted set",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2 | 158 rows",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 0 rows, no "
+            "xtrmp_item004_files": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 0 rows, no "
                              "persistentPhonebook file in the extracted set",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 0 rows, no "
+            "xtrmp_item008_files": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 0 rows, no "
                              "persistentPhonebook file in the extracted set",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 924 rows",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 0 rows, no "
+            "xtrmp_item010_files": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 924 rows",
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 0 rows, no "
                              "persistentPhonebook file in the extracted set",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
                              "persistentPhonebook file in the extracted set",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
                              "no persistentPhonebook file in the extracted set",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 432 rows",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 175 rows",
+            "xtrmp_item065_files": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 432 rows",
+            "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 175 rows",
         },
     },
     "ford_sync_wince_text_messages": {
@@ -195,21 +195,21 @@ __artifacts_v2__ = {
                  "the handset. It does not establish who read or wrote it.",
         "paths": ('*/TextMsgApp/TextMessages_*',),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 0 rows, every "
+            "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 0 rows, every "
                              "TextMessages file was empty",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2 | 0 rows, every TextMessages file "
                              "was empty",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 5 rows",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 0 rows, "
+            "xtrmp_item004_files": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 5 rows",
+            "xtrmp_item008_files": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 0 rows, "
                              "every TextMessages file was empty",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 10 rows",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 99 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
+            "xtrmp_item010_files": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 10 rows",
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 99 rows",
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
                              "TextMessages file in the extracted set",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
                              "no TextMessages file in the extracted set",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 15 rows",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 0 rows, "
+            "xtrmp_item065_files": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 15 rows",
+            "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 0 rows, "
                              "every TextMessages file was empty",
         },
         "output_types": "standard",
@@ -243,18 +243,18 @@ __artifacts_v2__ = {
                  "module cached this source. It does not establish what was played.",
         "paths": ('*/MediaCache/Source_*.dat*',),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 5 rows",
+            "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 5 rows",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2 | 5 rows",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 2 rows",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 5 rows",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 5 rows",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 5 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
+            "xtrmp_item004_files": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 2 rows",
+            "xtrmp_item008_files": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 5 rows",
+            "xtrmp_item010_files": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 5 rows",
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 5 rows",
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
                              "Source file in the extracted set",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
                              "its one Source file has a different layout and is not read",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 3 rows",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 5 rows",
+            "xtrmp_item065_files": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 3 rows",
+            "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 5 rows",
         },
         "output_types": "standard",
         "artifact_icon": "hard-drive",
@@ -294,18 +294,18 @@ __artifacts_v2__ = {
                  "units.",
         "paths": ('*/Windows/LogFiles/MsgLog*.txt*', '*/Windows/DumpFiles/*.RTL'),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 1 row",
+            "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 1 row",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2 | 5 rows",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 2 rows",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 4 rows",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 8 rows",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 4 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
+            "xtrmp_item004_files": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 2 rows",
+            "xtrmp_item008_files": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 4 rows",
+            "xtrmp_item010_files": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 8 rows",
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 4 rows",
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
                              "such lines in the log",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
                              "no MsgLog file in the extracted set",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 12 rows",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 20 rows",
+            "xtrmp_item065_files": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 12 rows",
+            "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 20 rows",
         },
         "output_types": "standard",
         "artifact_icon": "bluetooth",
@@ -338,23 +338,23 @@ __artifacts_v2__ = {
                  "tested units that carried it, it held no such line.",
         "paths": ('*/Windows/LogFiles/MsgLog*.txt*', '*/Windows/DumpFiles/*.RTL'),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 0 rows, no "
+            "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 0 rows, no "
                              "such lines in the log",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2 | 0 rows, no such lines in the log",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 0 rows, no "
+            "xtrmp_item004_files": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 0 rows, no "
                              "such lines in the log",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 0 rows, no "
+            "xtrmp_item008_files": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 0 rows, no "
                              "such lines in the log",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 0 rows, no "
+            "xtrmp_item010_files": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 0 rows, no "
                              "such lines in the log",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 40 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 40 rows",
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
                              "such lines in the log",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
                              "no MsgLog file in the extracted set",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 0 rows, "
+            "xtrmp_item065_files": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 0 rows, "
                              "no such lines in the log",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 0 rows, no "
+            "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 0 rows, no "
                              "such lines in the log",
         },
         "output_types": "standard",
@@ -415,24 +415,24 @@ __artifacts_v2__ = {
                  "tested units had one or more, 13 files in all, and none held such a line.",
         "paths": ('*/Windows/LogFiles/MsgLog*.txt*', '*/Windows/DumpFiles/*.RTL'),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 0 rows, no "
+            "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 0 rows, no "
                              "such lines in the log",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2, extracted file set | 0 rows, no"
                              " such lines in the log",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 0 rows, no"
+            "xtrmp_item004_files": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 0 rows, no"
                              " such lines in the log",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 0 rows, no"
+            "xtrmp_item008_files": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 0 rows, no"
                              " such lines in the log",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 0 rows, no"
+            "xtrmp_item010_files": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 0 rows, no"
                              " such lines in the log",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 338 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no"
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 338 rows",
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no"
                              " such lines in the log",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 "
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 "
                              "rows, no MsgLog file in the extracted set",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 0 rows,"
+            "xtrmp_item065_files": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 0 rows,"
                              " no such lines in the log",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 0 rows, no"
+            "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 0 rows, no"
                              " such lines in the log",
         },
         "output_types": "standard",
@@ -473,20 +473,20 @@ __artifacts_v2__ = {
                  "units, and the ratio held on those too.",
         "paths": ('*/Windows/LogFiles/MsgLog*.txt*', '*/Windows/DumpFiles/*.RTL'),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 0 rows, no "
+            "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 0 rows, no "
                              "such lines in the log",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2 | 2 rows",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 1 row",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 1 row",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 17 rows",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 0 rows, no "
+            "xtrmp_item004_files": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 1 row",
+            "xtrmp_item008_files": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 1 row",
+            "xtrmp_item010_files": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 17 rows",
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 0 rows, no "
                              "such lines in the log",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
                              "such lines in the log",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
                              "no MsgLog file in the extracted set",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 47 rows",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 27 rows",
+            "xtrmp_item065_files": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 47 rows",
+            "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 27 rows",
         },
         "output_types": "standard",
         "artifact_icon": "activity",
@@ -521,17 +521,17 @@ __artifacts_v2__ = {
                  "as well; on the seven tested units that carried it, it held no such line.",
         "paths": ('*/Windows/LogFiles/MsgLog*.txt*', '*/Windows/DumpFiles/*.RTL'),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 10 rows",
+            "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 10 rows",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2 | 7 rows",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 6 rows",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 4 rows",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 6 rows",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 64 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 6 rows",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
+            "xtrmp_item004_files": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 6 rows",
+            "xtrmp_item008_files": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 4 rows",
+            "xtrmp_item010_files": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 6 rows",
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 64 rows",
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 6 rows",
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
                              "no MsgLog file in the extracted set",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 8 rows",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 5 rows",
+            "xtrmp_item065_files": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 8 rows",
+            "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 5 rows",
         },
         "output_types": "standard",
         "artifact_icon": "clock",
@@ -567,20 +567,20 @@ __artifacts_v2__ = {
                  "not reported.",
         "paths": ('*/Windows/LogFiles/MsgLog*.txt*', '*/Windows/DumpFiles/*.RTL'),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 6 rows",
+            "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 6 rows",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2 | 0 rows, no such lines in the log",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 3 rows",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 1 row",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 0 rows, no "
+            "xtrmp_item004_files": "2010 Ford Escape, SYNC Gen1v2, extracted file set | 3 rows",
+            "xtrmp_item008_files": "2011 Ford Escape, SYNC Gen1v4, extracted file set | 1 row",
+            "xtrmp_item010_files": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 0 rows, no "
                              "such lines in the log",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 2 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 2 rows",
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
                              "such lines in the log",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
                              "no MsgLog file in the extracted set",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 0 rows, "
+            "xtrmp_item065_files": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 0 rows, "
                              "no such lines in the log",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 4 rows",
+            "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 4 rows",
         },
         "output_types": "standard",
         "artifact_icon": "info",

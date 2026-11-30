@@ -57,10 +57,10 @@ __artifacts_v2__ = {
                  "application.",
         "paths": ('*/syncP_Transfer/PolicyTableSnapShot_*',),
         "sample_data": {
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 0 rows, no "
+            "xtrmp_item010_files": "2013 Ford Escape, SYNC Gen1v3, extracted file set | 0 rows, no "
                              "syncP_Transfer folder",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 97 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 97 rows",
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
                              "syncP_Transfer folder",
         },
         "output_types": "standard",
