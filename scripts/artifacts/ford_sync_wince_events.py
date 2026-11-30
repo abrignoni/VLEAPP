@@ -191,17 +191,17 @@ __artifacts_v2__ = {
             '*/DiskImages/partition*.img',
         ),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 0 rows, no "
+            "xtrmp_item002_acq": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 0 rows, no "
                              "event line in the log files or the partition image",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2, acquisition folder | 4 rows",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 4 rows",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 9 rows",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 19 rows",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 40 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 1339 rows",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, acquisition folder | 886 rows",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 52 rows",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 36 rows",
+            "xtrmp_item004_acq": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 4 rows",
+            "xtrmp_item008_acq": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 9 rows",
+            "xtrmp_item010_acq": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 19 rows",
+            "xtrmp_item012_acq": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 40 rows",
+            "xtrmp_item014_acq": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 1339 rows",
+            "xtrmp_item016_acq": "2011 Ford Explorer XLT, SYNC Gen2, acquisition folder | 886 rows",
+            "xtrmp_item065_acq": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 52 rows",
+            "xtrmp_item066_acq": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 36 rows",
         },
         "output_types": "standard",
         "artifact_icon": "activity",
@@ -271,18 +271,18 @@ __artifacts_v2__ = {
             '*/DiskImages/partition*.img',
         ),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 9 rows",
+            "xtrmp_item002_acq": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 9 rows",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2, acquisition folder | 4 rows",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 20 rows",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 38 rows",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 0 rows, "
+            "xtrmp_item004_acq": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 20 rows",
+            "xtrmp_item008_acq": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 38 rows",
+            "xtrmp_item010_acq": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 0 rows, "
                              "none of these lines in the log files or the partition image",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 86 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 187 rows",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, acquisition folder | 71 "
+            "xtrmp_item012_acq": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 86 rows",
+            "xtrmp_item014_acq": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 187 rows",
+            "xtrmp_item016_acq": "2011 Ford Explorer XLT, SYNC Gen2, acquisition folder | 71 "
                              "rows",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 9 rows",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 1 row",
+            "xtrmp_item065_acq": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 9 rows",
+            "xtrmp_item066_acq": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 1 row",
         },
         "output_types": "standard",
         "artifact_icon": "link",
@@ -345,16 +345,16 @@ __artifacts_v2__ = {
             '*/DiskImages/partition*.img',
         ),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 1 row",
+            "xtrmp_item002_acq": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 1 row",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2, acquisition folder | 5 rows",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 2 rows",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 4 rows",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 4 rows",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 3 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 2 rows",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, acquisition folder | 7 rows",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 4 rows",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 7 rows",
+            "xtrmp_item004_acq": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 2 rows",
+            "xtrmp_item008_acq": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 4 rows",
+            "xtrmp_item010_acq": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 4 rows",
+            "xtrmp_item012_acq": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 3 rows",
+            "xtrmp_item014_acq": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 2 rows",
+            "xtrmp_item016_acq": "2011 Ford Explorer XLT, SYNC Gen2, acquisition folder | 7 rows",
+            "xtrmp_item065_acq": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 4 rows",
+            "xtrmp_item066_acq": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 7 rows",
         },
         "output_types": "standard",
         "artifact_icon": "bluetooth",
@@ -424,19 +424,19 @@ __artifacts_v2__ = {
             '*/DiskImages/partition*.img',
         ),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 20 rows",
+            "xtrmp_item002_acq": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 20 rows",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2, acquisition folder | 12 rows",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 3 rows",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 0 rows, no"
+            "xtrmp_item004_acq": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 3 rows",
+            "xtrmp_item008_acq": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 0 rows, no"
                              " such line in the log files or the partition image",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 0 rows, no"
+            "xtrmp_item010_acq": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 0 rows, no"
                              " such line in the log files or the partition image",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 243 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 372 rows",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, acquisition folder | 169 "
+            "xtrmp_item012_acq": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 243 rows",
+            "xtrmp_item014_acq": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 372 rows",
+            "xtrmp_item016_acq": "2011 Ford Explorer XLT, SYNC Gen2, acquisition folder | 169 "
                              "rows",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 16 rows",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 2 rows",
+            "xtrmp_item065_acq": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 16 rows",
+            "xtrmp_item066_acq": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 2 rows",
         },
         "output_types": "standard",
         "artifact_icon": "bluetooth",
@@ -512,17 +512,17 @@ __artifacts_v2__ = {
             '*/DiskImages/partition*.img',
         ),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 33 rows",
+            "xtrmp_item002_acq": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 33 rows",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2, acquisition folder | 27 rows",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 27 rows",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 32 rows",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 33 rows",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 1350 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 403 rows",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, acquisition folder | 320 "
+            "xtrmp_item004_acq": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 27 rows",
+            "xtrmp_item008_acq": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 32 rows",
+            "xtrmp_item010_acq": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 33 rows",
+            "xtrmp_item012_acq": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 1350 rows",
+            "xtrmp_item014_acq": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 403 rows",
+            "xtrmp_item016_acq": "2011 Ford Explorer XLT, SYNC Gen2, acquisition folder | 320 "
                              "rows",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 21 rows",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 33 rows",
+            "xtrmp_item065_acq": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 21 rows",
+            "xtrmp_item066_acq": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 33 rows",
         },
         "output_types": "standard",
         "artifact_icon": "power",
@@ -585,17 +585,17 @@ __artifacts_v2__ = {
             '*/DiskImages/partition*.img',
         ),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 12 rows",
+            "xtrmp_item002_acq": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 12 rows",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2, acquisition folder | 8 rows",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 6 rows",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 9 rows",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 7 rows",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 64 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 589 rows",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, acquisition folder | 365 "
+            "xtrmp_item004_acq": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 6 rows",
+            "xtrmp_item008_acq": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 9 rows",
+            "xtrmp_item010_acq": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 7 rows",
+            "xtrmp_item012_acq": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 64 rows",
+            "xtrmp_item014_acq": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 589 rows",
+            "xtrmp_item016_acq": "2011 Ford Explorer XLT, SYNC Gen2, acquisition folder | 365 "
                              "rows",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 11 rows",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 6 rows",
+            "xtrmp_item065_acq": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 11 rows",
+            "xtrmp_item066_acq": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 6 rows",
         },
         "output_types": "standard",
         "artifact_icon": "clock",
@@ -637,18 +637,18 @@ __artifacts_v2__ = {
                  "list entry at some time. It does not establish who used the handset.",
         "paths": ('*/LargeOutputFiles/image.nbo',),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, NAND image | 14 rows",
+            "xtrmp_item002_nand": "2013 Ford Edge, SYNC Gen1v2, NAND image | 14 rows",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2, NAND image | 31 rows",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, NAND image | 83 rows",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, NAND image | 138 rows",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, NAND image | 154 rows",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, NAND image | 161 rows",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, NAND image | 0 rows, image size "
+            "xtrmp_item004_nand": "2010 Ford Escape, SYNC Gen1v2, NAND image | 83 rows",
+            "xtrmp_item008_nand": "2011 Ford Escape, SYNC Gen1v4, NAND image | 138 rows",
+            "xtrmp_item010_nand": "2013 Ford Escape, SYNC Gen1v3, NAND image | 154 rows",
+            "xtrmp_item012_nand": "2019 Ford Fusion, SYNC Gen1v5, NAND image | 161 rows",
+            "xtrmp_item014_nand": "2014 Ford Edge SEL, SYNC Gen2, NAND image | 0 rows, image size "
                              "is not a whole number of 2,112-byte pages, not read",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, NAND image | 0 rows, image "
+            "xtrmp_item016_nand": "2011 Ford Explorer XLT, SYNC Gen2, NAND image | 0 rows, image "
                              "size is not a whole number of 2,112-byte pages, not read",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, NAND image | 123 rows",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, NAND image | 150 rows",
+            "xtrmp_item065_nand": "2014 Ford Escape SE, SYNC Gen1v3, NAND image | 123 rows",
+            "xtrmp_item066_nand": "2011 Ford Escape, SYNC Gen1v2, NAND image | 150 rows",
         },
         "output_types": "standard",
         "artifact_icon": "phone",
@@ -707,22 +707,22 @@ __artifacts_v2__ = {
                  "does not establish who used the handset.",
         "paths": ('*/DiskImages/partition*.img',),
         "sample_data": {
-            "xtrmp_item002": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 0 rows, "
+            "xtrmp_item002_acq": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 0 rows, "
                              "partition image is not exFAT, not searched",
             "xtrmp_item003": "2012 Ford Escape, SYNC Gen1v2 | 0 rows, not exFAT, not searched",
-            "xtrmp_item004": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 0 rows, not "
+            "xtrmp_item004_acq": "2010 Ford Escape, SYNC Gen1v2, acquisition folder | 0 rows, not "
                              "exFAT, not searched",
-            "xtrmp_item008": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 0 rows, not "
+            "xtrmp_item008_acq": "2011 Ford Escape, SYNC Gen1v4, acquisition folder | 0 rows, not "
                              "exFAT, not searched",
-            "xtrmp_item010": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 0 rows, not "
+            "xtrmp_item010_acq": "2013 Ford Escape, SYNC Gen1v3, acquisition folder | 0 rows, not "
                              "exFAT, not searched",
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 0 rows, not "
+            "xtrmp_item012_acq": "2019 Ford Fusion, SYNC Gen1v5, acquisition folder | 0 rows, not "
                              "exFAT, not searched",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 75 rows",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, acquisition folder | 85 rows",
-            "xtrmp_item065": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 0 rows, not "
+            "xtrmp_item014_acq": "2014 Ford Edge SEL, SYNC Gen2, acquisition folder | 75 rows",
+            "xtrmp_item016_acq": "2011 Ford Explorer XLT, SYNC Gen2, acquisition folder | 85 rows",
+            "xtrmp_item065_acq": "2014 Ford Escape SE, SYNC Gen1v3, acquisition folder | 0 rows, not "
                              "exFAT, not searched",
-            "xtrmp_item066": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 0 rows, not "
+            "xtrmp_item066_acq": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 0 rows, not "
                              "exFAT, not searched",
         },
         "output_types": "standard",

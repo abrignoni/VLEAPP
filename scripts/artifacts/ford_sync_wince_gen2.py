@@ -56,8 +56,8 @@ __artifacts_v2__ = {
                  "partition3.img gave the same 49 rows as its extracted file set.",
         "paths": ('*/UserData/SMS_*.db*', '*/SMS_*.db*'),
         "sample_data": {
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 49 rows",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 49 rows",
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
                              "every SMSstore table was empty",
         },
         "output_types": "standard",
@@ -85,9 +85,9 @@ __artifacts_v2__ = {
                  "units' partition3.img the table again held no rows.",
         "paths": ('*/UserData/WiFiList.db*', '*/WiFiList.db*'),
         "sample_data": {
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, "
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, "
                              "WiFiNetworkList was empty",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
                              "WiFiNetworkList was empty",
         },
         "output_types": "standard",
@@ -124,10 +124,10 @@ __artifacts_v2__ = {
                  "partition3.img gave the same 255 rows as its extracted file set.",
         "paths": ('*/UserData/Profiles/*.db*', '*/Profiles/*.db*'),
         "sample_data": {
-            "xtrmp_item012": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 0 rows, no "
+            "xtrmp_item012_files": "2019 Ford Fusion, SYNC Gen1v5, extracted file set | 0 rows, no "
                              "UserData/Profiles folder",
-            "xtrmp_item014": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 255 rows",
-            "xtrmp_item016": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 255 rows",
+            "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 255 rows",
+            "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 255 rows",
         },
         "output_types": "standard",
         "artifact_icon": "settings",
