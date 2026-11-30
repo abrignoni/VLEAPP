@@ -26,14 +26,15 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-11-30",
         "requirements": "none",
         "category": "Infotainment Components",
         "notes": "From logs/sys_error.log.<n>. The same file and line format are kept by the "
                  "Ford SYNC Gen3 module and the GM GA-130 radio, so the artifact is named for "
                  "the log. Tested on three units: a 2018 Ford Expedition (SYNC Gen3), read "
-                 "from its export, a 2014 Chevrolet Equinox LT and a 2015 Chevrolet Malibu "
-                 "(GA-130), read from their extracted file sets. They gave 6,680, 6,027 and "
+                 "from its export, a 2014 Chevrolet Equinox LT (GA-130), "
+                 "read from a raw disk image, and a 2015 Chevrolet Malibu (GA-130), read from "
+                 "its extracted file set. They gave 6,680, 6,027 and "
                  "4,985 rows. A line starts with a clock reading in angle brackets, month "
                  "first. The files record no time zone, so the time is the unit's clock "
                  "reading, written out as if it were UTC with no offset applied. A reading "
@@ -54,7 +55,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "adams_ford_syncgen3_iva": "2018 Ford Expedition, SYNC Gen3, Berla iVe export | "
                                        "6680 rows",
-            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | 6027 rows",
+            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, raw disk image | 6027 rows",
             "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 4985 rows",
         },
         "output_types": "standard",
@@ -68,7 +69,7 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-11-30",
         "requirements": "none",
         "category": "Infotainment Components",
         "notes": "From logs/sys_cpu_usage and sys_cpu_usage.<n>. The file is written in "
@@ -77,8 +78,8 @@ __artifacts_v2__ = {
                  "figures and are not listed; each block is folded into one row, and a block "
                  "with no sample gives no row. Tested on one unit, a 2018 Ford Expedition "
                  "(SYNC Gen3), read from its export: 1,513 blocks, 1,409 of them with samples, "
-                 "111,366 samples in all, boot counts 18 to 1,822. The two tested GM GA-130 "
-                 "units have no such file. A line starts with a clock reading in angle "
+                 "111,366 samples in all, boot counts 18 to 1,822. On the two tested GM GA-130 "
+                 "units no file matched that path. A line starts with a clock reading in angle "
                  "brackets, month first. The files record no time zone, so the time is the "
                  "unit's clock reading, written out as if it were UTC with no offset applied. "
                  "A reading with the year 1970 was written before the unit's clock was set; it "
@@ -93,10 +94,10 @@ __artifacts_v2__ = {
         "sample_data": {
             "adams_ford_syncgen3_iva": "2018 Ford Expedition, SYNC Gen3, Berla iVe export | "
                                        "1409 rows",
-            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | 0 rows, no "
-                             "sys_cpu_usage file in the extracted set",
+            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, raw disk image | 0 rows, no "
+                             "file matched logs/sys_cpu_usage* in the image",
             "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 0 rows, no "
-                             "sys_cpu_usage file in the extracted set",
+                             "file matched logs/sys_cpu_usage* in the extracted set",
         },
         "output_types": "standard",
         "artifact_icon": "activity",
