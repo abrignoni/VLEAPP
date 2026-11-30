@@ -38,12 +38,13 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.2",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-11-30",
         "requirements": "none",
         "category": "GM",
         "notes": "From the PhoneBook1 to PhoneBook5 tables of storage/NPS/BT_MID/phonebook. "
-                 "Tested on two units, a 2014 Chevrolet Equinox LT and a 2015 Chevrolet "
-                 "Malibu, read from the file sets extracted from each unit's storage. The file "
+                 "Tested on two units, a 2014 Chevrolet Equinox LT read from a raw disk image "
+                 "and a 2015 Chevrolet Malibu read from the file set extracted "
+                 "from its storage. The file "
                  "is stored as a zlib stream that inflates to a SQLite database; it is "
                  "inflated in memory and read from a temporary copy, and the evidence file is "
                  "not changed. An extraction that also holds an already inflated copy of the "
@@ -75,7 +76,7 @@ __artifacts_v2__ = {
                  "number was dialled.",
         "paths": ('*/storage/NPS/BT_MID/phonebook*',),
         "sample_data": {
-            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | 0 rows, the "
+            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, raw disk image | 0 rows, the "
                              "PhoneBook tables held no rows",
             "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 1160 rows, "
                              "741 table rows and 419 freelist rows",
@@ -91,13 +92,14 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-11-30",
         "requirements": "none",
         "category": "GM",
         "notes": "From the InCall, DialCall and MissCall tables, numbered 1 to 5, of "
                  "storage/NPS/BT_MID/phonebook. Tested on two units, a 2014 Chevrolet Equinox "
-                 "LT and a 2015 Chevrolet Malibu, read from the file sets extracted from each "
-                 "unit's storage. The file is stored as a zlib stream that inflates to a "
+                 "LT read from a raw disk image and a 2015 Chevrolet Malibu "
+                 "read from the file set extracted from its storage. "
+                 "The file is stored as a zlib stream that inflates to a "
                  "SQLite database; it is inflated in memory and read from a temporary copy, "
                  "and the evidence file is not changed. An extraction that also holds an "
                  "already inflated copy of the same database has it read once. Call List is "
@@ -112,7 +114,7 @@ __artifacts_v2__ = {
                  "call list entry. It does not establish who used the handset.",
         "paths": ('*/storage/NPS/BT_MID/phonebook*',),
         "sample_data": {
-            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | 0 rows, the "
+            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, raw disk image | 0 rows, the "
                              "call tables held no rows",
             "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 147 rows",
         },
@@ -127,13 +129,14 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-11-30",
         "requirements": "none",
         "category": "GM",
         "notes": "From the name table of HMI_DB/pasa_addressbook_data1.db to "
                  "pasa_addressbook_data5.db. Tested on two units, a 2014 Chevrolet Equinox LT "
-                 "and a 2015 Chevrolet Malibu, read from the file sets extracted from each "
-                 "unit's storage. The file is stored as a zlib stream that inflates to a "
+                 "read from a raw disk image and a 2015 Chevrolet Malibu read "
+                 "from the file set extracted from its storage. "
+                 "The file is stored as a zlib stream that inflates to a "
                  "SQLite database; it is inflated in memory and read from a temporary copy, "
                  "and the evidence file is not changed. An extraction that also holds an "
                  "already inflated copy of the same database has it read once. Both units held "
@@ -148,7 +151,7 @@ __artifacts_v2__ = {
                  "read.",
         "paths": ('*/HMI_DB/pasa_addressbook_data*.db*',),
         "sample_data": {
-            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | 437 rows",
+            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, raw disk image | 437 rows",
             "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 1623 rows",
         },
         "output_types": "standard",
@@ -162,13 +165,14 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-11-30",
         "requirements": "none",
         "category": "GM",
         "notes": "From the mediastores table of storage/bk1/mme and storage/bk2/mme, plain "
-                 "SQLite databases. Tested on two units, a 2014 Chevrolet Equinox LT and a "
-                 "2015 Chevrolet Malibu, read from the file sets extracted from each unit's "
-                 "storage. The two files are not copies of each other: on both units they held "
+                 "SQLite databases. Tested on two units, a 2014 Chevrolet Equinox LT read from a "
+                 "raw disk image and a 2015 Chevrolet Malibu read from the file "
+                 "set extracted from its storage. "
+                 "The two files are not copies of each other: on both units they held "
                  "different rows, so both are read and Source File says which. The Malibu gave "
                  "207 rows and the Equinox 378. Last Seen and Last Sync are the stored "
                  "integers read as nanoseconds since 1970 and shown as UTC. That unit is "
@@ -182,7 +186,7 @@ __artifacts_v2__ = {
                  "that the radio registered the store. It does not establish what was played.",
         "paths": ('*/storage/bk*/mme*',),
         "sample_data": {
-            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | 378 rows",
+            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, raw disk image | 378 rows",
             "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 207 rows",
         },
         "output_types": "standard",
@@ -196,13 +200,14 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-11-30",
         "requirements": "none",
         "category": "GM",
         "notes": "From the library table of storage/bk1/mme and storage/bk2/mme, joined to "
-                 "mediastores on msid for the store's name and identifier. Tested on two units "
-                 "read from their extracted file sets, a 2014 Chevrolet Equinox LT and a 2015 "
-                 "Chevrolet Malibu, which gave 31 and 120 rows. Only rows whose last_played or "
+                 "mediastores on msid for the store's name and identifier. Tested on two units, "
+                 "a 2014 Chevrolet Equinox LT read from a raw disk image and a 2015 Chevrolet "
+                 "Malibu read from its extracted file set, which gave 31 and 120 rows. "
+                 "Only rows whose last_played or "
                  "fullplay_count is above zero are reported; the rest of the library, tens of "
                  "thousands of rows listing the contents of attached media, is not. Last "
                  "Played is the stored integer read as nanoseconds since 1970 and shown as "
@@ -218,7 +223,7 @@ __artifacts_v2__ = {
                  "chose it.",
         "paths": ('*/storage/bk*/mme*',),
         "sample_data": {
-            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | 31 rows",
+            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, raw disk image | 31 rows",
             "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 120 rows",
         },
         "output_types": "standard",
@@ -233,13 +238,14 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-10",
-        "last_update_date": "2026-10-10",
+        "last_update_date": "2026-11-30",
         "requirements": "none",
         "category": "GM",
         "notes": "From the library table of storage/bk1/mme and storage/bk2/mme, joined to "
                  "mediastores on msid for the store's name, identifier and kind. Tested on two "
-                 "units read from their extracted file sets, a 2014 Chevrolet Equinox LT and a "
-                 "2015 Chevrolet Malibu, which gave 729 and 1,409 rows, grouping 17,623 and "
+                 "units, a 2014 Chevrolet Equinox LT read from a raw disk image and a 2015 "
+                 "Chevrolet Malibu read from its extracted file set, which gave 729 and 1,409 "
+                 "rows, grouping 17,623 and "
                  "46,725 dated library entries; the library tables held 18,001 and 46,968 "
                  "rows. Each entry is tied to a media store by msid, and the entries are not "
                  "reported one by one: entries of one media store whose date_added falls in "
@@ -266,7 +272,7 @@ __artifacts_v2__ = {
                  "that time. It does not establish what was played or who attached the store.",
         "paths": ('*/storage/bk*/mme*',),
         "sample_data": {
-            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | "
+            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, raw disk image | "
                              "729 rows",
             "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | "
                              "1409 rows",
@@ -281,13 +287,14 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-11-30",
         "requirements": "none",
         "category": "GM",
         "notes": "From HMI_DB/pasa_media_data<n>.db, stored as a zlib stream that inflates to "
                  "a SQLite database; an already inflated copy with the same content is read "
-                 "once. Tested on two units read from their extracted file sets, a 2014 "
-                 "Chevrolet Equinox LT and a 2015 Chevrolet Malibu, which held two such "
+                 "once. Tested on two units, a 2014 Chevrolet Equinox LT read from a raw "
+                 "disk image and a 2015 Chevrolet Malibu read from its extracted file set, "
+                 "which held two such "
                  "databases each and gave 2,356 and 2,700 rows. A Song row is one distinct "
                  "combination of song, artist, album and genre from the main table joined to "
                  "the name tables; 2,302 of 2,302 and 2,679 of 2,679 song rows carried an "
@@ -301,7 +308,7 @@ __artifacts_v2__ = {
                  "record of that.",
         "paths": ('*/HMI_DB/pasa_media_data*.db*',),
         "sample_data": {
-            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, extracted file set | 2356 rows",
+            "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, raw disk image | 2356 rows",
             "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 2700 rows",
         },
         "output_types": "standard",
