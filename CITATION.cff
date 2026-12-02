@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If VLEAPP helped your research, training or product, please cite it as below."
+type: software
+title: "VLEAPP: Vehicle Logs, Events and Properties Parser"
+authors:
+  - given-names: Alexis
+    family-names: Brignoni
+  - name: "VLEAPP contributors"
+repository-code: "https://github.com/abrignoni/VLEAPP"
+license: MIT
+keywords:
+  - "digital forensics"
+  - "DFIR"
+  - "vehicles"
