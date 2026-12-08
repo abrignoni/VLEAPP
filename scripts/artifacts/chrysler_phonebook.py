@@ -6,7 +6,7 @@ __artifacts_v2__ = {
         "author": "@JaysonU25",
         "version": "0.2",
         "creation_date": "2024-11-20",
-        "last_update_date": "2026-06-29",
+        "last_update_date": "2026-12-07",
         "requirements": "none",
         "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
         "notes": "Numeric Last Connected / Last Disconnected values are interpreted as Unix "
@@ -54,9 +54,9 @@ def get_phone_book_devices(context):
             cursor = db.cursor()
             cursor.execute('SELECT DeviceAddress, LastConnected, LastDisconnected FROM T_BTDevice')
             for row in cursor.fetchall():
-                data_list.append((row[0], _ts(row[1]), _ts(row[2])))
+                data_list.append((_ts(row[1]), row[0], _ts(row[2])))
             db.close()
 
-    data_headers = ('Device Mac Address', ('Last Connected', 'datetime'),
+    data_headers = (('Last Connected', 'datetime'), 'Device Mac Address',
                     ('Last Disconnected', 'datetime'))
     return data_headers, data_list, context.get_relative_path(source_path)
