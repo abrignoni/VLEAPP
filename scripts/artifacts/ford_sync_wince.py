@@ -116,7 +116,7 @@ __artifacts_v2__ = {
             "xtrmp_item065_files": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 478 rows",
             "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 175 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "book-open",
     },
     "ford_sync_wince_persistent_phonebook": {
@@ -142,7 +142,7 @@ __artifacts_v2__ = {
                  "which was used. A row records that the module listed the name for that "
                  "handset. It does not establish that the contact was called.",
         "paths": ('*/Windows/phonebook/persistentPhonebook_*',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "book-open",
         "sample_data": {
             "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 0 rows, no "
@@ -256,7 +256,7 @@ __artifacts_v2__ = {
             "xtrmp_item065_files": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 3 rows",
             "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 5 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "hard-drive",
     },
     "ford_sync_wince_log_paired_devices": {
@@ -307,7 +307,7 @@ __artifacts_v2__ = {
             "xtrmp_item065_files": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 12 rows",
             "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 20 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "bluetooth",
     },
     "ford_sync_wince_log_phone_connections": {
@@ -582,7 +582,7 @@ __artifacts_v2__ = {
                              "no such lines in the log",
             "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 4 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "info",
     },
 }

@@ -109,7 +109,7 @@ __artifacts_v2__ = {
                              "name cache file",
             "xtrmp_item066_acq": "2011 Ford Escape, SYNC Gen1v2, acquisition folder | 378 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "mic",
     },
 }

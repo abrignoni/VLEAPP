@@ -21,7 +21,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "ford_syncg4_logical": "Ford Sync G4 | 30 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "package",
     },
 }

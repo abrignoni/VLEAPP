@@ -14,7 +14,7 @@ __artifacts_v2__ = {
                  "the most recently seen latitude, so values split across consecutive log lines "
                  "are paired.",
         "paths": ('*/log/slogs*',),
-        "output_types": ['html', 'tsv', 'timeline', 'lava', 'kml'],
+        "output_types": ['html', 'tsv', 'lava', 'kml'],
         "artifact_icon": "map-pin",
     }
 }

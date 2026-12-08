@@ -79,7 +79,7 @@ __artifacts_v2__ = {
             "xtrmp_item115": "2017 Buick Encore, OnStar Gen10 | 0 rows, no BT.dat on "
                              "generation 10",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "bluetooth",
     },
     "gm_onstar_lg_phonebook": {
@@ -132,7 +132,7 @@ __artifacts_v2__ = {
             "xtrmp_item115": "2017 Buick Encore, OnStar Gen10 | 0 rows, no phoneNN.pb file in "
                              "the extracted set",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "book-open",
     },
     "gm_onstar_lg_gps_reports": {
@@ -703,7 +703,7 @@ __artifacts_v2__ = {
             "xtrmp_item115": "2017 Buick Encore, OnStar Gen10 | 0 rows, phone.dat is the "
                              "generation 10 text format",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "phone",
     },
     "gm_onstar_lg_trouble_codes": {
@@ -817,7 +817,7 @@ __artifacts_v2__ = {
             "xtrmp_item081_files": "2016 Chevrolet Cruze, OnStar Gen10, extracted file set | 7 rows",
             "xtrmp_item115": "2017 Buick Encore, OnStar Gen10 | 9 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "info",
     },
     "gm_onstar_lg_route_destinations": {
@@ -875,7 +875,7 @@ __artifacts_v2__ = {
             "xtrmp_item031_files": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, no "
                              "ViamotoRoute.mem in the extracted set",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "map-pin",
     },
     "gm_onstar_lg_route_maneuvers": {
@@ -936,7 +936,7 @@ __artifacts_v2__ = {
             "xtrmp_item031_files": "2011 Buick Enclave, OnStar Gen9, extracted file set | 0 rows, no "
                              "ViamotoRoute.mem in the extracted set",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "navigation",
     },
     "gm_onstar_lg_wifi_hotspot": {

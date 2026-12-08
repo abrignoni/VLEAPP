@@ -14,7 +14,7 @@ __artifacts_v2__ = {
                  "device information log. A repeated value is listed once.",
         "sample_data": {"ford_syncg4_logical": "1 row"},
         "paths": ('*/bluetooth_v1.ddb',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "truck",
     }
 }

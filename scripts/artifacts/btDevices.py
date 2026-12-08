@@ -12,7 +12,7 @@ __artifacts_v2__ = {
         "category": "Ford",
         "notes": "",
         "paths": ('*/BT/devlog_*.txt',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "bluetooth",
     }
 }

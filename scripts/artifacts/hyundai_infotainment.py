@@ -12,7 +12,7 @@ __artifacts_v2__ = {
         "category": "Hyundai & Kia",
         "notes": "",
         "paths": ('*/wifi/settings',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "settings",
     }
 }

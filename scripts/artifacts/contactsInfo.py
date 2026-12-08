@@ -13,7 +13,7 @@ __artifacts_v2__ = {
         "category": "Infotainment Components",
         "notes": "Date of Birth is kept as stored (text).",
         "paths": ('*/contact.db*',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "user",
     }
 }

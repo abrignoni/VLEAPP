@@ -116,7 +116,7 @@ __artifacts_v2__ = {
             "xtrmp_item122": "2017 Chevy Camaro SS, HMI 2.5 | 769 rows",
             "xtrmp_item123": "2018 Chevy Camaro SS, HMI 2.5 | 4141 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "book-open",
     },
     "gm_bosch_hmi_call_history": {
@@ -256,7 +256,7 @@ __artifacts_v2__ = {
             "xtrmp_item122": "2017 Chevy Camaro SS, HMI 2.5 | 9 rows",
             "xtrmp_item123": "2018 Chevy Camaro SS, HMI 2.5 | 13 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "smartphone",
     },
     "gm_bosch_hmi_nav_recent_destinations": {
@@ -379,7 +379,7 @@ __artifacts_v2__ = {
             "xtrmp_item123": "2018 Chevy Camaro SS, HMI 2.5 | 0 rows, every PredefMsgTable row "
                              "had creation type 1",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "message-square",
     },
     "gm_bosch_hmi_voice_recordings": {
@@ -463,7 +463,7 @@ __artifacts_v2__ = {
             "xtrmp_item122": "2017 Chevy Camaro SS, HMI 2.5 | 43 rows",
             "xtrmp_item123": "2018 Chevy Camaro SS, HMI 2.5 | 18 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "wifi",
     },
     "gm_bosch_hmi_unit_info": {
@@ -508,7 +508,7 @@ __artifacts_v2__ = {
             "xtrmp_item122": "2017 Chevy Camaro SS, HMI 2.5 | 11 rows",
             "xtrmp_item123": "2018 Chevy Camaro SS, HMI 2.5 | 11 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "info",
     },
 }

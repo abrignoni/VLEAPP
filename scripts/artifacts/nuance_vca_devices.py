@@ -47,7 +47,7 @@ __artifacts_v2__ = {
             "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 2 rows",
             "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 10 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "bluetooth",
     },
     "nuance_vca_phonebook": {
@@ -95,7 +95,7 @@ __artifacts_v2__ = {
             "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 47 rows",
             "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 7 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "book-open",
     },
     "nuance_vca_media_library": {
@@ -133,7 +133,7 @@ __artifacts_v2__ = {
             "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 6915 "
                              "rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "music",
     },
     "nuance_vca_media_sources": {
@@ -165,7 +165,7 @@ __artifacts_v2__ = {
                              "media database under Nuance/VCA",
             "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 1 row",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "hard-drive",
     },
 }

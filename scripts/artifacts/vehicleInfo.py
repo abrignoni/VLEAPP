@@ -11,7 +11,7 @@ __artifacts_v2__ = {
         "category": "Ford",
         "notes": "",
         "paths": ('*/ppsp/services/reconn/vehicle',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "truck",
     }
 }

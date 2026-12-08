@@ -29,7 +29,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "ford_syncg4_logical": "Ford Sync G4 | 147 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "database",
     },
     "ford_vehicle_capabilities": {
@@ -70,7 +70,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "ford_syncg4_logical": "Ford Sync G4 | 153 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "settings",
     },
 }

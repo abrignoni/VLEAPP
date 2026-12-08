@@ -134,7 +134,7 @@ __artifacts_v2__ = {
             "xtrmp_item065_files": "2014 Ford Escape SE, SYNC Gen1v3, extracted file set | 512 rows",
             "xtrmp_item066_files": "2011 Ford Escape, SYNC Gen1v2, extracted file set | 541 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "database",
     },
 }

@@ -72,7 +72,7 @@ __artifacts_v2__ = {
             "ford_syncg4_logical": "Ford Sync 4, logical zip | 8 rows",
             "bmw_mgu_2024_pers_logical": "BMW MGU, pers volume zip | 8 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "radio",
     },
     "siriusxm_app_recently_played": {
@@ -172,7 +172,7 @@ __artifacts_v2__ = {
             "ford_syncg4_logical": "Ford Sync 4, logical zip | 10 rows",
             "bmw_mgu_2024_pers_logical": "BMW MGU, pers volume zip | 30 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "star",
     },
     "siriusxm_app_listener_profiles": {
@@ -272,7 +272,7 @@ __artifacts_v2__ = {
             "ford_syncg4_logical": "Ford Sync 4, logical zip | 36 rows",
             "bmw_mgu_2024_pers_logical": "BMW MGU, pers volume zip | 38 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "file-text",
     },
 }

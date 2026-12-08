@@ -12,7 +12,7 @@ __artifacts_v2__ = {
         "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
         "notes": "Rows are listed by ContactCard ID, then phone number, then BT address.",
         "paths": ('*/agenda.sqlite*',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "user",
     }
 }

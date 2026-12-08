@@ -307,7 +307,7 @@ __artifacts_v2__ = {
                  "timestamp format, including single-digit month/day/hour "
                  "values; reads plain and gzip-compressed logs, skips directory paths, and continues "
                  "past unreadable or truncated logs.", "paths": ('*/fordlogs/pas_debug.log*',),
-        "output_types": "standard", "artifact_icon": "truck",
+        "output_types": ['html', 'tsv', 'lava'], "artifact_icon": "truck",
     },
 }
 

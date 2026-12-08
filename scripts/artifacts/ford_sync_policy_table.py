@@ -63,7 +63,7 @@ __artifacts_v2__ = {
             "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 0 rows, no "
                              "syncP_Transfer folder",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "file-text",
     },
 }
