@@ -1,18 +1,24 @@
 __artifacts_v2__ = {
     "get_phone_book_devices": {
         "name": "Chrysler - PhoneBook Devices",
-        "description": "Phonebook BT device list with connect/disconnect times from Chrysler "
-                       "vehicles (PhoneBookDeviceList bz2-compressed sqlite).",
+        "description": "Rows of the T_BTDevice table in a PhoneBookDeviceList file (bz2-compressed "
+                       "SQLite): the DeviceAddress, LastConnected and LastDisconnected columns.",
         "author": "@JaysonU25",
         "version": "0.2",
         "creation_date": "2024-11-20",
         "last_update_date": "2026-12-08",
         "requirements": "none",
         "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Numeric Last Connected / Last Disconnected values are interpreted as Unix "
-                 "epochs and normalized to UTC; text that parses as an ISO date and time is "
-                 "converted, with a zone-less value taken as UTC; any other text is kept as "
-                 "stored.",
+        "notes": "Integer and float values, and text made only of digits, in Last Connected "
+                 "and Last Disconnected are read as Unix time in UTC. The unit (seconds or a "
+                 "sub-second unit) is taken from the size of the number, and fractions of a second "
+                 "in a numeric value are dropped. A value of 0 is shown as 0 in the HTML and TSV "
+                 "reports; LAVA shows it as the instant 1970-01-01 00:00:00 UTC, in the configured "
+                 "time zone. Text that parses as an ISO date or date and time is converted to "
+                 "UTC, with a zone-less value taken as UTC; date-only text is read as midnight "
+                 "UTC. Other text is shown as stored in the HTML and TSV reports, and LAVA shows numeric-looking text in these columns as "
+                 "a time. The epoch and zone of the stored values are not sourced. Device Mac "
+                 "Address is the DeviceAddress column.",
         "paths": ('*/*PhoneBookDeviceList.bz*',),
         "output_types": "standard",
         "artifact_icon": "phone",
@@ -44,10 +50,10 @@ def _ts(value):
 @artifact_processor
 def get_phone_book_devices(context):
     data_list = []
-    source_path = ''
+    sources = []
     for file_found in context.get_files_found():
         file_found = str(file_found)
-        source_path = file_found
+        sources.append(file_found)
         with bz2.BZ2File(file_found) as f:
             db = sqlite3.connect(':memory:')
             db.deserialize(f.read())
@@ -59,4 +65,4 @@ def get_phone_book_devices(context):
 
     data_headers = (('Last Connected', 'datetime'), ('Last Disconnected', 'datetime'),
                     'Device Mac Address')
-    return data_headers, data_list, context.get_relative_path(source_path)
+    return data_headers, data_list, '\n'.join(sources)
