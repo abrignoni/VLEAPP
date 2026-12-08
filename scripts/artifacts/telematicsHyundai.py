@@ -1,13 +1,13 @@
 __artifacts_v2__ = {
     "hyundaiTelematicsGps": {
         "name": "Hyundai - Telematics GPS Detail",
-        "description": "Rows from initLastGpsDetail lines in a Hyundai telematics.log. Timestamp "
-                       "is the log line's own month, day and time with the year shown as XXXX "
-                       "because the line carries none. Date is the time inside the line, stored as "
-                       "if it were UTC; the Date Offset value on the same line is reported and "
-                       "not applied.",
+        "description": "Rows from initLastGpsDetail lines in a Hyundai telematics.log. Date is "
+                       "the time inside the line, stored as if it were UTC; the Date Offset value "
+                       "on the same line is reported and not applied. Timestamp is the log line's "
+                       "own month, day and time with the year shown as XXXX because the line "
+                       "carries none.",
         "author": "@AlexisBrignoni", "version": "0.2", "creation_date": "2023-02-08",
-        "last_update_date": "2026-06-29", "requirements": "none", "category": "Hyundai & Kia",
+        "last_update_date": "2026-12-07", "requirements": "none", "category": "Hyundai & Kia",
         "notes": "", "paths": ('*/telematics.log*',),
         "output_types": ['html', 'tsv', 'timeline', 'lava', 'kml'], "artifact_icon": "map-pin",
     },
@@ -105,7 +105,7 @@ def _parse(context):
                         offset = s[20].split(':')[1]
                         t = s[19].split(':')[1]
                         fecha = f'{t[0:4]}-{t[4:6]}-{t[6:8]} {t[8:10]}:{t[10:12]}:{t[12:]}'
-                        sections['gps'].append((timestamp, _ts(fecha), offset, latitude, longitude,
+                        sections['gps'].append((_ts(fecha), timestamp, offset, latitude, longitude,
                                                 head, speed, filename))
                     elif 'wdwStatus' in line:
                         s = line.split(' ')
@@ -133,7 +133,7 @@ def _parse(context):
 @artifact_processor
 def hyundaiTelematicsGps(context):
     sections, source_path = _parse(context)
-    data_headers = ('Timestamp', ('Date', 'datetime'), 'Date Offset', 'Latitude', 'Longitude',
+    data_headers = (('Date', 'datetime'), 'Timestamp', 'Date Offset', 'Latitude', 'Longitude',
                     'Head', 'Speed', 'Source')
     return data_headers, sections['gps'], context.get_relative_path(source_path)
 
