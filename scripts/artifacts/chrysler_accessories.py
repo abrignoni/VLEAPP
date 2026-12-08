@@ -10,7 +10,7 @@ __artifacts_v2__ = {
         "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
         "notes": "",
         "paths": ('*/media/accessory_data.txt',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "sliders",
     }
 }

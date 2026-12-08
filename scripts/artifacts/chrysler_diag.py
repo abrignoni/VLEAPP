@@ -10,7 +10,7 @@ __artifacts_v2__ = {
         "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
         "notes": "Lines are read as alternating key / value pairs.",
         "paths": ('*/persistence/nonvol_*.ps',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "activity",
     }
 }

@@ -16,7 +16,7 @@ __artifacts_v2__ = {
                  "behaviour was checked on a constructed file; no registered corpus holds "
                  "a BTPhonebook file.",
         "paths": ('*/BTPhonebook*',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "phone",
     }
 }

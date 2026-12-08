@@ -14,7 +14,7 @@ __artifacts_v2__ = {
         "category": "Ford",
         "notes": "Latitude/Longitude are exposed for the KML map.",
         "paths": ('*/recents_storage', '*/favorites_storage'),
-        "output_types": ['html', 'tsv', 'timeline', 'lava', 'kml'],
+        "output_types": ['html', 'tsv', 'lava', 'kml'],
         "artifact_icon": "map-pin",
     }
 }

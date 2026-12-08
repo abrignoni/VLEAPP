@@ -11,7 +11,7 @@ __artifacts_v2__ = {
         "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
         "notes": "Lines are read as alternating name / information pairs.",
         "paths": ('*/voice/asr/context/phonebook/*.txt',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "user",
     }
 }

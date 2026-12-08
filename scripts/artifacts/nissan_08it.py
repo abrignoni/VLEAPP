@@ -100,7 +100,7 @@ __artifacts_v2__ = {
                              "HF_MEMORY folder in the extracted set",
             "xtrmp_item059_files": "Nissan 08IT generation 8000, extracted file set | 270 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "book-open",
     },
     "nissan_08it_devices": {
@@ -134,7 +134,7 @@ __artifacts_v2__ = {
             "xtrmp_item057_files": "Nissan 08IT generation 3000, extracted file set | 4 rows",
             "xtrmp_item059_files": "Nissan 08IT generation 8000, extracted file set | 5 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "bluetooth",
     },
     "nissan_08it_gps_track": {
@@ -253,7 +253,7 @@ __artifacts_v2__ = {
                              "file.lst in the extracted set",
             "xtrmp_item059_files": "Nissan 08IT generation 8000, extracted file set | 869 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "music",
     },
     "nissan_08it_music_library": {
@@ -365,7 +365,7 @@ __artifacts_v2__ = {
                              "CUSTOM folder in the extracted set",
             "xtrmp_item059_files": "Nissan 08IT generation 8000, extracted file set | 100 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "disc",
     },
     "nissan_08it_navigation_backup_records": {

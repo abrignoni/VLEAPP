@@ -11,7 +11,7 @@ __artifacts_v2__ = {
         "category": "Infotainment Components",
         "notes": "Rows are listed by first name, last name, phone number and type.",
         "paths": ('*/Nuance/NuanceVCAdb/Phone*.sqlite*',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "user",
     }
 }

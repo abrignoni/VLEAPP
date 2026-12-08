@@ -16,7 +16,7 @@ __artifacts_v2__ = {
                  "listed. Phone Number/s is a '; '-joined list, sorted. "
                  "Rows are listed by phone book, then entry ID.",
         "paths": ('*/ffs/phone_db.db*',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "book",
     }
 }

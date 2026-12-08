@@ -27,7 +27,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "bmw_mgu_2024_pers_logical": "2024 BMW MGU | 12 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "smartphone",
     },
     "bmw_connected_device_media": {
@@ -55,7 +55,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "bmw_mgu_2024_pers_logical": "2024 BMW MGU | 220 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "music",
     },
 }

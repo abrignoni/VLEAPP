@@ -15,7 +15,7 @@ __artifacts_v2__ = {
                  "could not be shared. No row counts are recorded here and no test fixture "
                  "accompanies this artifact. The friendly name runs to the next control byte.",
         "paths": ('*/wireless_dev_list.dat',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "bluetooth",
     }
 }

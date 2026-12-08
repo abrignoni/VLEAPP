@@ -90,7 +90,7 @@ __artifacts_v2__ = {
             "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 0 rows, "
                              "WiFiNetworkList was empty",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "wifi",
     },
     "ford_sync_wince_gen2_profile_settings": {
@@ -129,7 +129,7 @@ __artifacts_v2__ = {
             "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 255 rows",
             "xtrmp_item016_files": "2011 Ford Explorer XLT, SYNC Gen2, extracted file set | 255 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "settings",
     },
 }

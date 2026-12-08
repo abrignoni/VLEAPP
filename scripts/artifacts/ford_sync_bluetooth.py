@@ -44,7 +44,7 @@ __artifacts_v2__ = {
             "adams_ford_syncgen3_iva": "Ford Sync Gen3, via -t iva | 507 rows",
             "ford_syncg4_logical": "Ford Sync G4 | 0 rows, BT/btpbk not present",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "book-open",
     },
     "ford_sync_bt_calls": {
@@ -111,7 +111,7 @@ __artifacts_v2__ = {
             "adams_ford_syncgen3_iva": "Ford Sync Gen3, via -t iva | 2 rows",
             "ford_syncg4_logical": "Ford Sync G4 | 0 rows, BT/btpersist not present",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "bluetooth",
     },
 }

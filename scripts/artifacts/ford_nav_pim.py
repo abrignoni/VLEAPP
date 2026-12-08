@@ -33,7 +33,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "ford_syncg4_logical": "Ford Sync G4 | 0 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "smartphone",
     },
     "ford_nav_call_log": {
@@ -66,7 +66,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "ford_syncg4_logical": "Ford Sync G4 | 0 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "phone",
     },
     "ford_nav_sms": {
@@ -98,7 +98,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "ford_syncg4_logical": "Ford Sync G4 | 0 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "message-square",
     },
     "ford_nav_contacts": {
@@ -127,7 +127,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "ford_syncg4_logical": "Ford Sync G4 | 0 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "user",
     },
     "ford_nav_calendar": {
@@ -160,7 +160,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "ford_syncg4_logical": "Ford Sync G4 | 0 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "calendar",
     },
     "ford_nav_trips": {
@@ -197,7 +197,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "ford_syncg4_logical": "Ford Sync G4 | 0 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "map",
     },
     "ford_nav_search_history": {
@@ -225,7 +225,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "ford_syncg4_logical": "Ford Sync G4 | 0 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "search",
     },
 }

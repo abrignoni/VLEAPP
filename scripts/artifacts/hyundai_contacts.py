@@ -13,7 +13,7 @@ __artifacts_v2__ = {
                  "extraction that could not be shared. No row counts are recorded here and no test "
                  "fixture accompanies this artifact.",
         "paths": ('*/bluetooth/DB_BMS/MC_*.db*',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "users",
     }
 }

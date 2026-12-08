@@ -52,7 +52,7 @@ __artifacts_v2__ = {
             "ford_syncg4_logical": "Ford Sync 4, logical zip | 0 rows, the device table is "
                                    "empty",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "smartphone",
     },
     "sdl_policy_app_usage": {
@@ -84,7 +84,7 @@ __artifacts_v2__ = {
             "ford_syncg4_logical": "Ford Sync 4, logical zip | 0 rows, the application usage "
                                    "table is empty",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "bar-chart-2",
     },
     "sdl_policy_consents": {
@@ -148,7 +148,7 @@ __artifacts_v2__ = {
                                        "rows",
             "ford_syncg4_logical": "Ford Sync 4, logical zip | 21 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "file-text",
     },
     "sdl_app_resumption": {

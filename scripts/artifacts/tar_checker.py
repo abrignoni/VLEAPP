@@ -298,7 +298,7 @@ __artifacts_v2__ = {
                  "model and year show the last value "
                  "seen; Platform Version is the Version "
                  "Number from a USBUPDT_MID line.", "paths": ('*/[H-M]_*.tar.gz',),
-        "output_types": "standard", "artifact_icon": "truck",
+        "output_types": ['html', 'tsv', 'lava'], "artifact_icon": "truck",
     },
 }
 

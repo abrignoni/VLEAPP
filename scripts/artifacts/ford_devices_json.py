@@ -12,7 +12,7 @@ __artifacts_v2__ = {
         "category": "Ford",
         "notes": "",
         "paths": ('*/devices.json',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "smartphone",
     }
 }

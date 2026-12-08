@@ -12,7 +12,7 @@ __artifacts_v2__ = {
         "notes": "Sections are reported in one table with a Section column. Underscores in section "
                  "names are shown as spaces, and keys with an empty value are not listed.",
         "paths": ('*/ffs/phone_config.dat',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "settings",
     }
 }

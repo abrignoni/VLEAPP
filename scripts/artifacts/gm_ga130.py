@@ -81,7 +81,7 @@ __artifacts_v2__ = {
             "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 1160 rows, "
                              "741 table rows and 419 freelist rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "book-open",
     },
     "gm_ga130_call_history": {
@@ -154,7 +154,7 @@ __artifacts_v2__ = {
             "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, raw disk image | 437 rows",
             "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 1623 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "users",
     },
     "gm_ga130_media_stores": {
@@ -311,7 +311,7 @@ __artifacts_v2__ = {
             "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, raw disk image | 2356 rows",
             "xtrmp_item061_files": "2015 Chevrolet Malibu, GA-130, extracted file set | 2700 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "music",
     },
 }

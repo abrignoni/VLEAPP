@@ -11,7 +11,7 @@ __artifacts_v2__ = {
         "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
         "notes": "",
         "paths": ('*/sal_bkup/proj_ctrl',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "list",
     }
 }

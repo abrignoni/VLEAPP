@@ -109,7 +109,7 @@ __artifacts_v2__ = {
         "sample_data": {
             "bmw_mgu_2024_pers_logical": "BMW MGU, logical zip | 51 rows",
         },
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "shield",
     },
 }

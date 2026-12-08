@@ -11,7 +11,7 @@ __artifacts_v2__ = {
         "notes": "Each distinct non-empty line of vin.txt is reported and written to the device "
                  "information log.",
         "paths": ('*/vin.txt',),
-        "output_types": "standard",
+        "output_types": ['html', 'tsv', 'lava'],
         "artifact_icon": "hash",
     }
 }
