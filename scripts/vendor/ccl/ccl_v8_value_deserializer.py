@@ -328,13 +328,13 @@ class Deserializer:
 
     def _read_one_byte_string(self) -> typing.AnyStr:
         length = self._read_le_varint()[0]
-        # I think this can be used to store raw 8-bit data, so return ascii if we can, otherwise bytes
-        raw = self._read_raw(length)  # .decode("ascii")
-        try:
-            result = raw.decode("ascii")
-        except UnicodeDecodeError:
-            result = raw
-        return result
+        # Local change: V8 writes a string whose characters all fit in Latin-1 as a one-byte
+        # string and reads it back as Latin-1, so decode it that way (upstream returned bytes when
+        # the string was not plain ASCII). Raw binary data is an ArrayBuffer, read as bytes below.
+        # https://github.com/v8/v8/blob/b874e87e3898e3a952a859e0b85f047e4615371f/src/objects/value-serializer.cc#L654-L657
+        # https://github.com/v8/v8/blob/b874e87e3898e3a952a859e0b85f047e4615371f/src/objects/value-serializer.cc#L2060-L2071
+        raw = self._read_raw(length)
+        return raw.decode("latin-1")
 
     def _read_two_byte_string(self) -> str:
         length = self._read_le_varint()[0]
