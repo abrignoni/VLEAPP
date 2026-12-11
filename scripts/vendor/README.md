@@ -2,7 +2,7 @@
 
 Code copied in from another repository so the tool can read disk images and
 acquisitions without asking the examiner to install anything. Every file is
-unmodified except four in ccl/, whose section says what differs.
+unmodified except three in ccl/, whose section says what differs.
 
 ## qnxprobe.py
 
@@ -77,6 +77,11 @@ Verbatim, recorded in vendored.json:
 
 - `ccl_blink_value_deserializer.py`, `common.py` and `profile_folder_protocols.py`:
   ccl_chromium_reader ad37443 (2026-10-28).
+- `ccl_v8_value_deserializer.py`: ccl_chromium_reader 6c51291 (2026-12-11), which carries
+  upstream's fixes for one-byte strings, now decoded as Latin-1, and for negative zigzag integers,
+  which read one too high before (cclgroupltd/ccl_chromium_reader issues 54 and 55). This copy
+  carried the Latin-1 change locally before that. admin/test/scripts/test_v8_one_byte_string.py
+  pins the two.
 - `ccl_simplesnappy.py`: ccl_simplesnappy 2161c40 (2024-07-29). That commit carried no LICENSE
   file; the MIT text kept here is the repository's later one, and the file's own header holds the
   same licence.
@@ -85,18 +90,6 @@ With local changes, not in vendored.json:
 
 - `ccl_chromium_indexeddb.py` and `structures.py`: ccl_chromium_reader ad37443, with only their
   imports changed for the flat folder.
-- `ccl_v8_value_deserializer.py`: ccl_chromium_reader 3be9221 (2024-06-12), unchanged upstream up
-  to ad37443, with one change in `_read_one_byte_string`: a one-byte string is decoded as Latin-1.
-  Upstream returns it as text only when it is plain ASCII and as bytes otherwise, so a stored
-  string holding a character such as an accented letter reached the report as a bytes literal. V8
-  writes a string as one-byte when its content is one-byte
-  (https://github.com/v8/v8/blob/b874e87e3898e3a952a859e0b85f047e4615371f/src/objects/value-serializer.cc#L654-L657),
-  one-byte string data is Latin-1
-  (https://github.com/v8/v8/blob/b874e87e3898e3a952a859e0b85f047e4615371f/include/v8-primitive.h#L420-L426),
-  and the reader makes a string from those bytes
-  (https://github.com/v8/v8/blob/b874e87e3898e3a952a859e0b85f047e4615371f/src/objects/value-serializer.cc#L2060-L2071).
-  An ArrayBuffer is still returned as bytes. admin/test/scripts/test_v8_one_byte_string.py pins
-  both. Same change as DLEAPP's copy.
 - `ccl_leveldb.py`: ccl_chromium_reader 7a01b07 (2026-11-16), with only its two
   `ccl_simplesnappy` imports changed for the flat folder (`from . import ccl_simplesnappy` and
   `from .ccl_simplesnappy import check_masked_crc`), so it is not in vendored.json. Upstream now
