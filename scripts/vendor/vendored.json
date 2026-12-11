@@ -41,6 +41,19 @@
       "note": "Copied verbatim below its banner. Fix upstream and re-vendor; edits here are reverted by the next sync."
     },
     {
+      "path": "scripts/vendor/ccl/ccl_v8_value_deserializer.py",
+      "name": "ccl_chromium_reader",
+      "version": "0.1.1",
+      "upstream": "https://github.com/cclgroupltd/ccl_chromium_reader",
+      "upstream_file": "ccl_chromium_reader/serialization_formats/ccl_v8_value_deserializer.py",
+      "commit": "6c512914a002ba0ac83f46985125222c22a6b40f",
+      "commit_date": "2026-12-11T10:42:41Z",
+      "sha256": "01353e0b2e6cdc5607bf1a1d957059357fc9475bbda852a3ca531200f6e2d954",
+      "licence": "MIT",
+      "licence_file": "scripts/vendor/LICENSE-ccl_chromium_reader",
+      "note": "Copied verbatim. Fix upstream and re-vendor; edits here are reverted by the next sync."
+    },
+    {
       "path": "scripts/vendor/ccl/ccl_blink_value_deserializer.py",
       "name": "ccl_chromium_reader",
       "version": "0.3",

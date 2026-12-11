@@ -1,4 +1,9 @@
-"""Pin the Latin-1 decoding of V8 one-byte strings in scripts/vendor/ccl/ccl_v8_value_deserializer.py.
+"""Pin two decodings in scripts/vendor/ccl/ccl_v8_value_deserializer.py.
+
+Negative int32 values: V8 writes an int32 (tag 'I') as a zigzag varint, in which 1 is -1,
+3 is -2 and 2 is 1
+(https://github.com/v8/v8/blob/b874e87e3898e3a952a859e0b85f047e4615371f/src/objects/value-serializer.cc#L434-L444,
+https://github.com/v8/v8/blob/b874e87e3898e3a952a859e0b85f047e4615371f/src/objects/value-serializer.cc#L635-L636).
 
 V8 writes a string whose content is one-byte as tag '"', a varint length and the bytes,
 and one-byte string data is Latin-1. An ArrayBuffer (tag 'B') is raw bytes and must stay
@@ -45,6 +50,22 @@ class OneByteStringTests(unittest.TestCase):
         value = _read(b'B\x03a\xb7b')
         self.assertIsInstance(value, bytes)
         self.assertEqual(value, b'a\xb7b')
+
+
+
+class ZigZagInt32Tests(unittest.TestCase):
+    def test_minus_one(self):
+        self.assertEqual(_read(b'I\x01'), -1)
+
+    def test_minus_two(self):
+        self.assertEqual(_read(b'I\x03'), -2)
+
+    def test_positive(self):
+        self.assertEqual(_read(b'I\x02'), 1)
+
+    def test_int32_min(self):
+        # zigzag(-2147483648) = 4294967295, varint ff ff ff ff 0f.
+        self.assertEqual(_read(b'I\xff\xff\xff\xff\x0f'), -2147483648)
 
 
 if __name__ == '__main__':
