@@ -2,7 +2,7 @@
 
 Code copied in from another repository so the tool can read disk images and
 acquisitions without asking the examiner to install anything. Every file is
-unmodified except three in ccl/, whose section says what differs.
+unmodified except four in ccl/, whose section says what differs.
 
 ## qnxprobe.py
 
