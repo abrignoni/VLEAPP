@@ -142,7 +142,7 @@ same virtual environment.
 
 ```
 python packaging/build.py exe          # dist/VLEAPP/, and dist/VLEAPP.app on macOS
-python packaging/build.py smoke        # run what it built, without opening a window
+python packaging/build.py smoke        # run what it built; on Windows its window opens briefly
 python packaging/build.py installer    # Windows: Inno Setup installer; macOS: .dmg; Linux: AppImage
 python packaging/build.py linux-packages  # Linux: .deb and .rpm around dist/VLEAPP/ (dpkg-deb, rpmbuild)
 ```
