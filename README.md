@@ -18,8 +18,19 @@ Download a pre-built release, no Python installation required, from
 | macOS (Intel) | `VLEAPP-*-macos-x64.dmg` |
 | Linux (Intel/AMD) | `VLEAPP-*-linux-x64.AppImage` |
 | Linux (ARM) | `VLEAPP-*-linux-arm64.AppImage` |
+| Debian, Ubuntu (Intel/AMD, ARM) | `VLEAPP-*-linux-x64.deb`, `VLEAPP-*-linux-arm64.deb` |
+| Fedora and other RPM-based Linux (Intel/AMD, ARM) | `VLEAPP-*-linux-x64.rpm`, `VLEAPP-*-linux-arm64.rpm` |
 
 Each download holds one program, `vleapp`. `SHA256SUMS.txt` in each release lets you check a download.
+
+The `.deb` and `.rpm` hold the same build as the AppImage and put `vleapp` on the PATH,
+with a menu entry. Like the AppImage, they need glibc 2.35 or newer. Install one with your
+package manager, from the folder you downloaded it to:
+
+```
+sudo apt install ./VLEAPP-<version>-linux-x64.deb
+sudo dnf install ./VLEAPP-<version>-linux-x64.rpm
+```
 
 **GUI**: open VLEAPP the usual way: by double-clicking `vleapp.exe` from the zip on
 Windows, VLEAPP in Applications on macOS, or the AppImage on Linux. Started without
@@ -32,7 +43,8 @@ output folder must already exist. On Windows, use `vleapp.exe` from the zip.
 vleapp.exe -t fs -i C:\path\to\extraction -o C:\path\to\output\
 ```
 
-On Linux, run the AppImage with the same arguments. On macOS it is inside the app; to
+On Linux, run the AppImage with the same arguments, or `vleapp` itself once the `.deb` or
+`.rpm` is installed. On macOS it is inside the app; to
 type just `vleapp` in a terminal, link it onto your PATH once:
 
 ```
@@ -132,6 +144,7 @@ same virtual environment.
 python packaging/build.py exe          # dist/VLEAPP/, and dist/VLEAPP.app on macOS
 python packaging/build.py smoke        # run what it built, without opening a window
 python packaging/build.py installer    # Windows: Inno Setup installer; macOS: .dmg; Linux: AppImage
+python packaging/build.py linux-packages  # Linux: .deb and .rpm around dist/VLEAPP/ (dpkg-deb, rpmbuild)
 ```
 
 `exe --onefile` makes `dist/vleapp` (`dist\vleapp.exe` on Windows) as a single file
