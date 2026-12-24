@@ -364,12 +364,12 @@ __artifacts_v2__ = {
         "name": "Ford SYNC WinCE - GPS Positions In Log",
         "description": "GPS readings written into the module's message log (MsgLog), one row "
                        "per line: the latitude and longitude fields as the line states them, a "
-                       "decimal value derived from each, and the altitude, heading, speed and "
+                       "decimal value derived from each where one can be, and the altitude, heading, speed and "
                        "satellite fields as stored.",
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-10",
-        "last_update_date": "2026-10-10",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
         "notes": "From lines of Windows/LogFiles/MsgLog<n>.txt that carry "
@@ -390,7 +390,11 @@ __artifacts_v2__ = {
                  "pattern alone and is not taken from the unit's code. The derived columns "
                  "read the second and third numbers as minutes and the first as degrees with "
                  "89 subtracted for latitude and 179 for longitude, the minutes moving the "
-                 "value away from zero. Those two offsets are not taken from the unit's own "
+                 "value away from zero. When the first number equals its offset, the three numbers "
+                 "do not say which side of the equator or of Greenwich the position is on. HLAT "
+                 "and HLONG are not used to decide it, because their meaning is not established "
+                 "here. That derived value is left blank and the as stored column holds the "
+                 "reading. None of the 338 lines fell there. Those two offsets are not taken from the unit's own "
                  "code. They are the ones that reproduce an independent parse of the same "
                  "unit, which gave the same latitude on 320 and the same longitude on 311 of "
                  "the 338 lines to four decimals; the remaining 18 and 27 lines all have a "
@@ -1031,7 +1035,7 @@ def ford_sync_wince_log_phone_connections(context):
 
 
 def _gps_decimal(degrees, minutes, fraction, offset):
-    """Decimal degrees from one position field, or '' when the minutes do not fit.
+    """Decimal degrees from one position field, or '' when the minutes do not fit or the side of zero is lost.
 
     The third number is ten-thousandths of a minute. The offset is the value taken from
     the first number; see the artifact notes for what supports it.
@@ -1039,6 +1043,8 @@ def _gps_decimal(degrees, minutes, fraction, offset):
     if len(fraction) > 4 or int(minutes) > 59:
         return ''
     whole = int(degrees) - offset
+    if whole == 0:
+        return ''  # a position within one degree of zero reads the same on both sides
     part = (int(minutes) + int(fraction) / 10000) / 60
     return round(whole - part if whole < 0 else whole + part, 6)
 
