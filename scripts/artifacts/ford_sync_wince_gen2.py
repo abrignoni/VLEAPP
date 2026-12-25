@@ -31,29 +31,30 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.2",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-11-03",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
         "notes": "From the SMSstore table of UserData/SMS_<address>.db, one database per "
-                 "handset. Tested on two SYNC Gen2 units, a 2014 Ford Edge SEL and a 2011 Ford "
-                 "Explorer XLT, read from the file sets extracted from each unit's flash "
-                 "image. The Edge held 49 messages in one database and the Explorer held none. "
-                 "Message Time is the time column, stored as text with the month first: across "
-                 "the 49 rows a value above 12 occurs 20 times in the second position and "
-                 "never in the first. It has no time zone and is written out as if it were UTC "
-                 "with no offset applied. The tested rows ran from 2011 to 2014, so the "
-                 "reading is the unit's clock or the handset's and which is not established "
-                 "here. Whether a row is a received or a sent message is not recorded in a "
-                 "column. Read Status is the readstatus column as stored and held 0 on every "
-                 "tested row; the Name column was empty on every tested row. Handset Address "
-                 "is the twelve hex digits in the file name, shown with colons; a database "
-                 "named with twelve zeros was present and empty on both units. The SMS_CANNED "
-                 "databases beside these hold the same 15 stock replies in every file on both "
-                 "units and are not read. A row establishes that the module stored this text "
-                 "for the handset. It does not establish who read or wrote it. The second "
-                 "pattern finds these files at the root of the partition image that holds "
-                 "them, read with -t raw, where the path has no UserData folder; the Edge's "
-                 "partition3.img gave the same 49 rows as its extracted file set.",
+                 "handset. Tested on two SYNC Gen2 units, a 2014 Ford Edge SEL and a 2011 "
+                 "Ford Explorer XLT, read from the file sets extracted from each unit's "
+                 "flash image. The Edge held 49 messages in one database and the Explorer "
+                 "held none. Message Time is the time column, stored as text with the "
+                 "month first: across the 49 rows a value above 12 occurs 20 times in the "
+                 "second position and never in the first. It has no time zone and is "
+                 "reported as text and not as a UTC time. The tested rows ran from 2010 "
+                 "to 2014. Which clock the time came from is not established here. "
+                 "Whether a row is a received or a sent message is not recorded in a "
+                 "column. Read Status is the readstatus column as stored and held 0 on "
+                 "every tested row; the Name column was empty on every tested row. "
+                 "Handset Address is the twelve hex digits in the file name, shown with "
+                 "colons; a database named with twelve zeros was present and empty on "
+                 "both units. The SMS_CANNED databases beside these hold the same 15 "
+                 "stock replies in every file on both units and are not read. A row "
+                 "establishes that the module stored this text for the handset. It does "
+                 "not establish who read or wrote it. The second pattern finds these "
+                 "files at the root of the partition image that holds them, read with -t "
+                 "raw, where the path has no UserData folder; the Edge's partition3.img "
+                 "gave the same 49 rows as its extracted file set.",
         "paths": ('*/UserData/SMS_*.db*', '*/SMS_*.db*'),
         "sample_data": {
             "xtrmp_item014_files": "2014 Ford Edge SEL, SYNC Gen2, extracted file set | 49 rows",
@@ -197,7 +198,7 @@ def ford_sync_wince_gen2_text_messages(context):
             data_list.append((_message_time(time_text), sender or '', name or '', body or '',
                               read_status, address, context.get_relative_path(file_found)))
 
-    data_headers = (('Message Time', 'datetime'), 'Address', 'Name', 'Message',
+    data_headers = ('Message Time', 'Address', 'Name', 'Message',
                     'Read Status (as stored)', 'Handset Address', 'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
 

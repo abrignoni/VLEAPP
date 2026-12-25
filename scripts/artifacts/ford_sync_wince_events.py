@@ -62,129 +62,131 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.7",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-10",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
-        "notes": "From Windows/LogFiles/MsgLog<n>.txt and from DiskImages/partition<n>.img, "
-                 "the raw partition an acquisition carries, which is read as bytes with no "
-                 "file system followed. Tested on ten units from their acquisition folders: "
-                 "eight SYNC Gen1 (Ford Escape 2010 to 2014, Edge 2013, Fusion 2019) and two "
-                 "SYNC Gen2 (2014 Ford Edge SEL, 2011 Ford Explorer XLT). They gave 2,389 rows "
-                 "in all, 2,225 of them on the two Gen2 units; one Gen2 unit had no log file "
-                 "in its extracted set and gave 886 rows from its partition image alone. The "
-                 "image holds log text that is in no log file, so it gives more than the "
-                 "files: on the two Gen2 units in free clusters and in allocated clusters "
-                 "whose "
-                 "text no listed file holds, and on the Gen1 units in the slack of listed "
-                 "files. "
+        "notes": "From Windows/LogFiles/MsgLog<n>.txt and from "
+                 "DiskImages/partition<n>.img, the raw partition an acquisition carries, "
+                 "which is read as bytes with no file system followed. Tested on ten "
+                 "units from their acquisition folders: eight SYNC Gen1 (Ford Escape 2010 "
+                 "to 2014, Edge 2013, Fusion 2019) and two SYNC Gen2 (2014 Ford Edge SEL, "
+                 "2011 Ford Explorer XLT). They gave 2,389 rows in all, 2,225 of them on "
+                 "the two Gen2 units; one Gen2 unit had no log file in its extracted set "
+                 "and gave 886 rows from its partition image alone. The image holds log "
+                 "text that is in no log file, so it gives more than the files: on the "
+                 "two Gen2 units in free clusters and in allocated clusters whose text no "
+                 "listed file holds, and on the Gen1 units in the slack of listed files. "
                  "The log text saved beside a crash dump, "
-                 "Windows/DumpFiles/<dump>/<dump>.RTL, is read too; on three tested units it "
-                 "held 40 distinct event lines, none of them in a log file and all of them "
-                 "also in the partition image, so it added no row to those runs and is the "
-                 "Source File of "
-                 "those 40 rows. A line found in more than one place is reported once, with "
-                 "Times Found; lines are the same line when the event, detail, values and "
-                 "tick are the same. When an extracted file and the partition image both hold "
-                 "the line, the row keeps the extracted file's reading (the clock columns, "
-                 "Offset and Source File) and the image is added to Times Found and Where "
-                 "Found; the image's reading is kept only when the file's has no derived "
-                 "clock and the image's has one, which did not occur on the tested units. 40 "
-                 "lines, on five Gen1 units and the 2014 Edge, had two readings that "
-                 "differed: on 37 one reading had a derived clock and the other none; on one "
-                 "both gave the same derived clock and one reading lacked the clock bias and "
-                 "the before clock; on two both gave the same derived clock and only the "
-                 "extracted file's reading lacked the before clock. None had two readings "
-                 "with different derived clocks. "
-                 "Which lines exist depends on the generation: door, gear, park "
-                 "lamp, ignition, reboot and USB lines came only from Gen2, phone lines only "
-                 "from the Gen1 version 5 unit, and odometer lines from both. No event line "
-                 "carries a date. Two other lines do: the log save line ('start saving "
-                 "retailmsg at', written month first) and, on Gen2, the clock service line "
-                 "('SyncClockSvc!MFDMessageThreadProc: (YMDhms)', written year first, about "
-                 "once a minute). Derived Clock is the clock of the nearest such line plus the "
-                 "difference in ticks read as milliseconds, and it is filled only when that "
-                 "line and the event stand in one unbroken stretch of log text with ticks that "
-                 "never go down. Nearest Clock Line, Clock Line Kind and Seconds From Clock "
-                 "Line show what it was derived from; the further apart, the more a clock "
-                 "change in between can put it off. 1,516 of the 2,389 rows have a "
-                 "derived clock. Derived Clock From Clock Line Before and Derived Clock From "
-                 "Clock "
-                 "Line After are worked out the same way from the last clock line written "
-                 "before the event and the first written after it in that stretch, and each "
-                 "is empty when the stretch has no clock line on that side. Derived Clock "
-                 "equalled one of the two on every tested row. 719 rows have the first, "
-                 "1,206 the second and 409 both. On 123 of the 409 the two differ, and on 44, "
-                 "all "
-                 "on the two Gen2 units, by more than two seconds, from 8 seconds to "
-                 "95,048,841 seconds. Why the two clock lines disagree there is not "
-                 "established, and nothing here says which is right. "
-                 "The reading of ticks as milliseconds was checked: on the 2014 Edge "
-                 "all 76 pairs of consecutive clock service lines in one stretch agreed with "
-                 "it to within two seconds, and in the four places where a save line and a "
-                 "clock service line stood together they gave the same clock to within five "
-                 "seconds. Across the log files, 35 of 78 pairs of save lines agreed with it "
-                 "and the others span a change of the clock. The derived clock was compared "
-                 "with an independent parse of the 2014 Edge: of 167 door events with a clock, "
-                 "100 matched a door event of the same kind within two seconds. The other 67 "
-                 "have no counterpart in it within two seconds, and why was not resolved. The "
-                 "clock is the module's own and can be unset; readings in 2003 and 2010 occur. "
-                 "Clock Bias Minutes is the Bias value of the nearest clock service bias line "
-                 "in the same stretch, as stored; the log states it as time zone plus user "
-                 "offset, 300 and 360 occurred on the 2014 Edge, and it is empty where the "
+                 "Windows/DumpFiles/<dump>/<dump>.RTL, is read too; on three tested units "
+                 "it held 40 distinct event lines, none of them in a log file and all of "
+                 "them also in the partition image, so it added no row to those runs and "
+                 "is the Source File of those 40 rows. A line found in more than one "
+                 "place is reported once, with Times Found; lines are the same line when "
+                 "the event, detail, values and tick are the same. When an extracted file "
+                 "and the partition image both hold the line, the row keeps the extracted "
+                 "file's reading (the clock columns, Offset and Source File) and the "
+                 "image is added to Times Found and Where Found; the image's reading is "
+                 "kept only when the file's has no derived clock and the image's has one, "
+                 "which did not occur on the tested units. 40 lines, on five Gen1 units "
+                 "and the 2014 Edge, had two readings that differed: on 37 one reading "
+                 "had a derived clock and the other none; on one both gave the same "
+                 "derived clock and one reading lacked the clock bias and the before "
+                 "clock; on two both gave the same derived clock and only the extracted "
+                 "file's reading lacked the before clock. None had two readings with "
+                 "different derived clocks. Which lines exist depends on the generation: "
+                 "door, gear, park lamp, ignition, reboot and USB lines came only from "
+                 "Gen2, phone lines only from the Gen1 version 5 unit, and odometer lines "
+                 "from both. No event line carries a date. Two other lines are used for "
+                 "one: the log save line ('start saving retailmsg at', written month "
+                 "first) and, on Gen2, the clock service line "
+                 "('SyncClockSvc!MFDMessageThreadProc: (YMDhms)', written year first, "
+                 "about once a minute). Derived Clock is the clock of the nearest such "
+                 "line plus the difference in ticks read as milliseconds, and it is "
+                 "filled only when that line and the event stand in one unbroken stretch "
+                 "of log text with ticks that never go down. Nearest Clock Line, Clock "
+                 "Line Kind and Seconds From Clock Line show what it was derived from; "
+                 "the further apart, the more a clock change in between can put it off. "
+                 "1,516 of the 2,389 rows have a derived clock. Derived Clock From Clock "
+                 "Line Before and Derived Clock From Clock Line After are worked out the "
+                 "same way from the last clock line written before the event and the "
+                 "first written after it in that stretch, and each is empty when the "
+                 "stretch has no clock line on that side. Derived Clock equalled one of "
+                 "the two on every tested row. 719 rows have the first, 1,206 the second "
+                 "and 409 both. On 123 of the 409 the two differ, and on 44, all on the "
+                 "two Gen2 units, by more than two seconds, from 8 seconds to 95,048,841 "
+                 "seconds. Why the two clock lines disagree there is not established, and "
+                 "nothing here says which is right. The reading of ticks as milliseconds "
+                 "was checked: on the 2014 Edge all 76 pairs of consecutive clock service "
+                 "lines in one stretch agreed with it to within two seconds, and in the "
+                 "four places where a save line and a clock service line stood together "
+                 "they gave the same clock to within five seconds. Across the log files, "
+                 "35 of 78 pairs of save lines agreed with it and the others span a "
+                 "change of the clock. The derived clock was compared with an independent "
+                 "parse of the 2014 Edge: of 167 door events with a clock, 100 matched a "
+                 "door event of the same kind within two seconds. The other 67 have no "
+                 "counterpart in it within two seconds, and why was not resolved. The "
+                 "clock can be wrong: readings in 2003 and 2010 occur. Clock Bias Minutes "
+                 "is the Bias value of the nearest clock service bias line in the same "
+                 "stretch, as stored; the log states it as time zone plus user offset, "
+                 "300 and 360 occurred on the 2014 Edge, and it is empty where the "
                  "stretch has no such line. It is not applied to the clock. Value is the "
-                 "number on the line as stored: the gear position, park lamp status, ignition "
-                 "state, USB port, reboot source code or odometer reading. Nothing available "
-                 "here documents the gear, ignition or reboot values, and that independent "
-                 "parse labelled the same gear value differently at different times, so no "
-                 "label is given. Where a park lamp line matched one of its events by time, "
-                 "status 0 was labelled off 32 times and status 1 on 28 times and off 4 times; "
-                 "the value is left as stored. The Gen1 odometer line carries two numbers, "
-                 "shown as Value and Second Value; the Gen2 line carries one. The log repeats "
-                 "the odometer reading, so it is reported when it changes "
-                 "within a stretch. "
-                 "A stretch of the image starts where a cluster does, so an odometer line of the "
-                 "image can be one an extracted file held and left out as a repeat of the "
-                 "reading before it. Any image odometer line whose text an extracted file left "
-                 "out that way is left out of the image's reading too, which was 11 lines on "
-                 "five Gen1 units. A line of the image that starts on a cluster boundary with no "
-                 "line break as the byte before it is not reported either: the cluster before "
-                 "it on the disk need not be the one before it in the log, and the digits read "
-                 "can then be the tail of the tick. One such line was left out, on the 2014 "
-                 "Edge, and the run log counts them. "
-                 "A line of the image can also run from one cluster into the next one on the "
-                 "disk. A FAT image shows whether the two follow each other in a listed file, "
-                 "and they did for every such line on the Gen1 units. "
-                 "On an exFAT image nothing shows it, so Where Found adds 'crosses a cluster "
-                 "boundary' to every such line, also when an extracted or listed file holds the "
-                 "same text: a number that crosses the boundary, the tick included, can be the "
-                 "digits of two lines. 20 rows on the two Gen2 units carry it. "
-                 "For phone lines Detail is the device name and Value is the address on the "
-                 "line. Where Found says where the lines of a row sit, and lists every place "
-                 "when a row was found more than once. A row from a log file of the extracted "
-                 "set reads 'extracted file'. For an exFAT partition image the vendored reader "
-                 "reads the allocation bitmap and the files the directory tree lists: 'free "
-                 "cluster' is a cluster the bitmap has clear, 'in a listed file' an allocated "
-                 "cluster whose line text a listed file also holds, and 'allocated cluster, in "
-                 "no listed file' an allocated cluster whose line text no listed file holds. "
-                 "The last two are decided by comparing text, not by following each file's "
-                 "clusters. On the 2014 Edge 932 rows sat only in free "
-                 "clusters, 355 only in "
-                 "allocated clusters in no listed file and 52 in a listed file; on the 2011 "
-                 "Explorer 513 and 373, with no listed file holding any. Why those clusters "
-                 "are allocated is not established. The eight Gen1 partition images are FAT "
-                 "with 2,048-byte sectors. For a FAT image the reader gives the clusters the "
-                 "allocation table has free and the cluster chain of every listed file, so a "
-                 "line is placed by its offset and no text is compared: 'in a listed file' is "
-                 "inside a file's bytes, 'slack of a listed file' is in a cluster of a listed "
-                 "file's chain past the file's recorded size, and 'allocated cluster, in no "
-                 "listed file' is any other byte the table does not have free. On the Gen1 "
-                 "units 16 of the 164 rows sat only in the slack of a listed file, and none "
-                 "sat "
-                 "in a free cluster or outside every listed file's chain. An image the reader "
-                 "does not read as exFAT or FAT, or "
-                 "cannot read, reads 'file system not read'; no tested image did. A row "
-                 "records that the module logged that line. It "
-                 "does not establish who opened a door or drove the vehicle.",
+                 "number on the line as stored: the gear position, park lamp status, "
+                 "ignition state, USB port, reboot source code or odometer reading. "
+                 "Nothing available here documents the gear, ignition or reboot values, "
+                 "and that independent parse labelled the same gear value differently at "
+                 "different times, so no label is given. Where a park lamp line matched "
+                 "one of its events by time, status 0 was labelled off 32 times and "
+                 "status 1 on 28 times and off 4 times; the value is left as stored. The "
+                 "Gen1 odometer line carries two numbers, shown as Value and Second "
+                 "Value; the Gen2 line carries one. The log repeats the odometer reading, "
+                 "so it is reported when it changes within a stretch. A stretch of the "
+                 "image starts where a cluster does, so an odometer line of the image can "
+                 "be one an extracted file held and left out as a repeat of the reading "
+                 "before it. Any image odometer line whose text an extracted file left "
+                 "out that way is left out of the image's reading too, which was 11 lines "
+                 "on five Gen1 units. A line of the image that starts on a cluster "
+                 "boundary with no line break as the byte before it is not reported "
+                 "either: the cluster before it on the disk need not be the one before it "
+                 "in the log, and the digits read can then be the tail of the tick. One "
+                 "such line was left out, on the 2014 Edge, and the run log counts them. "
+                 "A line of the image can also run from one cluster into the next one on "
+                 "the disk. A FAT image shows whether the two follow each other in a "
+                 "listed file, and they did for every such line on the Gen1 units. On an "
+                 "exFAT image nothing shows it, so Where Found adds 'crosses a cluster "
+                 "boundary' to every such line, also when an extracted or listed file "
+                 "holds the same text: a number that crosses the boundary, the tick "
+                 "included, can be the digits of two lines. 20 rows on the two Gen2 units "
+                 "carry it. For phone lines Detail is the device name and Value is the "
+                 "address on the line. Where Found says where the lines of a row sit, and "
+                 "lists every place when a row was found more than once. A row from a log "
+                 "file of the extracted set reads 'extracted file'. For an exFAT "
+                 "partition image the vendored reader reads the allocation bitmap and the "
+                 "files the directory tree lists: 'free cluster' is a cluster the bitmap "
+                 "has clear, 'in a listed file' an allocated cluster whose line text a "
+                 "listed file also holds, and 'allocated cluster, in no listed file' an "
+                 "allocated cluster whose line text no listed file holds. The last two "
+                 "are decided by comparing text, not by following each file's clusters. "
+                 "On the 2014 Edge 932 rows sat only in free clusters, 355 only in "
+                 "allocated clusters in no listed file and 52 in a listed file; on the "
+                 "2011 Explorer 513 and 373, with no listed file holding any. Why those "
+                 "clusters are allocated is not established. The eight Gen1 partition "
+                 "images are FAT with 2,048-byte sectors. For a FAT image the reader "
+                 "gives the clusters the allocation table has free and the cluster chain "
+                 "of every listed file, so a line is placed by its offset and no text is "
+                 "compared: 'in a listed file' is inside a file's bytes, 'slack of a "
+                 "listed file' is in a cluster of a listed file's chain past the file's "
+                 "recorded size, and 'allocated cluster, in no listed file' is any other "
+                 "byte the table does not have free. On the Gen1 units 16 of the 164 rows "
+                 "sat only in the slack of a listed file, and none sat in a free cluster "
+                 "or outside every listed file's chain. An image the reader does not read "
+                 "as exFAT or FAT, or cannot read, reads 'file system not read'; no "
+                 "tested image did. A row records that the module logged that line. It "
+                 "does not establish who opened a door or drove the vehicle. A clock line "
+                 "states no time zone itself. On Gen2 a separate Bias line states a time "
+                 "zone bias, shown in the Clock Bias Minutes column and not applied. The "
+                 "derived clocks are calculated from the clock lines. They are reported "
+                 "as text with no offset applied, and which zone they are in is not "
+                 "established here.",
         "paths": (
             '*/Windows/LogFiles/MsgLog*.txt*',
             '*/Windows/DumpFiles/*.RTL',
@@ -216,55 +218,60 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.4",
         "creation_date": "2026-10-10",
-        "last_update_date": "2026-10-10",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
-        "notes": "From Windows/LogFiles/MsgLog<n>.txt, the log text beside a crash dump and "
-                 "DiskImages/partition<n>.img, read the way the Log Events artifact reads "
-                 "them. Three lines are reported. 'PhoneCore: Connecting to phone: [<name>] "
-                 "(0x<address>). Attempt = <n>.' is a Connection Attempt: Device Name is the "
-                 "name in brackets, Value the address shown in lower case with colons and "
-                 "Attempt the number on the line. Earlier Gen1 versions write it as 'CBTPhone: "
-                 "Connecting to phone: [<name>] (0x<address>)' with no attempt number, and "
-                 "Attempt is then empty, as it is on one line of the 2014 Edge that is cut "
-                 "short. 'Phone::OnPhoneHFPPortConnected: Last connected phone BT_ADDr=' is "
-                 "Connected: Value is the eight hexadecimal digits the line holds after a "
-                 "two-character prefix, in lower case, and on the seven tested lines they "
-                 "equalled the last eight digits of an address in a Connection Attempt line of "
-                 "the same unit. 'Phone::OnPhoneHFPPortDisconnected (<n>)' is Disconnected: "
-                 "Value is the number in parentheses as stored, 131073 on all 22 tested lines, "
-                 "and the line names no device. Tested on ten units from their acquisition "
-                 "folders, eight SYNC Gen1 and two SYNC Gen2. Nine gave rows, 425 in all: six "
-                 "earlier Gen1 units 81 attempts between them, none with an attempt number, "
-                 "the Gen1 version 5 unit (2019 Ford Fusion) 86 attempts, the 2014 Ford Edge "
-                 "SEL 185 attempts and 2 disconnects, and the 2011 Ford Explorer XLT 44 "
-                 "attempts, 7 connected lines and 20 disconnects. One Gen1 unit held none of "
-                 "these lines. An attempt is the module trying to connect to a paired phone. "
-                 "It does so whether or not the phone answers: on the Edge, lines saying the "
-                 "attempt hit a timeout stood in the same log. It does not establish that the "
-                 "phone connected. No reported line carries a date. Derived Clock, Nearest "
-                 "Clock Line, Clock Line Kind, Seconds From Clock Line and Clock Bias are "
-                 "worked out as in the Log Events artifact, whose notes give the checks behind "
-                 "them; 345 of the 425 rows have a derived clock, and on the Gen1 units that "
-                 "clock is in 2003, the unit's own clock and not a calendar date to rely on. "
-                 "Derived Clock From Clock Line Before and Derived Clock From Clock Line After "
-                 "are as in that artifact too: 127 rows have both, and on 50 the two differ by "
-                 "more than two seconds, which of them is right not being established. A "
-                 "line found in a log file and again in the partition image is one row, with "
-                 "Times Found. The row keeps the extracted file's reading (the clock columns, "
+        "notes": "From Windows/LogFiles/MsgLog<n>.txt, the log text beside a crash dump "
+                 "and DiskImages/partition<n>.img, read the way the Log Events artifact "
+                 "reads them. Three lines are reported. 'PhoneCore: Connecting to phone: "
+                 "[<name>] (0x<address>). Attempt = <n>.' is a Connection Attempt: Device "
+                 "Name is the name in brackets, Value the address shown in lower case "
+                 "with colons and Attempt the number on the line. Earlier Gen1 versions "
+                 "write it as 'CBTPhone: Connecting to phone: [<name>] (0x<address>)' "
+                 "with no attempt number, and Attempt is then empty, as it is on one line "
+                 "of the 2014 Edge that is cut short. 'Phone::OnPhoneHFPPortConnected: "
+                 "Last connected phone BT_ADDr=' is Connected: Value is the eight "
+                 "hexadecimal digits the line holds after a two-character prefix, in "
+                 "lower case, and on the seven tested lines they equalled the last eight "
+                 "digits of an address in a Connection Attempt line of the same unit. "
+                 "'Phone::OnPhoneHFPPortDisconnected (<n>)' is Disconnected: Value is the "
+                 "number in parentheses as stored, 131073 on all 22 tested lines, and the "
+                 "line names no device. Tested on ten units from their acquisition "
+                 "folders, eight SYNC Gen1 and two SYNC Gen2. Nine gave rows, 425 in all: "
+                 "six earlier Gen1 units 81 attempts between them, none with an attempt "
+                 "number, the Gen1 version 5 unit (2019 Ford Fusion) 86 attempts, the "
+                 "2014 Ford Edge SEL 185 attempts and 2 disconnects, and the 2011 Ford "
+                 "Explorer XLT 44 attempts, 7 connected lines and 20 disconnects. One "
+                 "Gen1 unit held none of these lines. An attempt is the module trying to "
+                 "connect to a paired phone. It does so whether or not the phone answers: "
+                 "on the Edge, lines saying the attempt hit a timeout stood in the same "
+                 "log. It does not establish that the phone connected. No reported line "
+                 "carries a date. Derived Clock, Nearest Clock Line, Clock Line Kind, "
+                 "Seconds From Clock Line and Clock Bias are worked out as in the Log "
+                 "Events artifact, whose notes give the checks behind them; 345 of the "
+                 "425 rows have a derived clock, and on the Gen1 units that clock is in "
+                 "2003, which is not a calendar date to rely on. Derived Clock From Clock "
+                 "Line Before and Derived Clock From Clock Line After are as in that "
+                 "artifact too: 127 rows have both, and on 50 the two differ by more than "
+                 "two seconds, which of them is right not being established. A line found "
+                 "in a log file and again in the partition image is one row, with Times "
+                 "Found. The row keeps the extracted file's reading (the clock columns, "
                  "Offset and Source File) and the image is added to Times Found and Where "
                  "Found; the image's reading is kept only when the file's has no derived "
                  "clock and the image's has one, which did not occur on the tested units. "
-                 "Where Found is as in the Log Events artifact: on the two Gen2 units "
-                 "184 rows sat only in free clusters, 56 only in allocated clusters in no "
+                 "Where Found is as in the Log Events artifact: on the two Gen2 units 184 "
+                 "rows sat only in free clusters, 56 only in allocated clusters in no "
                  "listed file and 18 in a listed file, and on the Gen1 units 2 of the 167 "
-                 "rows sat only in the slack of a listed file. "
-                 "5 rows on the Gen2 units also read 'crosses a cluster boundary'. The image "
-                 "holds log text that no "
-                 "log file holds now, so the rows are what survived, not a full history. "
-                 "Other lines of the same connection code, such as the timeout line, are not "
-                 "reported. A row records that the module logged the line. It does not "
-                 "establish who carried the phone.",
+                 "rows sat only in the slack of a listed file. 5 rows on the Gen2 units "
+                 "also read 'crosses a cluster boundary'. The image holds log text that "
+                 "no log file holds now, so the rows are what survived, not a full "
+                 "history. Other lines of the same connection code, such as the timeout "
+                 "line, are not reported. A row records that the module logged the line. "
+                 "It does not establish who carried the phone. A clock line states no "
+                 "time zone itself. On Gen2 a separate Bias line states a time zone bias, "
+                 "shown in the Clock Bias column and not applied. The derived clocks are "
+                 "calculated from the clock lines. They are reported as text with no "
+                 "offset applied, and which zone they are in is not established here.",
         "paths": (
             '*/Windows/LogFiles/MsgLog*.txt*',
             '*/Windows/DumpFiles/*.RTL',
@@ -297,48 +304,52 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.4",
         "creation_date": "2026-10-10",
-        "last_update_date": "2026-10-10",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
-        "notes": "From lines of the form 'device: <n>. [<name>] [0x0000<address>], active = "
-                 "<a>, primary = <p>, pairorder = <o>' in Windows/LogFiles/MsgLog<n>.txt, the "
-                 "log text beside a crash dump and DiskImages/partition<n>.img, read the way "
-                 "the Log Events artifact reads them. The log writes the device list again and "
-                 "again, so lines with the same name, address and four numbers are one row. "
-                 "Times Found is how many times the line was found across every source, and a "
-                 "line in an extracted file is counted again where the image holds it. Device "
-                 "Address is the 12 hexadecimal digits in the second bracket, shown in lower "
-                 "case with colons. Tested on ten units from their acquisition folders, eight "
-                 "SYNC Gen1 and two SYNC Gen2: 1,803 line readings (937 in the partition "
-                 "images, 866 in the extracted log files and crash dump text, a line present "
-                 "in both counted in both) gave 39 rows holding 33 device addresses, counted "
-                 "per unit. On the eight Gen1 units the addresses were the same ones the "
-                 "Paired Devices In Log artifact reads from the log files. The 2014 Edge's two "
-                 "extracted log files hold no such line and the Explorer's extracted set has "
-                 "no log file, so their rows came from the partition image alone: 2 rows for 1 "
-                 "address on the 2014 Ford Edge SEL and 7 rows for 6 addresses on the 2011 "
-                 "Ford Explorer XLT, all in free clusters or in allocated clusters in no "
-                 "listed file. An independent parse of the Explorer listed 7 Bluetooth "
-                 "addresses, and the 6 here are among them. A device has more than one row "
-                 "when its numbers, or its name, differ between lines; on the tested units "
-                 "only the numbers differed. Active and Primary are shown as stored and what "
-                 "each value stands for is not documented here; Pair Order is the number the "
-                 "line calls pairorder. No such line carries a date. Earliest Derived Clock "
-                 "and Latest Derived Clock are the lowest and highest clock derived for the "
-                 "row's lines, worked out as in the Log Events artifact, whose notes give the "
-                 "checks behind it; 26 of the 39 rows have one, in 2003 on the Gen1 units, "
-                 "which is the unit's own clock and not a calendar date to rely on, and in "
-                 "2020 on 2 rows of the Explorer. Where Found is as in the Log Events "
-                 "artifact and lists every place the row's lines sat. "
-                 "One row of the 2011 Explorer also reads 'crosses a cluster boundary'. "
-                 "Source File is the first matched "
-                 "file that held the row, extracted files before the partition image and "
-                 "each in path order; on the tested units that is an extracted file for the "
-                 "30 rows of the Gen1 units and the partition image for the 9 rows of the "
-                 "Gen2 units, and Where Found says where else the line sat. "
-                 "The text after pairorder on the line is not surfaced. A row records that the "
-                 "module listed the device as paired in its log. It does not establish when "
-                 "the device was paired or who carried it.",
+        "notes": "From lines of the form 'device: <n>. [<name>] [0x0000<address>], active "
+                 "= <a>, primary = <p>, pairorder = <o>' in "
+                 "Windows/LogFiles/MsgLog<n>.txt, the log text beside a crash dump and "
+                 "DiskImages/partition<n>.img, read the way the Log Events artifact reads "
+                 "them. The log writes the device list again and again, so lines with the "
+                 "same name, address and four numbers are one row. Times Found is how "
+                 "many times the line was found across every source, and a line in an "
+                 "extracted file is counted again where the image holds it. Device "
+                 "Address is the 12 hexadecimal digits in the second bracket, shown in "
+                 "lower case with colons. Tested on ten units from their acquisition "
+                 "folders, eight SYNC Gen1 and two SYNC Gen2: 1,803 line readings (937 in "
+                 "the partition images, 866 in the extracted log files and crash dump "
+                 "text, a line present in both counted in both) gave 39 rows holding 33 "
+                 "device addresses, counted per unit. On the eight Gen1 units the "
+                 "addresses were the same ones the Paired Devices In Log artifact reads "
+                 "from the log files. The 2014 Edge's two extracted log files hold no "
+                 "such line and the Explorer's extracted set has no log file, so their "
+                 "rows came from the partition image alone: 2 rows for 1 address on the "
+                 "2014 Ford Edge SEL and 7 rows for 6 addresses on the 2011 Ford Explorer "
+                 "XLT, all in free clusters or in allocated clusters in no listed file. "
+                 "An independent parse of the Explorer listed 7 Bluetooth addresses, and "
+                 "the 6 here are among them. A device has more than one row when its "
+                 "numbers, or its name, differ between lines; on the tested units only "
+                 "the numbers differed. Active and Primary are shown as stored and what "
+                 "each value stands for is not documented here; Pair Order is the number "
+                 "the line calls pairorder. No such line carries a date. Earliest Derived "
+                 "Clock and Latest Derived Clock are the lowest and highest clock derived "
+                 "for the row's lines, worked out as in the Log Events artifact, whose "
+                 "notes give the checks behind it; 26 of the 39 rows have one, in 2003 on "
+                 "the Gen1 units, which is not a calendar date to rely on, and in 2020 on "
+                 "2 rows of the Explorer. Where Found is as in the Log Events artifact "
+                 "and lists every place the row's lines sat. One row of the 2011 Explorer "
+                 "also reads 'crosses a cluster boundary'. Source File is the first "
+                 "matched file that held the row, extracted files before the partition "
+                 "image and each in path order; on the tested units that is an extracted "
+                 "file for the 30 rows of the Gen1 units and the partition image for the "
+                 "9 rows of the Gen2 units, and Where Found says where else the line sat. "
+                 "The text after pairorder on the line is not surfaced. A row records "
+                 "that the module listed the device as paired in its log. It does not "
+                 "establish when the device was paired or who carried it. The clock lines "
+                 "these are calculated from state no time zone. Both clocks are reported "
+                 "as text with no offset applied, and which zone they are in is not "
+                 "established here.",
         "paths": (
             '*/Windows/LogFiles/MsgLog*.txt*',
             '*/Windows/DumpFiles/*.RTL',
@@ -370,54 +381,58 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.4",
         "creation_date": "2026-10-10",
-        "last_update_date": "2026-10-10",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
-        "notes": "From Windows/LogFiles/MsgLog<n>.txt, the log text beside a crash dump and "
-                 "DiskImages/partition<n>.img, read the way the Log Events artifact reads "
-                 "them. Five lines are reported. 'CBTPairSvc::ActivateBTDevice() : Device "
-                 "<address>, 0x.., 0x..' is Device Activated and "
+        "notes": "From Windows/LogFiles/MsgLog<n>.txt, the log text beside a crash dump "
+                 "and DiskImages/partition<n>.img, read the way the Log Events artifact "
+                 "reads them. Five lines are reported. 'CBTPairSvc::ActivateBTDevice() : "
+                 "Device <address>, 0x.., 0x..' is Device Activated and "
                  "'CBTPairSvc::DeActivateBTDevice() : Device <address>, 0x..' is Device "
                  "Deactivated: Device Address is the 12 hexadecimal digits on the line, "
-                 "shown in lower case with colons, and Values After Address holds the one or"
-                 " two hexadecimal values that follow it as stored, which nothing available "
-                 "here documents. 'PhoneCore:CCallHistoryList: Saved to "
-                 "[\\windows\\phonebook\\CH<address>.xml]' is Call List Saved, with the address"
-                 " taken from the file name. 'EmergencyAssist::HandlePhoneStatusEvent "
-                 "EVM_BTPHONE_CONNECT.' and the same with DISCONNECT are Assist Phone "
-                 "Connect and Assist Phone Disconnect; those lines name no device. Tested on"
-                 " ten units from their acquisition folders, eight SYNC Gen1 and two SYNC "
-                 "Gen2. Eight gave rows, 837 in all: 373 activations, 366 deactivations, 49 "
-                 "call list saves and, on the 2011 Ford Explorer XLT only, 10 assist "
-                 "connects and 39 assist disconnects. Two Gen1 units held none of these "
-                 "lines. The words activated and deactivated are the log's own; what the "
-                 "module does at that point is not documented here, so a row does not by "
-                 "itself establish that a call or a connection took place. A call list save "
-                 "line records that the module logged saving the call list file for that "
-                 "device at that point in the log. The call list document carries no date of"
-                 " its own saving. No reported line carries a date. Derived Clock, Nearest "
-                 "Clock Line, Clock Line Kind, Seconds From Clock Line and Clock Bias are "
-                 "worked out as in the Log Events artifact, whose notes give the checks "
-                 "behind them; 629 of the 837 rows have a derived clock, in 2003 on the Gen1"
-                 " units, which is the unit's own clock and not a calendar date to rely on. "
-                 "Derived Clock From Clock Line Before and Derived Clock From Clock Line "
-                 "After are as in that artifact too: 183 rows have both, and on 17 the two "
+                 "shown in lower case with colons, and Values After Address holds the one "
+                 "or two hexadecimal values that follow it as stored, which nothing "
+                 "available here documents. 'PhoneCore:CCallHistoryList: Saved to "
+                 "[\\windows\\phonebook\\CH<address>.xml]' is Call List Saved, with the "
+                 "address taken from the file name. "
+                 "'EmergencyAssist::HandlePhoneStatusEvent EVM_BTPHONE_CONNECT.' and the "
+                 "same with DISCONNECT are Assist Phone Connect and Assist Phone "
+                 "Disconnect; those lines name no device. Tested on ten units from their "
+                 "acquisition folders, eight SYNC Gen1 and two SYNC Gen2. Eight gave "
+                 "rows, 837 in all: 373 activations, 366 deactivations, 49 call list "
+                 "saves and, on the 2011 Ford Explorer XLT only, 10 assist connects and "
+                 "39 assist disconnects. Two Gen1 units held none of these lines. The "
+                 "words activated and deactivated are the log's own; what the module does "
+                 "at that point is not documented here, so a row does not by itself "
+                 "establish that a call or a connection took place. A call list save line "
+                 "records that the module logged saving the call list file for that "
+                 "device at that point in the log. The call list document carries no date "
+                 "of its own saving. No reported line carries a date. Derived Clock, "
+                 "Nearest Clock Line, Clock Line Kind, Seconds From Clock Line and Clock "
+                 "Bias are worked out as in the Log Events artifact, whose notes give the "
+                 "checks behind them; 629 of the 837 rows have a derived clock, in 2003 "
+                 "on the Gen1 units, which is not a calendar date to rely on. Derived "
+                 "Clock From Clock Line Before and Derived Clock From Clock Line After "
+                 "are as in that artifact too: 183 rows have both, and on 17 the two "
                  "differ by more than two seconds, which of them is right not being "
-                 "established. "
-                 "A line found in a log file and again in the partition image is one row, "
-                 "with Times Found. The row keeps the extracted file's reading (the clock "
-                 "columns, Offset and Source File) and the image is added to Times Found and "
-                 "Where Found; the image's reading is kept only when the file's has no "
-                 "derived clock and the image's has one, which did not occur on the tested "
-                 "units. Where Found is as in the Log Events artifact: on the two Gen2 "
-                 "units 385 rows sat only in free clusters, 121 only in allocated clusters "
-                 "in no listed file and 35 in a listed file, and on the Gen1 units 4 of the "
-                 "296 rows sat only in the slack of a listed file. "
-                 "7 rows on the Gen2 units also read 'crosses a cluster boundary'. The image "
-                 "holds log text "
-                 "that no log file holds now, so the rows are what survived, not a "
-                 "full history. A row records that the module logged the line. It does not "
-                 "establish who carried the device.",
+                 "established. A line found in a log file and again in the partition "
+                 "image is one row, with Times Found. The row keeps the extracted file's "
+                 "reading (the clock columns, Offset and Source File) and the image is "
+                 "added to Times Found and Where Found; the image's reading is kept only "
+                 "when the file's has no derived clock and the image's has one, which did "
+                 "not occur on the tested units. Where Found is as in the Log Events "
+                 "artifact: on the two Gen2 units 385 rows sat only in free clusters, 121 "
+                 "only in allocated clusters in no listed file and 35 in a listed file, "
+                 "and on the Gen1 units 4 of the 296 rows sat only in the slack of a "
+                 "listed file. 7 rows on the Gen2 units also read 'crosses a cluster "
+                 "boundary'. The image holds log text that no log file holds now, so the "
+                 "rows are what survived, not a full history. A row records that the "
+                 "module logged the line. It does not establish who carried the device. A "
+                 "clock line states no time zone itself. On Gen2 a separate Bias line "
+                 "states a time zone bias, shown in the Clock Bias column and not "
+                 "applied. The derived clocks are calculated from the clock lines. They "
+                 "are reported as text with no offset applied, and which zone they are in "
+                 "is not established here.",
         "paths": (
             '*/Windows/LogFiles/MsgLog*.txt*',
             '*/Windows/DumpFiles/*.RTL',
@@ -452,60 +467,63 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.4",
         "creation_date": "2026-10-10",
-        "last_update_date": "2026-10-10",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
-        "notes": "From Windows/LogFiles/MsgLog<n>.txt, the log text beside a crash dump and "
-                 "DiskImages/partition<n>.img, read the way the Log Events artifact reads "
-                 "them. 'PM: PlatformSetSystemPowerState( <name> ) started.' is Power State "
-                 "Started, and State Or Change is the name on the line: waiton, waitsuspend, "
-                 "suspend, displayonly, infotainment, reboot and vhm occurred on the tested "
-                 "units. The names are the log's own and what each state does is not "
-                 "documented here. Lines of the same call that give a number in place of a "
-                 "name are not reported. 'SM: <name>CoreStateMachine::onEvent SystemState: "
-                 "sysRunSt:<a>-><b> HmiSt: SysReady: IgnSt: PwrMode: DrvDstr:' is System State "
-                 "Change, reported only when one or more of the six pairs differs, and State "
-                 "Or Change then lists the pairs that differ, as written. Two state machines "
-                 "write the line. A change is one row when the event, the change and the tick "
-                 "are the same. On the tested unit no change was written by both machines at "
-                 "the same tick. Tested on ten units from their acquisition folders, eight "
-                 "SYNC Gen1 and two SYNC Gen2, which gave 2,279 rows: 1,071 power state starts "
-                 "on all ten units and 1,208 system state changes, all on the Gen1 version 5 "
-                 "unit (2019 Ford Fusion). Of those 1,208, 893 change only DrvDstr "
-                 "between 0 and 1, 162 change only HmiSt, and 153 change IgnSt, PwrMode or "
-                 "sysRunSt, "
-                 "such as IgnSt:Run->Off with PwrMode:Run->Access. What DrvDstr stands for is "
-                 "not established here. No reported line carries a date. Derived Clock, "
-                 "Nearest Clock Line, Clock Line Kind, Seconds From Clock Line and Clock Bias "
-                 "are worked out as in the Log Events artifact, whose notes give the checks "
-                 "behind them; 1,424 of the 2,279 rows have a derived clock, in 2003 on the "
-                 "Gen1 units, which is the unit's own clock and not a calendar date to rely "
-                 "on. Derived Clock From Clock Line Before and Derived Clock From Clock Line "
-                 "After are as in that artifact too: 207 rows have both, and on 158 the two "
-                 "differ by more than two seconds, which of them is right not being "
-                 "established. A line found in a log file and again in the partition image is "
-                 "one row, "
+        "notes": "From Windows/LogFiles/MsgLog<n>.txt, the log text beside a crash dump "
+                 "and DiskImages/partition<n>.img, read the way the Log Events artifact "
+                 "reads them. 'PM: PlatformSetSystemPowerState( <name> ) started.' is "
+                 "Power State Started, and State Or Change is the name on the line: "
+                 "waiton, waitsuspend, suspend, displayonly, infotainment, reboot and vhm "
+                 "occurred on the tested units. The names are the log's own and what each "
+                 "state does is not documented here. Lines of the same call that give a "
+                 "number in place of a name are not reported. 'SM: "
+                 "<name>CoreStateMachine::onEvent SystemState: sysRunSt:<a>-><b> HmiSt: "
+                 "SysReady: IgnSt: PwrMode: DrvDstr:' is System State Change, reported "
+                 "only when one or more of the six pairs differs, and State Or Change "
+                 "then lists the pairs that differ, as written. Two state machines write "
+                 "the line. A change is one row when the event, the change and the tick "
+                 "are the same. On the tested unit no change was written by both machines "
+                 "at the same tick. Tested on ten units from their acquisition folders, "
+                 "eight SYNC Gen1 and two SYNC Gen2, which gave 2,279 rows: 1,071 power "
+                 "state starts on all ten units and 1,208 system state changes, all on "
+                 "the Gen1 version 5 unit (2019 Ford Fusion). Of those 1,208, 893 change "
+                 "only DrvDstr between 0 and 1, 162 change only HmiSt, and 153 change "
+                 "IgnSt, PwrMode or sysRunSt, such as IgnSt:Run->Off with "
+                 "PwrMode:Run->Access. What DrvDstr stands for is not established here. "
+                 "No reported line carries a date. Derived Clock, Nearest Clock Line, "
+                 "Clock Line Kind, Seconds From Clock Line and Clock Bias are worked out "
+                 "as in the Log Events artifact, whose notes give the checks behind them; "
+                 "1,424 of the 2,279 rows have a derived clock, in 2003 on the Gen1 "
+                 "units, which is not a calendar date to rely on. Derived Clock From "
+                 "Clock Line Before and Derived Clock From Clock Line After are as in "
+                 "that artifact too: 207 rows have both, and on 158 the two differ by "
+                 "more than two seconds, which of them is right not being established. A "
+                 "line found in a log file and again in the partition image is one row, "
                  "with Times Found. The row keeps the extracted file's reading (the clock "
-                 "columns, Offset and Source File) and the image is added to Times Found and "
-                 "Where Found; the image's reading is kept only when the file's has no "
-                 "derived clock and the image's has one, which did not occur on the tested "
-                 "units. On the 2019 Fusion 16 lines got a derived clock from the image that "
-                 "differed from the one the log file gives, by 148 to 5,364,340 seconds: each "
-                 "stands between two log save lines of the log file whose clocks disagree, "
-                 "and the image's stretch held only the earlier one. The row shows the log "
-                 "file's reading, with both clocks in the before and after columns. Where "
-                 "Found is as in the Log Events artifact; on the Gen1 units 7 "
-                 "of the 1,556 rows sat only in the slack of a listed file. As in that "
-                 "artifact, "
-                 "a line of the image that starts on a cluster boundary with no line break "
-                 "before it is not reported, because its tick can be cut: 3 such lines were "
-                 "left out, 2 on the 2019 Fusion, where a log file holds both lines with a "
-                 "longer tick, and 1 on the 2014 Edge. "
-                 "9 rows on the Gen2 units also read 'crosses a cluster boundary'. The image "
-                 "holds "
-                 "log text that no log file holds now, so the rows are what "
-                 "survived, not a full history. A row records that the module logged the line. "
-                 "It does not establish who was in the vehicle.",
+                 "columns, Offset and Source File) and the image is added to Times Found "
+                 "and Where Found; the image's reading is kept only when the file's has "
+                 "no derived clock and the image's has one, which did not occur on the "
+                 "tested units. On the 2019 Fusion 16 lines got a derived clock from the "
+                 "image that differed from the one the log file gives, by 148 to "
+                 "5,364,340 seconds: each stands between two log save lines of the log "
+                 "file whose clocks disagree, and the image's stretch held only the "
+                 "earlier one. The row shows the log file's reading, with both clocks in "
+                 "the before and after columns. Where Found is as in the Log Events "
+                 "artifact; on the Gen1 units 7 of the 1,556 rows sat only in the slack "
+                 "of a listed file. As in that artifact, a line of the image that starts "
+                 "on a cluster boundary with no line break before it is not reported, "
+                 "because its tick can be cut: 3 such lines were left out, 2 on the 2019 "
+                 "Fusion, where a log file holds both lines with a longer tick, and 1 on "
+                 "the 2014 Edge. 9 rows on the Gen2 units also read 'crosses a cluster "
+                 "boundary'. The image holds log text that no log file holds now, so the "
+                 "rows are what survived, not a full history. A row records that the "
+                 "module logged the line. It does not establish who was in the vehicle. A "
+                 "clock line states no time zone itself. On Gen2 a separate Bias line "
+                 "states a time zone bias, shown in the Clock Bias column and not "
+                 "applied. The derived clocks are calculated from the clock lines. They "
+                 "are reported as text with no offset applied, and which zone they are in "
+                 "is not established here.",
         "paths": (
             '*/Windows/LogFiles/MsgLog*.txt*',
             '*/Windows/DumpFiles/*.RTL',
@@ -536,49 +554,51 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.5",
         "creation_date": "2026-10-10",
-        "last_update_date": "2026-10-10",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
-        "notes": "From Windows/LogFiles/MsgLog<n>.txt, the log text beside a crash dump and "
-                 "DiskImages/partition<n>.img, read the way the Log Events artifact reads "
-                 "them. Two lines state a date and time: the log save line ('SYSHEALTH: start "
-                 "saving retailmsg at', written month first) and, on Gen2, the clock service "
-                 "line ('SyncClockSvc!MFDMessageThreadProc: (YMDhms)', written year first). "
-                 "Clock On Line is the value the line states, written out with no offset "
-                 "applied. These are the lines the Log Events artifact derives its clock from, "
-                 "shown here as rows of their own because each one records that the module was "
-                 "running and logging at that reading of its clock. Tested on ten units from "
-                 "their acquisition folders, eight SYNC Gen1 and two SYNC Gen2, which gave "
-                 "1,077 rows: 441 log save lines and 636 clock service lines. The eight Gen1 "
-                 "units gave 123 rows, log save lines only, and every reading fell in 2003, so "
-                 "on those units it is the unit's own clock and not a calendar date to rely "
-                 "on. The 2014 Ford Edge SEL gave 589 rows with readings from 2010 to 2020 and "
-                 "the 2011 Ford Explorer XLT 365 rows with readings from 2010 to 2033; a "
-                 "reading outside the vehicle's life is the clock being unset or wrong, and "
-                 "nothing here says which readings were right. The clock service line also has "
-                 "a Bias line beside it, which the Log Events artifact shows and which is not "
-                 "applied here. An independent parse of the two Gen2 units listed 414 and 239 "
-                 "distinct time update times; all 407 and 229 clock service readings here are "
-                 "among them. Its log save start times equal the reading a save line states on "
-                 "22 of 182 and 15 of 136 distinct save readings here. For a further 102 and "
-                 "74, a clock service reading among the 50 clock service lines either side in "
-                 "the image, plus the difference in ticks read as milliseconds, gives that "
-                 "parse's time to within a second. A control that shifted that parse's times "
-                 "by 37 seconds matched 9 and 13 the same way, so a few of these may be "
-                 "chance. That fits that parse working its time out from a clock service line "
-                 "and the tick count, where Clock On Line shows what the save line states, and "
-                 "the two clocks did not always agree. The remaining 58 and 47 were not "
-                 "reproduced either way. A line found in more than one place is one row, with "
-                 "Times Found, and Offset and Source File are the extracted file's when one "
-                 "holds the line. Where Found is as in the Log Events artifact. On the Gen1 "
-                 "units 14 of the 123 rows came from the partition image alone, and all 14 "
-                 "sat in the slack of a listed file. "
-                 "17 rows on the Gen2 units also read 'crosses a cluster boundary'. The Log "
-                 "Save Clock Readings artifact "
-                 "lists the "
-                 "save lines of the log files with their line numbers; this one adds the "
-                 "partition image and the clock service line. A row records what the module's "
-                 "clock read when it wrote the line.",
+        "notes": "From Windows/LogFiles/MsgLog<n>.txt, the log text beside a crash dump "
+                 "and DiskImages/partition<n>.img, read the way the Log Events artifact "
+                 "reads them. Two lines state a date and time: the log save line "
+                 "('SYSHEALTH: start saving retailmsg at', written month first) and, on "
+                 "Gen2, the clock service line ('SyncClockSvc!MFDMessageThreadProc: "
+                 "(YMDhms)', written year first). Clock On Line is the value the line "
+                 "states, written out with no offset applied. These are the lines the Log "
+                 "Events artifact derives its clock from, shown here as rows of their own "
+                 "because each one records that the module was running and wrote that "
+                 "date and time in its log. Tested on ten units from their acquisition "
+                 "folders, eight SYNC Gen1 and two SYNC Gen2, which gave 1,077 rows: 441 "
+                 "log save lines and 636 clock service lines. The eight Gen1 units gave "
+                 "123 rows, log save lines only, and every reading fell in 2003, so on "
+                 "those units it is not a calendar date to rely on. The 2014 Ford Edge "
+                 "SEL gave 589 rows with readings from 2010 to 2020 and the 2011 Ford "
+                 "Explorer XLT 365 rows with readings from 2010 to 2033; a reading "
+                 "outside the vehicle's life is wrong, and nothing here says which of the "
+                 "others were right. The clock service line also has a Bias line beside "
+                 "it, which the Log Events artifact shows and which is not applied here. "
+                 "An independent parse of the two Gen2 units listed 414 and 239 distinct "
+                 "time update times; all 407 and 229 clock service readings here are "
+                 "among them. Its log save start times equal the reading a save line "
+                 "states on 22 of 182 and 15 of 136 distinct save readings here. For a "
+                 "further 102 and 74, a clock service reading among the 50 clock service "
+                 "lines either side in the image, plus the difference in ticks read as "
+                 "milliseconds, gives that parse's time to within a second. A control "
+                 "that shifted that parse's times by 37 seconds matched 9 and 13 the same "
+                 "way, so a few of these may be chance. That fits that parse working its "
+                 "time out from a clock service line and the tick count, where Clock On "
+                 "Line shows what the save line states, and the two clocks did not always "
+                 "agree. The remaining 58 and 47 were not reproduced either way. A line "
+                 "found in more than one place is one row, with Times Found, and Offset "
+                 "and Source File are the extracted file's when one holds the line. Where "
+                 "Found is as in the Log Events artifact. On the Gen1 units 14 of the 123 "
+                 "rows came from the partition image alone, and all 14 sat in the slack "
+                 "of a listed file. 17 rows on the Gen2 units also read 'crosses a "
+                 "cluster boundary'. The Log Save Clock Readings artifact lists the save "
+                 "lines of the log files with their line numbers; this one adds the "
+                 "partition image and the clock service line. A row records the date and "
+                 "time the module wrote on that line. The line itself states no time "
+                 "zone. Clock On Line is reported as text, and which zone it is in is not "
+                 "established here.",
         "paths": (
             '*/Windows/LogFiles/MsgLog*.txt*',
             '*/Windows/DumpFiles/*.RTL',
@@ -608,33 +628,35 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
-        "notes": "From LargeOutputFiles/image.nbo, the raw NAND image an acquisition carries, "
-                 "matched inside an acquisition folder or given on its own with the "
-                 "single-file input type. The image stores each 2,048-byte page followed by 64 "
-                 "spare bytes; the spare bytes are dropped and the result is searched for "
-                 "complete call list documents, the same <Device> XML the module keeps as "
-                 "Windows/phonebook/CH<address>.xml. No file system is followed, and only a "
-                 "document complete from its opening to its closing tag is read. Tested on the "
-                 "images of eight SYNC Gen1 units (Ford Escape 2010 to 2014, Edge 2013, Fusion "
-                 "2019). The page layout is checked by the data: on the seven units of "
-                 "versions 2 to 4, dropping the spare bytes gave exactly the entries of the "
-                 "live call list files, no more and no fewer, where reading the image as "
-                 "stored gave the same on two units and fewer or none on five. On the version "
-                 "5 unit (2019 Ford Fusion) the image held 33 distinct documents, older and "
-                 "current, with 161 distinct entries against 59 in the live files. An "
-                 "independent parse of that unit listed 130 distinct calls and all 130 are "
-                 "among the 161, with the same time, number and list. Entries that are also in "
-                 "the live files appear here too. Call List decodes the list type as the Call "
-                 "History artifact does. Call Time comes from the entry's time attribute, "
-                 "which only version 5 writes, and has no time zone; it is written out as if "
-                 "it were UTC with no offset applied. Documents Holding It counts the distinct "
-                 "documents in the image that contain the entry. An image whose size is not a "
-                 "whole number of 2,112-byte pages is not read; that was the case for the two "
-                 "tested SYNC Gen2 images. An entry records that the module held this call "
-                 "list entry at some time. It does not establish who used the handset.",
+        "notes": "From LargeOutputFiles/image.nbo, the raw NAND image an acquisition "
+                 "carries, matched inside an acquisition folder or given on its own with "
+                 "the single-file input type. The image stores each 2,048-byte page "
+                 "followed by 64 spare bytes; the spare bytes are dropped and the result "
+                 "is searched for complete call list documents, the same <Device> XML the "
+                 "module keeps as Windows/phonebook/CH<address>.xml. No file system is "
+                 "followed, and only a document complete from its opening to its closing "
+                 "tag is read. Tested on the images of eight SYNC Gen1 units (Ford Escape "
+                 "2010 to 2014, Edge 2013, Fusion 2019). The page layout is checked by "
+                 "the data: on the seven units of versions 2 to 4, dropping the spare "
+                 "bytes gave exactly the entries of the live call list files, no more and "
+                 "no fewer, where reading the image as stored gave the same on two units "
+                 "and fewer or none on five. On the version 5 unit (2019 Ford Fusion) the "
+                 "image held 33 distinct documents, older and current, with 161 distinct "
+                 "entries against 59 in the live files. An independent parse of that unit "
+                 "listed 130 distinct calls and all 130 are among the 161, with the same "
+                 "time, number and list. Entries that are also in the live files appear "
+                 "here too. Call List decodes the list type as the Call History artifact "
+                 "does. Call Time comes from the entry's time attribute, which among the "
+                 "tested Gen1 units only the version 5 unit writes, and has no time zone; "
+                 "it is reported as text and not as a UTC time. Documents Holding It "
+                 "counts the distinct documents in the image that contain the entry. An "
+                 "image whose size is not a whole number of 2,112-byte pages is not read; "
+                 "that was the case for the two tested SYNC Gen2 images. An entry records "
+                 "that the module held this call list entry at some time. It does not "
+                 "establish who used the handset.",
         "paths": ('*/LargeOutputFiles/image.nbo',),
         "sample_data": {
             "xtrmp_item002_nand": "2013 Ford Edge, SYNC Gen1v2, NAND image | 14 rows",
@@ -663,48 +685,47 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.2",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-10",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
-        "notes": "From DiskImages/partition<n>.img, the raw partition an acquisition carries. "
-                 "The image is searched as bytes for complete call list documents, the same "
-                 "<Device> XML the module keeps as Windows/phonebook/CH<address>.xml. Only a "
-                 "document complete from its opening to its closing tag, in one unbroken "
-                 "stretch of the image, is read. Only an exFAT image is searched. Where Found "
-                 "says where the documents holding "
-                 "an entry sit, and lists every place when several documents hold it: 'free "
-                 "cluster' is a cluster the bitmap has clear, 'in a listed file' an allocated "
-                 "cluster whose document text a listed file also holds, and 'allocated "
-                 "cluster, in no listed file' an allocated cluster whose document text no "
-                 "listed file holds. The last two are decided by comparing text, not by "
-                 "following each file's clusters. Run on two SYNC Gen2 units from their "
-                 "acquisition folders. On the 2011 Ford Explorer XLT no listed file held a "
-                 "call "
-                 "list document, and it gave 85 entries from 2 documents, 18 in free clusters "
-                 "and "
-                 "67 in allocated clusters in no listed file. Why those clusters are allocated "
-                 "is not established. The 2014 Ford Edge SEL gave 75 entries from 3 documents: "
-                 "68 also in a listed file, 61 of those in a free cluster as well, and 7 only "
-                 "in free clusters. Compared with an independent parse of each unit: on the "
-                 "Edge its 75 distinct calls are exactly these 75 by number, list and handset; "
-                 "on the Explorer all 78 of its calls are among the 85 by time, number, list "
-                 "and handset, and the other 7, all in allocated clusters in no listed file, "
-                 "are not in it. Entries that are also in the live call list files appear here "
-                 "too. Call List decodes the list type as the Call History artifact does. Call "
-                 "Time comes from the entry's time attribute and has no time zone; it is "
-                 "written out as if it were UTC with no offset applied. All 85 Explorer "
-                 "entries carried it and none of the 75 Edge entries did. Name held an empty "
-                 "string on 46 of the 85 and 65 of the 75, where the entry carries no name. "
-                 "Documents Holding It counts the distinct documents in the image that "
-                 "contain the entry, and First Offset is the byte offset of the first of them. "
-                 "Documents Holding It held 1 on all 85 Explorer rows and 1 to 3 on the Edge. "
-                 "Handset Address held one value on all 75 Edge rows and two across the "
-                 "Explorer's 85. "
-                 "The eight SYNC Gen1 partition images are FAT, are not searched here and gave "
-                 "no rows. Counted apart from this artifact, they hold 1 to 5 call list "
-                 "documents each, 22 in all, and every one sits inside a listed file. An "
-                 "entry records that the module held this call list entry at some time. It "
-                 "does not establish who used the handset.",
+        "notes": "From DiskImages/partition<n>.img, the raw partition an acquisition "
+                 "carries. The image is searched as bytes for complete call list "
+                 "documents, the same <Device> XML the module keeps as "
+                 "Windows/phonebook/CH<address>.xml. Only a document complete from its "
+                 "opening to its closing tag, in one unbroken stretch of the image, is "
+                 "read. Only an exFAT image is searched. Where Found says where the "
+                 "documents holding an entry sit, and lists every place when several "
+                 "documents hold it: 'free cluster' is a cluster the bitmap has clear, "
+                 "'in a listed file' an allocated cluster whose document text a listed "
+                 "file also holds, and 'allocated cluster, in no listed file' an "
+                 "allocated cluster whose document text no listed file holds. The last "
+                 "two are decided by comparing text, not by following each file's "
+                 "clusters. Run on two SYNC Gen2 units from their acquisition folders. On "
+                 "the 2011 Ford Explorer XLT no listed file held a call list document, "
+                 "and it gave 85 entries from 2 documents, 18 in free clusters and 67 in "
+                 "allocated clusters in no listed file. Why those clusters are allocated "
+                 "is not established. The 2014 Ford Edge SEL gave 75 entries from 3 "
+                 "documents: 68 also in a listed file, 61 of those in a free cluster as "
+                 "well, and 7 only in free clusters. Compared with an independent parse "
+                 "of each unit: on the Edge its 75 distinct calls are exactly these 75 by "
+                 "number, list and handset; on the Explorer all 78 of its calls are among "
+                 "the 85 by time, number, list and handset, and the other 7, all in "
+                 "allocated clusters in no listed file, are not in it. Entries that are "
+                 "also in the live call list files appear here too. Call List decodes the "
+                 "list type as the Call History artifact does. Call Time comes from the "
+                 "entry's time attribute and has no time zone; it is reported as text and "
+                 "not as a UTC time. All 85 Explorer entries carried it and none of the "
+                 "75 Edge entries did. Name held an empty string on 46 of the 85 and 65 "
+                 "of the 75, where the entry carries no name. Documents Holding It counts "
+                 "the distinct documents in the image that contain the entry, and First "
+                 "Offset is the byte offset of the first of them. Documents Holding It "
+                 "held 1 on all 85 Explorer rows and 1 to 3 on the Edge. Handset Address "
+                 "held one value on all 75 Edge rows and two across the Explorer's 85. "
+                 "The eight SYNC Gen1 partition images are FAT, are not searched here and "
+                 "gave no rows. Counted apart from this artifact, they hold 1 to 5 call "
+                 "list documents each, 22 in all, and every one sits inside a listed "
+                 "file. An entry records that the module held this call list entry at "
+                 "some time. It does not establish who used the handset.",
         "paths": ('*/DiskImages/partition*.img',),
         "sample_data": {
             "xtrmp_item002_acq": "2013 Ford Edge, SYNC Gen1v2, acquisition folder | 0 rows, "
@@ -1333,11 +1354,11 @@ def ford_sync_wince_log_device_activity_lines(context):
         lambda image: _listed_event_lines(image, _ACTIVITY, _describe_activity))
     data_list = [row[:4] + row[5:] for row in _one_row_a_line(context, rows)]
 
-    data_headers = (('Derived Clock', 'datetime'),
-                    ('Derived Clock From Clock Line Before', 'datetime'),
-                    ('Derived Clock From Clock Line After', 'datetime'), 'Event',
+    data_headers = ('Derived Clock',
+                    'Derived Clock From Clock Line Before',
+                    'Derived Clock From Clock Line After', 'Event',
                     'Device Address', 'Values After Address (as stored)', 'Tick',
-                    ('Nearest Clock Line', 'datetime'), 'Clock Line Kind',
+                    'Nearest Clock Line', 'Clock Line Kind',
                     'Seconds From Clock Line', 'Clock Bias (as stored)', 'Times Found',
                     'Where Found', 'Offset', 'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
@@ -1351,11 +1372,11 @@ def ford_sync_wince_log_power_lines(context):
         lambda image: _listed_event_lines(image, _POWER, _describe_power))
     data_list = [row[:5] + row[7:] for row in _one_row_a_line(context, rows)]
 
-    data_headers = (('Derived Clock', 'datetime'),
-                    ('Derived Clock From Clock Line Before', 'datetime'),
-                    ('Derived Clock From Clock Line After', 'datetime'), 'Event',
+    data_headers = ('Derived Clock',
+                    'Derived Clock From Clock Line Before',
+                    'Derived Clock From Clock Line After', 'Event',
                     'State Or Change', 'Tick',
-                    ('Nearest Clock Line', 'datetime'), 'Clock Line Kind',
+                    'Nearest Clock Line', 'Clock Line Kind',
                     'Seconds From Clock Line', 'Clock Bias (as stored)', 'Times Found',
                     'Where Found', 'Offset', 'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
@@ -1369,11 +1390,11 @@ def ford_sync_wince_log_phone_lines(context):
         lambda image: _listed_event_lines(image, _PHONE, _describe_phone))
     data_list = _one_row_a_line(context, rows)
 
-    data_headers = (('Derived Clock', 'datetime'),
-                    ('Derived Clock From Clock Line Before', 'datetime'),
-                    ('Derived Clock From Clock Line After', 'datetime'), 'Event',
+    data_headers = ('Derived Clock',
+                    'Derived Clock From Clock Line Before',
+                    'Derived Clock From Clock Line After', 'Event',
                     'Device Name', 'Value', 'Attempt', 'Tick',
-                    ('Nearest Clock Line', 'datetime'), 'Clock Line Kind',
+                    'Nearest Clock Line', 'Clock Line Kind',
                     'Seconds From Clock Line', 'Clock Bias (as stored)',
                     'Times Found', 'Where Found', 'Offset', 'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
@@ -1406,7 +1427,7 @@ def ford_sync_wince_log_paired_device_lines(context):
                  (found, first, last, path, places) in devices.items()]
     data_list.sort(key=lambda row: (row[3], row[4], row[0] == '', row[0]))
 
-    data_headers = (('Earliest Derived Clock', 'datetime'), ('Latest Derived Clock', 'datetime'),
+    data_headers = ('Earliest Derived Clock', 'Latest Derived Clock',
                     'Device Name', 'Device Address', 'Device Number', 'Active (as stored)',
                     'Primary (as stored)', 'Pair Order', 'Times Found', 'Where Found',
                     'Source File')
@@ -1424,7 +1445,7 @@ def ford_sync_wince_log_clock_lines(context):
                  for row, (found, offset, path, places) in rows.items()]
     data_list.sort(key=lambda row: (row[0], row[2]))
 
-    data_headers = (('Clock On Line', 'datetime'), 'Clock Line Kind', 'Tick', 'Times Found',
+    data_headers = ('Clock On Line', 'Clock Line Kind', 'Tick', 'Times Found',
                     'Where Found', 'Offset', 'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
 
@@ -1436,11 +1457,11 @@ def ford_sync_wince_log_events(context):
         _listed_event_lines)
     data_list = _one_row_a_line(context, rows)
 
-    data_headers = (('Derived Clock', 'datetime'),
-                    ('Derived Clock From Clock Line Before', 'datetime'),
-                    ('Derived Clock From Clock Line After', 'datetime'), 'Event', 'Detail',
+    data_headers = ('Derived Clock',
+                    'Derived Clock From Clock Line Before',
+                    'Derived Clock From Clock Line After', 'Event', 'Detail',
                     'Value (as stored)', 'Second Value (as stored)', 'Tick',
-                    ('Nearest Clock Line', 'datetime'),
+                    'Nearest Clock Line',
                     'Clock Line Kind', 'Seconds From Clock Line',
                     'Clock Bias Minutes (as stored)', 'Times Found', 'Where Found', 'Offset',
                     'Source File')
@@ -1538,7 +1559,7 @@ def ford_sync_wince_flash_call_history(context):
             data_list.append(key + (found, relative))
     data_list.sort(key=lambda row: (row[0] == '', row[0]))
 
-    data_headers = (('Call Time', 'datetime'), 'Call List', 'Call List Type (as stored)',
+    data_headers = ('Call Time', 'Call List', 'Call List Type (as stored)',
                     'Name', 'Phone Number', 'Handset Address', 'Documents Holding It',
                     'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
@@ -1606,7 +1627,7 @@ def ford_sync_wince_partition_call_history(context):
     data_list.sort(key=lambda row: (row[0] == '', row[0], row[5], row[4])
                    + tuple(str(cell) for cell in row))
 
-    data_headers = (('Call Time', 'datetime'), 'Call List', 'Call List Type (as stored)',
+    data_headers = ('Call Time', 'Call List', 'Call List Type (as stored)',
                     'Name', 'Phone Number', 'Handset Address', 'Documents Holding It',
                     'Where Found', 'First Offset', 'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
