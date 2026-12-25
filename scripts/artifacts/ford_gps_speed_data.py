@@ -5,17 +5,26 @@ __artifacts_v2__ = {
         "author": "@JaysonU25",
         "version": "0.2",
         "creation_date": "2024-11-20",
-        "last_update_date": "2026-06-29",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
-        "notes": "Time Stamp is the date and time inside the DR data line, stored as if it were "
-                 "UTC with no conversion; the zone of that value is not established here. "
-                 "Unparseable values are kept as stored. Only DR data lines marked GPSDataValid=1 "
-                 "are reported, and identical rows are listed once. These dead reckoning records "
-                 "carry speed and heading and no latitude or longitude, so this artifact has no "
-                 "map. Other lines in the same log do carry coordinates and are read by the "
-                 "positioning log artifact.",
+        "notes": "Time Stamp is the date and time inside the DR data line and is reported "
+                 "as UTC. The value itself names no zone. On the tested image other lines "
+                 "of the same log, at most 39 seconds away, state GPS UTC time, Unix time "
+                 "or UTC time. Measured from the time at the start of each line, 48 of "
+                 "the 49 distinct times agree with the nearest of those lines to within "
+                 "one second, and the other differs by about 15 seconds. It is not the "
+                 "time at the start of the log line. That time is marked UTC too, but on "
+                 "the DR data lines of the tested image it ran about four hours behind "
+                 "this value. Unparseable values are kept as stored. Only DR data lines "
+                 "marked GPSDataValid=1 are reported, and identical rows are listed once. "
+                 "These dead reckoning records carry speed and heading and no latitude or "
+                 "longitude, so this artifact has no map. Other lines in the same log do "
+                 "carry coordinates and are read by the positioning log artifact.",
         "paths": ('*/*fdplog.np.txt*',),
+        "sample_data": {
+            "ford_syncg4_logical": "Ford Sync G4 | 50 rows",
+        },
         "output_types": "standard",
         "artifact_icon": "navigation",
     }

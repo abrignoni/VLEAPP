@@ -7,28 +7,37 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-08-27",
-        "last_update_date": "2026-08-27",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
-        "notes": "From events_metadata in diagnostics_slave.sqlite. The uploaded column is "
-                 "declared INTEGER but holds either a human readable date string or 0 on the "
-                 "tested image; that the string marks an upload is taken from the column "
-                 "name and is not established. Both the parsed value and the string as "
-                 "stored are reported. That string carries no timezone. The Uploaded column "
-                 "stores it as if it were UTC with no offset applied, so it is a clock "
-                 "reading and not an established instant; Uploaded (as stored) holds the "
-                 "original text. uploaded has no Unix time beside it to compare with. In the "
-                 "same database on the tested image, the start_time strings of "
-                 "upload_errors, which use the same format, read as UTC came within 30 "
-                 "seconds of that table's Unix timestamp on all 281 rows and equalled it on "
-                 "269. On the tested image 180 of 424 rows carried a date. "
-                 "create_time is NOT reported as a time: its values range from 19 to 238080, "
-                 "it does not track uptime, and nothing available establishes what it "
-                 "counts, so reporting it as a clock would be a guess. event_type, "
-                 "event_severity and status are undocumented integers and are reported as "
-                 "stored. creator_id is reported as stored and what it identifies is not "
-                 "established; it is not an "
-                 "indication of who was in the vehicle.",
+        "notes": "From events_metadata in diagnostics_slave.sqlite. The uploaded column "
+                 "is declared INTEGER but holds either a human readable date string or 0 "
+                 "on the tested image; that the string marks an upload is taken from the "
+                 "column name and is not established. Both the parsed value and the "
+                 "string as stored are reported. That string carries no timezone. The "
+                 "Uploaded column gives it as text, year first, with no offset applied "
+                 "and not as a UTC time; Uploaded (as stored) holds the original text. On "
+                 "the tested image logs_collected, in the same row, holds a ten digit "
+                 "integer on 392 of 424 rows, including all 180 dated rows. The uploaded "
+                 "string read as UTC was never earlier than that integer read as Unix "
+                 "seconds. On 98 rows it was at most 30 seconds later, and on the other "
+                 "82 from 99 seconds to about seven days later. That does not show that "
+                 "the unit's clock was right. Two dated rows fall in the period the "
+                 "unit's platform log covers. Their strings match the time at the start "
+                 "of the log lines naming the same event, and that clock ran about four "
+                 "hours behind the GPS UTC time stated in the same log. The unit's reset "
+                 "history shows its clock moving back by about four hours twice, so the "
+                 "older rows need not be off by the same amount. In the same database on "
+                 "the tested image, the start_time strings of upload_errors, which use "
+                 "the same format, read as UTC came within 30 seconds of that table's "
+                 "Unix timestamp on all 281 rows and equalled it on 269. On the tested "
+                 "image 180 of 424 rows carried a date. create_time is NOT reported as a "
+                 "time: its values range from 19 to 238080, it does not track uptime, and "
+                 "nothing available establishes what it counts, so reporting it as a "
+                 "clock would be a guess. event_type, event_severity and status are "
+                 "undocumented integers and are reported as stored. creator_id is "
+                 "reported as stored and what it identifies is not established; it is not "
+                 "an indication of who was in the vehicle.",
         "paths": ('*/diagnostics/db/diagnostics_slave.sqlite*',),
         "sample_data": {
             "ford_syncg4_logical": "Ford Sync G4 | 424 rows",
@@ -94,7 +103,7 @@ __artifacts_v2__ = {
 }
 
 import re
-from datetime import datetime, timezone
+from datetime import datetime
 
 import os
 
@@ -104,19 +113,19 @@ from scripts.ilapfuncs import (artifact_processor, convert_unix_ts_to_utc,
 
 
 def _parse_ctime_string(value):
-    """A 'Wed Nov 29 06:41:41 2023' style string, or None.
+    """A 'Wed Nov 29 06:41:41 2023' style string as year first text, or ''.
 
     The device writes no timezone, so the value is taken as written rather than
     shifted. Single digit days are padded with a second space, which strptime
     will not accept, so runs of whitespace are collapsed first.
     """
     if not isinstance(value, str) or not value.strip():
-        return None
+        return ''
     try:
         return datetime.strptime(re.sub(r'\s+', ' ', value.strip()),
-                                 '%a %b %d %H:%M:%S %Y').replace(tzinfo=timezone.utc)
+                                 '%a %b %d %H:%M:%S %Y').strftime('%Y-%m-%d %H:%M:%S')
     except ValueError:
-        return None
+        return ''
 
 
 @artifact_processor
@@ -144,7 +153,7 @@ def ford_diag_events(context):
                           context.get_relative_path(source_path)))
     db.close()
 
-    data_headers = (('Uploaded', 'datetime'), 'Uploaded (as stored)', 'Creator',
+    data_headers = ('Uploaded', 'Uploaded (as stored)', 'Creator',
                     'ECU', 'Event Type (as stored)', 'Severity (as stored)',
                     'Status (as stored)', 'Uptime (as stored)',
                     'create_time (as stored)', 'Event ID', 'Source File')

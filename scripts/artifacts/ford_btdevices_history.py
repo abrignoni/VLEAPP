@@ -6,15 +6,22 @@ __artifacts_v2__ = {
         "author": "@JaysonU25",
         "version": "0.2",
         "creation_date": "2024-11-20",
-        "last_update_date": "2026-10-04",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
-        "notes": "Time is the log's [DD Mon YYYY HH:MM:SS...] stamp. No zone is read from "
-                 "the line; the value is stored as if it were UTC with no conversion, so "
-                 "the true offset is not established. Unparseable values are kept as "
-                 "stored. Device Type holds the Device type text from the log. Event "
-                 "holds \"Device Connected\" or \"Device Disconnected\", set by "
-                 "this artifact from whether the line reads \"appeared\" or "
+        "notes": "Time is the log's [DD Mon YYYY HH:MM:SS...] stamp. The stamp names no "
+                 "zone, so it is reported as text, year first, with no offset applied and "
+                 "not as a UTC time. The tested image holds these logs but no device line "
+                 "in them, so no row was produced. The unit's reset history covers the "
+                 "boots of nine of these logs. On eight the first stamp is within a "
+                 "minute of the reset end time, and on the other it is about four hours "
+                 "earlier. That history shows the clock moving back by about four hours "
+                 "twice. In the last boots, which the platform log covers, it ran about "
+                 "four hours behind GPS UTC for most of the time, so no single offset can "
+                 "be applied. A stamp that cannot be parsed is kept as text with its date "
+                 "parts put year first. Device Type holds the Device type text from the "
+                 "log. Event holds \"Device Connected\" or \"Device Disconnected\", set "
+                 "by this artifact from whether the line reads \"appeared\" or "
                  "\"disappeared\".",
         "paths": ('*/*smartdevicelink.log',),
         "output_types": "standard",
@@ -22,7 +29,7 @@ __artifacts_v2__ = {
     }
 }
 
-from datetime import datetime, timezone
+from datetime import datetime
 
 from scripts.ilapfuncs import artifact_processor
 
@@ -31,7 +38,7 @@ def get_time(line):
     desired_part = line.split("]")[0]
     date = desired_part.split("[")[1].split(" ")
     day, month, year = date[0], date[1], date[2]
-    time = date[3][0:-4]
+    time = date[3]
     return f"{year}-{month}-{day} {time}"
 
 
@@ -39,16 +46,14 @@ def _ts(value):
     value = (value or '').strip()
     if not value:
         return value
+    # The fraction follows a comma or a point and is put back as written.
+    whole, mark, fraction = value.replace(',', '.').partition('.')
     for fmt in ('%Y-%b-%d %H:%M:%S', '%Y-%B-%d %H:%M:%S', '%Y-%m-%d %H:%M:%S'):
         try:
-            return datetime.strptime(value, fmt).replace(tzinfo=timezone.utc)
+            return datetime.strptime(whole, fmt).strftime('%Y-%m-%d %H:%M:%S') + mark + fraction
         except ValueError:
             continue
-    try:
-        dt = datetime.fromisoformat(value.replace('Z', '+00:00'))
-        return dt.replace(tzinfo=timezone.utc) if dt.tzinfo is None else dt.astimezone(timezone.utc)
-    except ValueError:
-        return value
+    return value
 
 
 @artifact_processor
@@ -73,6 +78,6 @@ def get_bt_device_hist(context):
                 if name and serial and uuid and connection_type and row not in data_list:
                     data_list.append(row)
 
-    data_headers = (('Time', 'datetime'), 'Serial', 'Name', 'uuid', 'Device Type',
+    data_headers = ('Time', 'Serial', 'Name', 'uuid', 'Device Type',
                     'Event')
     return data_headers, data_list, context.get_relative_path(source_path)
