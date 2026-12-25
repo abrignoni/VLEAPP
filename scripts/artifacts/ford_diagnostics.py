@@ -52,21 +52,27 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-08-27",
-        "last_update_date": "2026-08-27",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
-        "notes": "From upload_errors in diagnostics_slave.sqlite. timestamp is read as a Unix "
-                 "time, with the unit chosen from the value's magnitude; on the tested image "
-                 "all 281 values were ten digit integers, read as seconds. start_time is a "
-                 "separate human readable string with no timezone and is reported as stored; "
-                 "read as UTC it came within 30 seconds of timestamp on all 281 rows of the "
-                 "tested image and equalled it on 269. "
-                 "boot_count is the unit's own counter and is useful as a sequence: on the "
-                 "tested image 281 errors spanned boot counts 736 to 775 over six days; what "
-                 "increments the counter is not established here. That range falls "
-                 "inside the 677 to 776 window the unit's reset-history.txt records, so the "
-                 "two stores can be read against each other. error_code is an "
-                 "undocumented integer, reported as stored.",
+        "notes": "From upload_errors in diagnostics_slave.sqlite. timestamp is read as a "
+                 "Unix time, with the unit chosen from the value's magnitude; on the "
+                 "tested image all 281 values were ten digit integers, read as seconds. "
+                 "The number appears to come from the unit's own clock. The latest three "
+                 "distinct values on the tested image match the time at the start of log "
+                 "lines that ran about four hours behind the UTC time stated in the same "
+                 "log, and the unit's reset history shows the clock moving back by about "
+                 "four hours twice. Timestamp is therefore text, the number written as a "
+                 "date and time with no offset applied, and not as a UTC time; Timestamp "
+                 "(as stored) holds the number. start_time is a separate human readable "
+                 "string with no timezone and is reported as stored; it came within 30 "
+                 "seconds of Timestamp on all 281 rows of the tested image and equalled "
+                 "it on 269. boot_count is the unit's own counter and is useful as a "
+                 "sequence: on the tested image 281 errors spanned boot counts 736 to 775 "
+                 "over six days; what increments the counter is not established here. "
+                 "That range falls inside the 677 to 776 window the unit's "
+                 "reset-history.txt records, so the two stores can be read against each "
+                 "other. error_code is an undocumented integer, reported as stored.",
         "paths": ('*/diagnostics/db/diagnostics_slave.sqlite*',),
         "sample_data": {
             "ford_syncg4_logical": "Ford Sync G4 | 281 rows",
@@ -160,6 +166,12 @@ def ford_diag_events(context):
     return data_headers, data_list, context.get_relative_path(source_path)
 
 
+def _unit_clock_text(value):
+    """A Unix number as date and time text, or ''. The unit's clock did not run on UTC."""
+    moment = convert_unix_ts_to_utc(value)
+    return moment.strftime('%Y-%m-%d %H:%M:%S') if isinstance(moment, datetime) else ''
+
+
 @artifact_processor
 def ford_diag_upload_errors(context):
     data_list = []
@@ -177,12 +189,12 @@ def ford_diag_upload_errors(context):
         ORDER BY timestamp
     ''')
     for row in cursor.fetchall():
-        data_list.append((convert_unix_ts_to_utc(row[0]), row[1], row[2], row[3],
+        data_list.append((_unit_clock_text(row[0]), row[0], row[1], row[2], row[3],
                           row[4], row[5], row[6], row[7], row[8],
                           context.get_relative_path(source_path)))
     db.close()
 
-    data_headers = (('Timestamp', 'datetime'), 'Start Time (as stored)', 'Boot Count',
+    data_headers = ('Timestamp', 'Timestamp (as stored)', 'Start Time (as stored)', 'Boot Count',
                     'Error Code (as stored)', 'Error Text', 'Duration (seconds)',
                     'Transmitter', 'Wakelock', 'Event ID', 'Source File')
     return data_headers, data_list, context.get_relative_path(source_path)

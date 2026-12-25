@@ -7,7 +7,7 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-08-27",
-        "last_update_date": "2026-10-04",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
         "notes": "From the hmi.analytics lines in every file the paths pattern matches: "
@@ -15,18 +15,21 @@ __artifacts_v2__ = {
                  "a file already read is skipped, and the Source File column names the "
                  "file each row came from. On the tested image four files matched, two of "
                  "them byte identical, and the rows came from fdplog.vn.txt (256), "
-                 "fdplog.vn.txt.0 (254) and pre_fdplog.vn.txt.0 (258). Each event is "
-                 "read as a name and phase line, then the attributes line and the line "
-                 "naming withheld fields that follow it under the same thread id in that "
-                 "file. On the tested image every row carried one thread id, so lines from "
-                 "two threads interleaving was exercised only on a constructed file. The "
-                 "withheld fields are "
-                 "reported by name in the Redacted Fields column: the log line is "
-                 "labelled \"PII Attributes (PII redacted)\" and lists field names without "
-                 "values, so the withheld values cannot be recovered from this log. "
-                 "Attributes are reported as stored. On the tested image the events "
-                 "spanned about 46 hours, so this artifact shows what the logs still "
-                 "held, not the life of the vehicle.",
+                 "fdplog.vn.txt.0 (254) and pre_fdplog.vn.txt.0 (258). Each event is read "
+                 "as a name and phase line, then the attributes line and the line naming "
+                 "withheld fields that follow it under the same thread id in that file. "
+                 "On the tested image every row carried one thread id, so lines from two "
+                 "threads interleaving was exercised only on a constructed file. The "
+                 "withheld fields are reported by name in the Redacted Fields column: the "
+                 "log line is labelled \"PII Attributes (PII redacted)\" and lists field "
+                 "names without values, so the withheld values cannot be recovered from "
+                 "this log. Attributes are reported as stored. Each line's time carries a "
+                 "Z, which marks UTC. On the tested unit two lines in these logs state "
+                 "both the unit's clock and GPS UTC, and show the clock about four hours "
+                 "behind. Timestamp is therefore text, with the line's own digits, "
+                 "without the T and the Z, no offset applied and not as a UTC time. On "
+                 "the tested image the events spanned about 46 hours, so this artifact "
+                 "shows what the logs still held, not the life of the vehicle.",
         "paths": ('*/*fdplog.vn.txt*',),
         "sample_data": {
             "ford_syncg4_logical": "Ford Sync G4 | 768 rows",
@@ -39,7 +42,6 @@ __artifacts_v2__ = {
 import hashlib
 import os
 import re
-from datetime import datetime, timezone
 
 from scripts.ilapfuncs import artifact_processor
 
@@ -60,12 +62,12 @@ def _parse_line(line):
 
 
 def _timestamp(raw):
-    """The log's ISO time, which carries an explicit Z, as a UTC datetime."""
-    try:
-        cleaned = raw.replace('Z', '+00:00')
-        return datetime.fromisoformat(cleaned).astimezone(timezone.utc)
-    except (ValueError, TypeError):
-        return None
+    """The log's ISO time as text, without its T and Z.
+
+    The Z is not kept because the clock of the tested unit did not run on UTC. A time with
+    a numeric offset keeps it.
+    """
+    return raw.replace('T', ' ').removesuffix('Z')
 
 
 def _read(context):
@@ -131,7 +133,7 @@ def ford_nav_search_events(context):
             if redacted:
                 current[4] = redacted.group(1).strip()
 
-    data_headers = (('Timestamp', 'datetime'), 'Event', 'Phase',
+    data_headers = ('Timestamp', 'Event', 'Phase',
                     'Attributes (as stored)', 'Redacted Fields', 'Thread',
                     'Source File')
     return (data_headers, [tuple(row) for row in data_list],
