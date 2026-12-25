@@ -3,11 +3,13 @@ __artifacts_v2__ = {
         "name": "PAS Debug Log (RAM archive) - GPS Locations",
         "description": "GPS locations from a RAM pas_debug.log.1 inside an archivedata tar.gz.",
         "author": "@AlexisBrignoni", "version": "0.2", "creation_date": "2024-04-05",
-        "last_update_date": "2026-06-29", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Latitude/Longitude exposed for the KML map. The log is read in-memory from the "
-                 "tar.gz. Timestamp is the log line's clock reading. No zone is read from the "
-                 "line. The value is stored as if it were UTC, and the offset from UTC is not "
-                 "established. A line with a single digit month, day or hour is left as text.",
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Latitude/Longitude exposed for the KML map. The log is read in-memory "
+                 "from the tar.gz. Timestamp is the log line's clock reading. No zone or "
+                 "offset is read from the line, so the time is reported as text and not "
+                 "as an instant. The log's date is read as month/day/year and written as "
+                 "year-month-day. A single digit month, day or hour is padded with a "
+                 "zero. The offset from UTC is not established.",
         "paths": ('*/archivedata/*.tar.gz',),
         "output_types": ['html', 'tsv', 'timeline', 'lava', 'kml'], "artifact_icon": "map-pin",
     },
@@ -16,16 +18,13 @@ __artifacts_v2__ = {
         "description": "Speed limit values (no road name is reported) from a RAM pas_debug.log.1 "
                        "(tar.gz).",
         "author": "@AlexisBrignoni", "version": "0.2", "creation_date": "2024-04-05",
-        "last_update_date": "2026-06-29", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Timestamp is the log line's clock "
-                 "reading. No zone is read from the "
-                 "line. The value is stored as if it "
-                 "were UTC, and the offset from UTC "
-                 "is not established. A line with a "
-                 "single digit month, day or hour "
-                 "is left as text. Lines containing "
-                 "\"Speed limit invalid\" are left "
-                 "out.", "paths": ('*/archivedata/*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Timestamp is the log line's clock reading. No zone or offset is read "
+                 "from the line, so the time is reported as text and not as an instant. "
+                 "The log's date is read as month/day/year and written as year-month-day. "
+                 "A single digit month, day or hour is padded with a zero. The offset "
+                 "from UTC is not established. Lines containing \"Speed limit invalid\" "
+                 "are left out.", "paths": ('*/archivedata/*.tar.gz',),
         "output_types": "standard", "artifact_icon": "alert-triangle",
     },
     "pasDeGeoTarGzApInfo": {
@@ -34,52 +33,48 @@ __artifacts_v2__ = {
                        "recent \"Extracted BSSID\" line before it, from a RAM pas_debug.log.1 "
                        "(tar.gz).",
         "author": "@AlexisBrignoni", "version": "0.2", "creation_date": "2024-04-05",
-        "last_update_date": "2026-06-29", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Timestamp is the log line's clock "
-                 "reading. No zone is read from the line. "
-                 "The value is stored as if it were UTC, "
-                 "and the offset from UTC is not "
-                 "established. A line with a single digit "
-                 "month, day or hour is left as text.", "paths": ('*/archivedata/*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Timestamp is the log line's clock reading. No zone or offset is read "
+                 "from the line, so the time is reported as text and not as an instant. "
+                 "The log's date is read as month/day/year and written as year-month-day. "
+                 "A single digit month, day or hour is padded with a zero. The offset "
+                 "from UTC is not established.", "paths": ('*/archivedata/*.tar.gz',),
         "output_types": "standard", "artifact_icon": "wifi",
     },
     "pasDeGeoTarGzVSpeed": {
         "name": "PAS Debug Log (RAM archive) - Vehicle Speed",
         "description": "Vehicle speed (kmph) from a RAM pas_debug.log.1 (tar.gz).",
         "author": "@AlexisBrignoni", "version": "0.2", "creation_date": "2024-04-05",
-        "last_update_date": "2026-06-29", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Timestamp is the log line's clock "
-                 "reading. No zone is read from the line. "
-                 "The value is stored as if it were UTC, "
-                 "and the offset from UTC is not "
-                 "established. A line with a single digit "
-                 "month, day or hour is left as text.", "paths": ('*/archivedata/*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Timestamp is the log line's clock reading. No zone or offset is read "
+                 "from the line, so the time is reported as text and not as an instant. "
+                 "The log's date is read as month/day/year and written as year-month-day. "
+                 "A single digit month, day or hour is padded with a zero. The offset "
+                 "from UTC is not established.", "paths": ('*/archivedata/*.tar.gz',),
         "output_types": "standard", "artifact_icon": "navigation",
     },
     "pasDeGeoTarGzTransm": {
         "name": "PAS Debug Log (RAM archive) - Transmission Status",
         "description": "Transmission status from a RAM pas_debug.log.1 (tar.gz).",
         "author": "@AlexisBrignoni", "version": "0.2", "creation_date": "2024-04-05",
-        "last_update_date": "2026-06-29", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Timestamp is the log line's clock "
-                 "reading. No zone is read from the line. "
-                 "The value is stored as if it were UTC, "
-                 "and the offset from UTC is not "
-                 "established. A line with a single digit "
-                 "month, day or hour is left as text.", "paths": ('*/archivedata/*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Timestamp is the log line's clock reading. No zone or offset is read "
+                 "from the line, so the time is reported as text and not as an instant. "
+                 "The log's date is read as month/day/year and written as year-month-day. "
+                 "A single digit month, day or hour is padded with a zero. The offset "
+                 "from UTC is not established.", "paths": ('*/archivedata/*.tar.gz',),
         "output_types": "standard", "artifact_icon": "settings",
     },
     "pasDeGeoTarGzTemp": {
         "name": "PAS Debug Log (RAM archive) - Outside Temperature",
         "description": "Outside air temperature from a RAM pas_debug.log.1 (tar.gz).",
         "author": "@AlexisBrignoni", "version": "0.2", "creation_date": "2024-04-05",
-        "last_update_date": "2026-06-29", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Timestamp is the log line's clock "
-                 "reading. No zone is read from the line. "
-                 "The value is stored as if it were UTC, "
-                 "and the offset from UTC is not "
-                 "established. A line with a single digit "
-                 "month, day or hour is left as text.", "paths": ('*/archivedata/*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Timestamp is the log line's clock reading. No zone or offset is read "
+                 "from the line, so the time is reported as text and not as an instant. "
+                 "The log's date is read as month/day/year and written as year-month-day. "
+                 "A single digit month, day or hour is padded with a zero. The offset "
+                 "from UTC is not established.", "paths": ('*/archivedata/*.tar.gz',),
         "output_types": "standard", "artifact_icon": "thermometer",
     },
     "pasDeGeoTarGzOdometer": {
@@ -88,29 +83,26 @@ __artifacts_v2__ = {
                        "CAppLinkService line before it, not the time of the odometer line itself) "
                        "from a RAM pas_debug.log.1 (tar.gz).",
         "author": "@AlexisBrignoni", "version": "0.2", "creation_date": "2024-04-05",
-        "last_update_date": "2026-06-29", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Timestamp is the clock reading of the "
-                 "most recent CAppLinkService line before "
-                 "the odometer line, not of the odometer "
-                 "line itself, and is blank when there is "
-                 "none. No zone is read from the line. The "
-                 "value is stored as if it were UTC, and "
-                 "the offset from UTC is not established. "
-                 "A line with a single digit month, day or "
-                 "hour is left as text.", "paths": ('*/archivedata/*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "CAppLinkService Line Timestamp is the clock reading of the most recent "
+                 "CAppLinkService line before the odometer line, not of the odometer line "
+                 "itself, and is blank when there is none. No zone or offset is read from "
+                 "the line, so the time is reported as text and not as an instant. The "
+                 "log's date is read as month/day/year and written as year-month-day. A "
+                 "single digit month, day or hour is padded with a zero. The offset from "
+                 "UTC is not established.", "paths": ('*/archivedata/*.tar.gz',),
         "output_types": "standard", "artifact_icon": "activity",
     },
     "pasDeGeoTarGzCurRoad": {
         "name": "PAS Debug Log (RAM archive) - Current Road",
         "description": "Current road from a RAM pas_debug.log.1 (tar.gz).",
         "author": "@AlexisBrignoni", "version": "0.2", "creation_date": "2024-04-05",
-        "last_update_date": "2026-06-29", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Timestamp is the log line's clock "
-                 "reading. No zone is read from the line. "
-                 "The value is stored as if it were UTC, "
-                 "and the offset from UTC is not "
-                 "established. A line with a single digit "
-                 "month, day or hour is left as text.", "paths": ('*/archivedata/*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Timestamp is the log line's clock reading. No zone or offset is read "
+                 "from the line, so the time is reported as text and not as an instant. "
+                 "The log's date is read as month/day/year and written as year-month-day. "
+                 "A single digit month, day or hour is padded with a zero. The offset "
+                 "from UTC is not established.", "paths": ('*/archivedata/*.tar.gz',),
         "output_types": "standard", "artifact_icon": "map",
     },
     "pasDeGeoTarGzVehicle": {
@@ -131,7 +123,6 @@ __artifacts_v2__ = {
 
 import os
 import tarfile
-from datetime import datetime, timezone
 
 from scripts.ilapfuncs import artifact_processor, logdevinfo
 
@@ -139,17 +130,20 @@ from scripts.ilapfuncs import artifact_processor, logdevinfo
 def timeorder(line):
     month, day, yeartime = line.split('/', 3)[0], line.split('/', 3)[1], line.split('/', 3)[2]
     year, time = yeartime.split(' ')[0], yeartime.split(' ')[1]
-    return f'{year}-{month}-{day} {time}'
+    try:
+        # Single digits are padded, so that the text sorts by time.
+        hour, minute, second = time.split(':', 2)
+        return f'{year}-{int(month):02d}-{int(day):02d} {int(hour):02d}:{minute}:{second}'
+    except ValueError:
+        return f'{year}-{month}-{day} {time}'
 
 
 def _ts(value):
-    value = (value or '').strip()
-    if not value:
-        return value
-    try:
-        return datetime.fromisoformat(value).replace(tzinfo=timezone.utc)
-    except ValueError:
-        return value
+    """The log line's own clock reading as text.
+
+    No zone is read from the line. Typed as a datetime, the reading would be shown and stored as UTC.
+    """
+    return (value or '').strip()
 
 
 def _parse(context):
@@ -243,56 +237,56 @@ def _parse(context):
 @artifact_processor
 def pasDeGeoTarGzGps(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Latitude', 'Longitude', 'Heading', 'Log Filename')
+    headers = ('Timestamp', 'Latitude', 'Longitude', 'Heading', 'Log Filename')
     return headers, sect['dev'], context.get_relative_path(source_path)
 
 
 @artifact_processor
 def pasDeGeoTarGzSpeed(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Road', 'Speed Limit', 'Log Filename')
+    headers = ('Timestamp', 'Road', 'Speed Limit', 'Log Filename')
     return headers, sect['speed'], context.get_relative_path(source_path)
 
 
 @artifact_processor
 def pasDeGeoTarGzApInfo(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'BSSID', 'SSID', 'Signal Strength', 'Log Filename')
+    headers = ('Timestamp', 'BSSID', 'SSID', 'Signal Strength', 'Log Filename')
     return headers, sect['apinfo'], context.get_relative_path(source_path)
 
 
 @artifact_processor
 def pasDeGeoTarGzVSpeed(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Vehicle Speed KMPH')
+    headers = ('Timestamp', 'Vehicle Speed KMPH')
     return headers, sect['vspeed'], context.get_relative_path(source_path)
 
 
 @artifact_processor
 def pasDeGeoTarGzTransm(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Transmission Status', 'Log Filename')
+    headers = ('Timestamp', 'Transmission Status', 'Log Filename')
     return headers, sect['transm'], context.get_relative_path(source_path)
 
 
 @artifact_processor
 def pasDeGeoTarGzTemp(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Temperature', 'Log Filename')
+    headers = ('Timestamp', 'Temperature', 'Log Filename')
     return headers, sect['outtemp'], context.get_relative_path(source_path)
 
 
 @artifact_processor
 def pasDeGeoTarGzOdometer(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Odometer', 'Log Filename')
+    headers = ('CAppLinkService Line Timestamp', 'Odometer', 'Log Filename')
     return headers, sect['odometer'], context.get_relative_path(source_path)
 
 
 @artifact_processor
 def pasDeGeoTarGzCurRoad(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Current Road', 'Log Filename')
+    headers = ('Timestamp', 'Current Road', 'Log Filename')
     return headers, sect['curroad'], context.get_relative_path(source_path)
 
 
