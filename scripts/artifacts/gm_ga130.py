@@ -87,31 +87,32 @@ __artifacts_v2__ = {
     "gm_ga130_call_history": {
         "name": "GM GA-130 - Bluetooth Call History",
         "description": "Rows of the radio's numbered received, dialled and missed call tables, "
-                       "with the call clock reading, the name and number the row carries, and "
+                       "with the date and time, the name and number the row carries, and "
                        "which table it came from.",
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-11-30",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "GM",
         "notes": "From the InCall, DialCall and MissCall tables, numbered 1 to 5, of "
-                 "storage/NPS/BT_MID/phonebook. Tested on two units, a 2014 Chevrolet Equinox "
-                 "LT read from a raw disk image and a 2015 Chevrolet Malibu "
-                 "read from the file set extracted from its storage. "
-                 "The file is stored as a zlib stream that inflates to a "
-                 "SQLite database; it is inflated in memory and read from a temporary copy, "
-                 "and the evidence file is not changed. An extraction that also holds an "
-                 "already inflated copy of the same database has it read once. Call List is "
-                 "taken from the table name: InCall is shown as Received, DialCall as Dialled "
-                 "and MissCall as Missed. The Malibu held 147 rows, all but two in the tables "
-                 "numbered 2. The Equinox held the same tables with no rows. Call Time is "
-                 "assembled from the six date and time text columns each row stores. The store "
-                 "records no time zone, so the time is the unit's clock reading, written out "
-                 "as if it were UTC with no offset applied. Table Number is the number in the "
-                 "table name; that each number is one paired handset is not established here. "
-                 "Number Type is TelType as stored. A row records that the radio held this "
-                 "call list entry. It does not establish who used the handset.",
+                 "storage/NPS/BT_MID/phonebook. Tested on two units, a 2014 Chevrolet "
+                 "Equinox LT read from a raw disk image and a 2015 Chevrolet Malibu read "
+                 "from the file set extracted from its storage. The file is stored as a "
+                 "zlib stream that inflates to a SQLite database; it is inflated in "
+                 "memory and read from a temporary copy, and the evidence file is not "
+                 "changed. An extraction that also holds an already inflated copy of the "
+                 "same database has it read once. Call List is taken from the table name: "
+                 "InCall is shown as Received, DialCall as Dialled and MissCall as "
+                 "Missed. The Malibu held 147 rows, all but two in the tables numbered 2. "
+                 "The Equinox held the same tables with no rows. Call Time is assembled "
+                 "from the six date and time text columns each row stores. The store "
+                 "records no time zone, so the time is reported as text and not as a UTC "
+                 "time. Whether it came from the radio's clock or the handset's is not "
+                 "established. Table Number is the number in the table name; that each "
+                 "number is one paired handset is not established here. Number Type is "
+                 "TelType as stored. A row records that the radio held this call list "
+                 "entry. It does not establish who used the handset.",
         "paths": ('*/storage/NPS/BT_MID/phonebook*',),
         "sample_data": {
             "xtrmp_item025": "2014 Chevy Equinox LT, GA-130, raw disk image | 0 rows, the "
@@ -647,7 +648,7 @@ def gm_ga130_call_history(context):
         if found:
             source_paths.append(file_found)
 
-    data_headers = (('Call Time', 'datetime'), 'Call List', 'Name', 'Phone Number',
+    data_headers = ('Call Time', 'Call List', 'Name', 'Phone Number',
                     'Number Type (as stored)', 'Table Number', 'Record ID', 'Table',
                     'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
