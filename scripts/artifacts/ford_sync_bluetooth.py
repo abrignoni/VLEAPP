@@ -56,24 +56,26 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-08-30",
-        "last_update_date": "2026-10-04",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
         "notes": "From the Combined<N> tables of BT/btpbk, which the unit maintains "
                  "alongside separate InCall<N>, DialCall<N> and MissCall<N> tables. "
-                 "Combined is the table read. Direction is decoded from CallType, and that "
-                 "mapping was derived from the data: on the tested unit, filtering Combined "
-                 "by each CallType produced a (number, date, time) row set identical to "
-                 "the correspondingly named table, for both populated table numbers, giving "
-                 "1 Received, 2 Dialled, 4 Missed. Any other value is reported as stored. "
-                 "The time is stored as six separate text components and no timezone is "
-                 "read from the store, so the Call Time is assembled from those components "
-                 "and stored as if it were UTC with no offset applied; it is a clock "
-                 "reading and not an established instant. A missing hour, minute or second "
-                 "is shown as 00. Table Number is the number in the name of the Combined "
-                 "table the row came from. A call record is a row in a Combined<N> table, and how it "
-                 "came to be written is not established here; it does "
-                 "not establish who used the handset or that the vehicle was moving.",
+                 "Combined is the table read. Direction is decoded from CallType, and "
+                 "that mapping was derived from the data: on the tested unit, filtering "
+                 "Combined by each CallType produced a (number, date, time) row set "
+                 "identical to the correspondingly named table, for both populated table "
+                 "numbers, giving 1 Received, 2 Dialled, 4 Missed. Any other value is "
+                 "reported as stored. The time is stored as six separate text components "
+                 "and no timezone is read from the store, so the Call Time is assembled "
+                 "from those components and reported as text and not as a UTC time; it is "
+                 "a clock reading and not an established instant. A missing hour, minute "
+                 "or second is shown as 00, and a missing year, month or day leaves the "
+                 "Call Time blank. No tested row lacked any of them. Table Number is the "
+                 "number in the name of the Combined table the row came from. A call "
+                 "record is a row in a Combined<N> table, and how it came to be written "
+                 "is not established here; it does not establish who used the handset or "
+                 "that the vehicle was moving.",
         "paths": ('*/BT/btpbk*',),
         "sample_data": {
             "adams_ford_syncgen3_iva": "Ford Sync Gen3, via -t iva | 126 rows",
@@ -139,7 +141,7 @@ def _tables(db):
 def _stamp(row):
     """Build 'YYYY-MM-DD HH:MM:SS' from the six text components the unit stores.
 
-    Returns '' when any component is missing, rather than inventing a partial time.
+    Returns '' when the year, month or day is missing, rather than inventing a partial time.
     No timezone is recorded anywhere in the store, so nothing is converted.
     """
     yyyy, mm, dd, hh, mi, ss = (str(v or '').strip() for v in row)
@@ -242,7 +244,7 @@ def ford_sync_bt_calls(context):
         if read_any:
             source_paths.append(file_found)
 
-    data_headers = (('Call Time', 'datetime'), 'Direction', 'Name',
+    data_headers = ('Call Time', 'Direction', 'Name',
                     'Phone Number', 'Number Type (as stored)', 'Table Number',
                     'Record ID', 'Source File')
     return data_headers, data_list, '\n'.join(source_paths)

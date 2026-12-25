@@ -20,38 +20,42 @@ from scripts.ilapfuncs import artifact_processor
 __artifacts_v2__ = {
     "ford_sync4_reset_history": {
         "name": "Ford SYNC 4 - Reset History",
-        "description": "One row for each boot in the stability monitor's reset history: when "
-                       "the reset ended, when the previous shutdown was logged, the wake "
-                       "source text, and the reset type, initiator and reason the file states.",
+        "description": "One row for each boot in the stability monitor's reset history: the file's "
+                       "reset end time and AP shutdown time, the wake source text, and the reset "
+                       "type, initiator and reason the file states.",
         "author": "@AlexisBrignoni, Claude",
         "version": "0.2",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-10",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
-        "notes": "From fordlogs/sm/reset-history.txt, which holds a summary line and a detail "
-                 "block for each recent boot; the two are merged on the boot count. Tested on "
-                 "one Ford SYNC 4 unit read from its logical zip. The files record no time "
-                 "zone, so times are the unit's clock readings, written out as if they were "
-                 "UTC with no offset applied. It gave 100 rows, boot counts 677 to 776, with "
-                 "reset end times from 2024-03-11 to 2024-03-29. Reset End Time is the detail "
-                 "block's 'reset end time' and Previous Shutdown Time its 'AP shutdown time', "
-                 "which the block attributes to the boot before. Wake Source is the text "
-                 "inside WakeSource(...) of the block's RebootSourceData line, as stored: "
-                 "eleven rows carry a name (passenger door ajar 4, illumination active 3, "
-                 "ignition 2, door unlocked 1, driver door ajar 1) and 89 a number such as "
-                 "WakeupSource_27, which nothing available here maps to a name. Reset type was "
-                 "VMCU-normal on 99 rows and unknown on one, which also carries the summary "
-                 "flag BootFailed; the reset reason was 'PwrMgr shutdown' on all 100. The "
-                 "up-time and total up-time columns are the numbers the two time lines state "
-                 "after 'up-time' and 'total-up-time', as stored; all 100 rows carried both. "
-                 "The file's own notes give them in seconds. In 2 of the 100 rows (boot counts "
-                 "763 and 771) the reset end time reads about four hours earlier than the "
+        "notes": "From fordlogs/sm/reset-history.txt, which holds a summary line and a "
+                 "detail block for each recent boot; the two are merged on the boot "
+                 "count. Tested on one Ford SYNC 4 unit read from its logical zip. The "
+                 "files record no time zone, so times are the unit's clock readings, "
+                 "reported as text and not as UTC times. It gave 100 rows, boot counts "
+                 "677 to 776, with reset end times from 2024-03-11 to 2024-03-29. Reset "
+                 "End Time is the detail block's 'reset end time' and Previous Shutdown "
+                 "Time its 'AP shutdown time', which the block attributes to the boot "
+                 "before. The file's own notes say the reset end time is when the record "
+                 "was last updated, normally after the boot completed, and the AP "
+                 "shutdown time is when the graceful stop of services began. Wake Source "
+                 "is the text inside WakeSource(...) of the block's RebootSourceData "
+                 "line, as stored: eleven rows carry a name (passenger door ajar 4, "
+                 "illumination active 3, ignition 2, door unlocked 1, driver door ajar 1) "
+                 "and 89 a number such as WakeupSource_27, which nothing available here "
+                 "maps to a name. Reset type was VMCU-normal on 99 rows and unknown on "
+                 "one, which also carries the summary flag BootFailed; the reset reason "
+                 "was 'PwrMgr shutdown' on all 100. The up-time and total up-time columns "
+                 "are the numbers the two time lines state after 'up-time' and "
+                 "'total-up-time', as stored; all 100 rows carried both. The file's own "
+                 "notes give them in seconds. In 2 of the 100 rows (boot counts 763 and "
+                 "771) the reset end time reads about four hours earlier than the "
                  "previous shutdown time of the same row, so the readings are not one "
-                 "continuous clock. Times are reported to the second. The file is a window of "
-                 "recent boots, not the unit's whole history. A row records what the module "
-                 "logged about that boot. A wake source names the signal the module recorded, "
-                 "not who caused it.",
+                 "continuous clock. Times keep the fraction of a second that the files "
+                 "hold. The file is a window of recent boots, not the unit's whole "
+                 "history. A row records what the module logged about that boot. A wake "
+                 "source names the signal the module recorded, not who caused it.",
         "paths": ('*/fordlogs/sm/reset-history.txt*',),
         "sample_data": {
             "ford_syncg4_logical": "Ford Sync 4, logical zip | 100 rows",
@@ -67,24 +71,25 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
         "notes": "From fordlogs/sm/smlog.<n>. Debug lines (level D), which are service "
-                 "registrations and heartbeats, are left out; the other lines are reported. "
-                 "Tested on one Ford SYNC 4 unit read from its logical zip. The files record "
-                 "no time zone, so times are the unit's clock readings, written out as if they "
-                 "were UTC with no offset applied. Fifteen files gave 1,602 rows covering 129 "
-                 "boot cycles, 649 to 777, from 2024-03-01 to 2024-04-04. Event and Value are "
-                 "the name and the first value in parentheses on the line, as stored, and "
-                 "Number is the second value; Line Text keeps the whole line. Ignition lines "
-                 "carried the values KeyOut (142), Run (97), IgnOff_DelayAccOn (66) and Crank "
-                 "(12); power level lines Level1, Level2 and Level3. Nothing available here "
-                 "documents those values, so none is relabelled. The 130 fault lines are 'Max "
-                 "retry of shutdown requests has been exceeded' 129 times, once in each tested "
-                 "boot cycle, and the same text for suspend once; what the fault means for the "
-                 "unit is not established. Boot Cycle is the number in the 'stability monitor "
-                 "started for boot cycle' line above the row. A row records that the module "
+                 "registrations and heartbeats, are left out; the other lines are "
+                 "reported. Tested on one Ford SYNC 4 unit read from its logical zip. The "
+                 "files record no time zone, so times are the unit's clock readings, "
+                 "reported as text and not as UTC times. Fifteen files gave 1,602 rows "
+                 "covering 129 boot cycles, 649 to 777, from 2024-03-01 to 2024-04-04. "
+                 "Event and Value are the name and the first value in parentheses on the "
+                 "line, as stored, and Number is the second value; Line Text keeps the "
+                 "whole line. Ignition lines carried the values KeyOut (142), Run (97), "
+                 "IgnOff_DelayAccOn (66) and Crank (12); power level lines Level1, Level2 "
+                 "and Level3. Nothing available here documents those values, so none is "
+                 "relabelled. The 130 fault lines are 'Max retry of shutdown requests has "
+                 "been exceeded' 129 times, once in each tested boot cycle, and the same "
+                 "text for suspend once; what the fault means for the unit is not "
+                 "established. Boot Cycle is the number in the 'stability monitor started "
+                 "for boot cycle' line above the row. A row records that the module "
                  "logged that line. An ignition value does not establish who operated the "
                  "vehicle.",
         "paths": ('*/fordlogs/sm/smlog*',),
@@ -96,12 +101,12 @@ __artifacts_v2__ = {
     },
 }
 
-_SUMMARY = re.compile(r'^(\d+) (\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\.\d+ (\S+)\s*\t([^\t]*)\t?(.*)$')
+_SUMMARY = re.compile(r'^(\d+) (\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+) (\S+)\s*\t([^\t]*)\t?(.*)$')
 _DETAIL = re.compile(r'^([A-Za-z][A-Za-z ]*?):\s+(.*)$')
-_DETAIL_TIME = re.compile(r'^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\.\d+ boot (\d+) up-time ([\d.]+)'
+_DETAIL_TIME = re.compile(r'^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+) boot (\d+) up-time ([\d.]+)'
                           r'(?: total-up-time (\d+))?')
 _WAKE = re.compile(r'WakeSource\(\s*([^)]*?)\s*\)')
-_LOG = re.compile(r'^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d)\.\d+\[(\d+\.\d+)\] ([A-Z]) (.*)$')
+_LOG = re.compile(r'^(\d{4}-\d\d-\d\d \d\d:\d\d:\d\d\.\d+)\[(\d+\.\d+)\] ([A-Z]) (.*)$')
 _EVENT = re.compile(r'^([a-z][a-z0-9-]*) \(([^,()]*)(?:,(-?\d+))?\)')
 _BOOT = re.compile(r'^stability monitor started for boot cycle (\d+)')
 
@@ -120,8 +125,9 @@ def _lines(path):
 
 
 def _time(text):
+    """The reading as the file has it, with its fraction, or '' when it is not a valid one."""
     try:
-        datetime.strptime(text, '%Y-%m-%d %H:%M:%S')
+        datetime.strptime(text.partition('.')[0], '%Y-%m-%d %H:%M:%S')
     except ValueError:
         return ''
     return text
@@ -183,7 +189,7 @@ def ford_sync4_reset_history(context):
                 boot.get('summary flag', ''),
                 relative))
 
-    data_headers = (('Reset End Time', 'datetime'), ('Previous Shutdown Time', 'datetime'),
+    data_headers = ('Reset End Time', 'Previous Shutdown Time',
                     'Boot Count', 'Wake Source (as stored)', 'Reset Type', 'Reset Initiator',
                     'Reset Reason', 'Reboot Source (as stored)',
                     'Power Level Text (as stored)', 'Up-Time At Reset End',
@@ -220,7 +226,7 @@ def ford_sync4_stability_events(context):
         if found:
             source_paths.append(file_found)
 
-    data_headers = (('Log Time', 'datetime'), 'Event', 'Value (as stored)',
+    data_headers = ('Log Time', 'Event', 'Value (as stored)',
                     'Number (as stored)', 'Boot Cycle', 'Seconds Since Boot', 'Level',
                     'Line Text', 'Line', 'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
