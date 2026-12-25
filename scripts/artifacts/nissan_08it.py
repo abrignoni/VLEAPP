@@ -31,37 +31,39 @@ __artifacts_v2__ = {
     "nissan_08it_call_logs": {
         "name": "Nissan 08IT - Call Logs",
         "description": "Entries of the incoming, outgoing and missed call files the head unit "
-                       "keeps for each handset, with the call clock reading, the phone number "
+                       "keeps for each handset, with the date and time, the phone number "
                        "and, on generation 8000, the name stored in each entry.",
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Nissan",
         "notes": "From TEL/CALLLOGS/f_incoming<address>.txt, f_outgoing<address>.txt and "
                  "f_miss<address>.txt. Despite the extension they are binary files of "
                  "fixed-size records after a four-byte count. Tested on two units, one of "
                  "generation 3000 and one of generation 8000, read from the file sets "
-                 "extracted from each unit's hard disk; the vehicle model behind each is not "
-                 "recorded. Call List is taken from the file name. Handset Address is the "
-                 "twelve hex digits in the file name, shown with colons. Generation 3000 "
-                 "stores 102-byte records with an ASCII number and a big-endian date; "
-                 "generation 8000 stores 192-byte records with a UTF-16 name, an ASCII number "
-                 "and a little-endian date, and marks each used record with fixed bytes. The "
-                 "layout is chosen from the file size and those marks, Record Layout says "
-                 "which was used, and a file that fits neither is logged and not read. Only "
-                 "the number of records the count states is read. The generation 3000 unit "
-                 "held one incoming file of 20 entries, and for the two entries compared an "
-                 "independent parse of the same file gave the same times and the same list. "
-                 "The generation 8000 unit held 15 files for five handsets, with 32 entries in "
-                 "four of them. The record holds no time zone, so the time is the unit's clock "
-                 "reading, written out as if it were UTC with no offset applied. Record Value "
-                 "is the byte after the date on generation 3000 and the four-byte value before "
-                 "it on generation 8000; nothing available here documents either. Name is "
-                 "empty on generation 3000 because its record has no name field. An entry "
-                 "records that the unit held this call list entry for the handset. It does not "
-                 "establish who used the handset.",
+                 "extracted from each unit's hard disk; the vehicle model behind each is "
+                 "not recorded. Call List is taken from the file name. Handset Address is "
+                 "the twelve hex digits in the file name, shown with colons. Generation "
+                 "3000 stores 102-byte records with an ASCII number and a big-endian "
+                 "date; generation 8000 stores 192-byte records with a UTF-16 name, an "
+                 "ASCII number and a little-endian date, and marks each used record with "
+                 "fixed bytes. The layout is chosen from the file size and those marks, "
+                 "Record Layout says which was used, and a file that fits neither is "
+                 "logged and not read. Only the number of records the count states is "
+                 "read. The generation 3000 unit held one incoming file of 20 entries, "
+                 "and for the two entries compared an independent parse of the same file "
+                 "gave the same times and the same list. The generation 8000 unit held 15 "
+                 "files for five handsets, with 32 entries in four of them. No time zone "
+                 "was identified in the record, so the time is reported as text and not "
+                 "as a UTC time. Whether it came from the unit's clock or the handset's "
+                 "is not established. Record Value is the byte after the date on "
+                 "generation 3000 and the four-byte value before it on generation 8000; "
+                 "nothing available here documents either. Name is empty on generation "
+                 "3000 because its record has no name field. An entry records that the "
+                 "unit held this call list entry for the handset. It does not establish "
+                 "who used the handset.",
         "paths": ('*/TEL/CALLLOGS/f_*',),
         "sample_data": {
             "xtrmp_item057_files": "Nissan 08IT generation 3000, extracted file set | 20 rows",
@@ -558,7 +560,7 @@ def nissan_08it_call_logs(context):
             data_list.append((stamp, kind[1], name, number, value, position, address,
                               layout, context.get_relative_path(file_found)))
 
-    data_headers = (('Call Time', 'datetime'), 'Call List', 'Name', 'Phone Number',
+    data_headers = ('Call Time', 'Call List', 'Name', 'Phone Number',
                     'Record Value (as stored)', 'Position In File', 'Handset Address',
                     'Record Layout', 'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
