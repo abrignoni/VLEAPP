@@ -35,28 +35,29 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
         "notes": "From Windows/phonebook/CH<address>.xml, one file per handset. Tested on "
-                 "eight SYNC Gen1 units: Ford Escape 2010 to 2014 (six units), Ford Edge 2013, "
-                 "and Ford Fusion 2019, covering Gen1 versions 2, 3, 4 and 5 and read from the "
-                 "file sets extracted from each unit's flash image. Each file holds three "
-                 "CallHistory lists with type 0x10000, 0x20000 and 0x40000, shown as Call List "
-                 "Type. Call List decodes them as Incoming, Outgoing and Missed. That mapping "
-                 "was derived by comparison on one unit: an independent parse of the same file "
-                 "labelled its 5, 7 and 22 entries, and each list matched one label entry for "
-                 "entry. Any other type is left undecoded. Handset Address is the id attribute "
-                 "of the file's Device element, shown with colons. Position In List is the "
+                 "eight SYNC Gen1 units: Ford Escape 2010 to 2014 (six units), Ford Edge "
+                 "2013, and Ford Fusion 2019, covering Gen1 versions 2, 3, 4 and 5 and "
+                 "read from the file sets extracted from each unit's flash image. Each "
+                 "file holds three CallHistory lists with type 0x10000, 0x20000 and "
+                 "0x40000, shown as Call List Type. Call List decodes them as Incoming, "
+                 "Outgoing and Missed. That mapping was derived by comparison on one "
+                 "unit: an independent parse of the same file labelled its 5, 7 and 22 "
+                 "entries, and each list matched one label entry for entry. Any other "
+                 "type is left undecoded. Handset Address is the id attribute of the "
+                 "file's Device element, shown with colons. Position In List is the "
                  "entry's order in the file; whether the first entry is the newest is not "
-                 "established here. Call Time comes from the entry's time attribute, which "
-                 "only the version 5 unit wrote (59 entries); on the other seven units the "
-                 "Call Time column is empty because the entries carry no time. The attribute "
-                 "has no time zone and is written out as if it were UTC with no offset "
-                 "applied. An entry records that the module held this call list entry for the "
-                 "handset. It does not establish who used the handset. A SYNC Gen2 unit (2014 "
-                 "Ford Edge SEL) carried one CH file in the same format, with 68 entries and "
-                 "no time attribute, and it is read the same way.",
+                 "established here. Call Time comes from the entry's time attribute, "
+                 "which only the version 5 unit wrote (59 entries); on the other seven "
+                 "units the Call Time column is empty because the entries carry no time. "
+                 "The attribute has no time zone and is reported as text and not as a UTC "
+                 "time. An entry records that the module held this call list entry for "
+                 "the handset. It does not establish who used the handset. A SYNC Gen2 "
+                 "unit (2014 Ford Edge SEL) carried one CH file in the same format, with "
+                 "68 entries and no time attribute, and it is read the same way.",
         "paths": ('*/Windows/phonebook/CH*.xml*',),
         "sample_data": {
             "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 27 rows",
@@ -171,28 +172,31 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
-        "notes": "From TextMsgApp/TextMessages_<address>, a file of fixed-size records with "
-                 "UTF-16 text. Tested on eight SYNC Gen1 units: Ford Escape 2010 to 2014 (six "
-                 "units), Ford Edge 2013, and Ford Fusion 2019, covering Gen1 versions 2, 3, 4 "
-                 "and 5 and read from the file sets extracted from each unit's flash image. "
-                 "Two record sizes occur: 988 bytes on versions 2 to 4 and 1072 bytes on the "
-                 "version 5 unit. In both, the number starts the record, the name is at offset "
-                 "0x202 and the text at 0x284, each ending at its first NUL, and a Windows "
-                 "SYSTEMTIME follows the text. A file whose size is not a whole number of "
-                 "records, or whose time fields are not valid, is logged and not read. Fifteen "
-                 "of the 22 files on the tested units were empty; six held 5 records each, on "
-                 "versions 2 and 3, and the version 5 file held 99. Message Time is that "
-                 "SYSTEMTIME as stored, with no time zone, written out as if it were UTC. The "
-                 "tested units held years from 2003 to 2034, so a reading on its own does not "
-                 "establish when a message was sent. Whether a record is a received or a sent "
-                 "message is not recorded in a field this artifact decodes. Flag is the "
-                 "four-byte value after the time; 0, 1 and 2 occur and nothing available here "
-                 "documents them. Handset Address is the twelve hex digits in the file name, "
-                 "shown with colons. A record establishes that the module stored this text for "
-                 "the handset. It does not establish who read or wrote it.",
+        "notes": "From TextMsgApp/TextMessages_<address>, a file of fixed-size records "
+                 "with UTF-16 text. Tested on eight SYNC Gen1 units: Ford Escape 2010 to "
+                 "2014 (six units), Ford Edge 2013, and Ford Fusion 2019, covering Gen1 "
+                 "versions 2, 3, 4 and 5 and read from the file sets extracted from each "
+                 "unit's flash image. Two record sizes occur: 988 bytes on versions 2 to "
+                 "4 and 1072 bytes on the version 5 unit. In both, the number starts the "
+                 "record, the name is at offset 0x202 and the text at 0x284, each ending "
+                 "at its first NUL, and a Windows SYSTEMTIME follows the text. A file "
+                 "whose size is not a whole number of records, or whose time fields are "
+                 "not valid, is logged and not read. Fifteen of the 22 files on the "
+                 "tested units were empty; six held 5 records each, on versions 2 and 3, "
+                 "and the version 5 file held 99. Message Time is the date and time in "
+                 "that SYSTEMTIME, written as text with no offset applied. Milliseconds "
+                 "are added when they are not zero. The record states no time zone. The "
+                 "tested units held years from 2003 to 2034, so a reading on its own does "
+                 "not establish when a message was sent. Whether a record is a received "
+                 "or a sent message is not recorded in a field this artifact decodes. "
+                 "Flag is the four-byte value after the time; 0, 1 and 2 occur and "
+                 "nothing available here documents them. Handset Address is the twelve "
+                 "hex digits in the file name, shown with colons. A record establishes "
+                 "that the module stored this text for the handset. It does not establish "
+                 "who read or wrote it.",
         "paths": ('*/TextMsgApp/TextMessages_*',),
         "sample_data": {
             "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 0 rows, every "
@@ -271,27 +275,25 @@ __artifacts_v2__ = {
         "last_update_date": "2026-10-09",
         "requirements": "none",
         "category": "Ford",
-        "notes": "From the 'Paired devices' blocks of Windows/LogFiles/MsgLog<n>.txt. Tested "
-                 "on eight SYNC Gen1 units: Ford Escape 2010 to 2014 (six units), Ford Edge "
-                 "2013, and Ford Fusion 2019, covering Gen1 versions 2, 3, 4 and 5 and read "
-                 "from the file sets extracted from each unit's flash image. MsgLog files are "
-                 "the unit's rolling debug log: each line starts with a number, shown as Tick "
-                 "where it is reported, whose unit is not established here. The log's only "
-                 "wall clock is in its 'start saving retailmsg' lines, and on all eight tested "
-                 "Gen1 units every such reading fell in 2003, so it is the unit's own clock "
-                 "and not a calendar date to rely on. The log repeats the paired list many "
-                 "times, so identical lines are folded into one row with a Line Count and the "
-                 "first and last line numbers; a device whose primary value or pair order "
-                 "changed within a file has one row per combination. Primary is the line's "
-                 "primary value as stored. The line's active value and its role tags are not "
-                 "surfaced: the tags read [Phone Device] [Media Device] on all 811 lines "
-                 "checked in the MsgLog files. The log is a rolling window, so a handset with "
-                 "a phonebook or call list file can be absent here, and the reverse. The same "
-                 "lines are also read from the log text saved beside a crash dump, "
-                 "Windows/DumpFiles/<dump>/<dump>.RTL, which seven of the tested units "
-                 "carried; of 830 lines sampled from it, one was also in the MsgLog files, and "
-                 "Source File tells the two apart. It gave 20 of the 56 rows on the tested "
-                 "units.",
+        "notes": "From the 'Paired devices' blocks of Windows/LogFiles/MsgLog<n>.txt. "
+                 "Tested on eight SYNC Gen1 units: Ford Escape 2010 to 2014 (six units), "
+                 "Ford Edge 2013, and Ford Fusion 2019, covering Gen1 versions 2, 3, 4 "
+                 "and 5 and read from the file sets extracted from each unit's flash "
+                 "image. MsgLog files are the unit's rolling debug log: each line starts "
+                 "with a number, shown as Tick where it is reported, whose unit is not "
+                 "established here. The log repeats the paired list many times, so "
+                 "identical lines are folded into one row with a Line Count and the first "
+                 "and last line numbers; a device whose primary value or pair order "
+                 "changed within a file has one row per combination. Primary is the "
+                 "line's primary value as stored. The line's active value and its role "
+                 "tags are not surfaced: the tags read [Phone Device] [Media Device] on "
+                 "all 811 lines checked in the MsgLog files. The log is a rolling window, "
+                 "so a handset with a phonebook or call list file can be absent here, and "
+                 "the reverse. The same lines are also read from the log text saved "
+                 "beside a crash dump, Windows/DumpFiles/<dump>/<dump>.RTL, which seven "
+                 "of the tested units carried; of 830 lines sampled from it, one was also "
+                 "in the MsgLog files, and Source File tells the two apart. It gave 20 of "
+                 "the 56 rows on the tested units.",
         "paths": ('*/Windows/LogFiles/MsgLog*.txt*', '*/Windows/DumpFiles/*.RTL'),
         "sample_data": {
             "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 1 row",
@@ -318,24 +320,28 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.2",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
-        "notes": "From 'APP-PHONE-CONNECT: Current device' and 'APP-PHONE-DISCONNECT: Last "
-                 "device' lines of Windows/LogFiles/MsgLog<n>.txt. Only the version 5 unit "
-                 "(Ford Fusion 2019) wrote these lines, 40 of them; the seven earlier units "
-                 "gave no rows. MsgLog files are the unit's rolling debug log: each line "
-                 "starts with a number, shown as Tick where it is reported, whose unit is not "
-                 "established here. The log's only wall clock is in its 'start saving "
-                 "retailmsg' lines, and on all eight tested Gen1 units every such reading fell "
-                 "in 2003, so it is the unit's own clock and not a calendar date to rely on. "
-                 "Last Log Save Clock Above is the reading in the nearest such line above the "
+        "notes": "From 'APP-PHONE-CONNECT: Current device' and 'APP-PHONE-DISCONNECT: "
+                 "Last device' lines of Windows/LogFiles/MsgLog<n>.txt. Only the version "
+                 "5 unit (Ford Fusion 2019) wrote these lines, 40 of them; the seven "
+                 "earlier units gave no rows. MsgLog files are the unit's rolling debug "
+                 "log: each line starts with a number, shown as Tick where it is "
+                 "reported, whose unit is not established here. The clock used here is "
+                 "the reading in its 'start saving retailmsg' lines, and on all eight "
+                 "tested Gen1 units every such reading fell in 2003, years before the "
+                 "vehicles were made, so it is not a calendar date to rely on. Last Log "
+                 "Save Clock Above is the reading in the nearest such line above the "
                  "event in the same file. It is context for ordering, not the time of the "
-                 "event, and it is empty when no save line precedes the event. The address is "
-                 "the hexadecimal value in the line, shown with colons. The log is a rolling "
-                 "window and does not hold every connection. The log text saved beside a crash "
-                 "dump, Windows/DumpFiles/<dump>/<dump>.RTL, is read as well; on the seven "
-                 "tested units that carried it, it held no such line.",
+                 "event, and it is empty when no save line precedes the event. The "
+                 "address is the hexadecimal value in the line, shown with colons. The "
+                 "log is a rolling window and does not hold every connection. The log "
+                 "text saved beside a crash dump, Windows/DumpFiles/<dump>/<dump>.RTL, is "
+                 "read as well; on the seven tested units that carried it, it held no "
+                 "such line. The log save line states no time zone. Its reading is "
+                 "reported as text with no offset applied, and which zone it is in is not "
+                 "established here.",
         "paths": ('*/Windows/LogFiles/MsgLog*.txt*', '*/Windows/DumpFiles/*.RTL'),
         "sample_data": {
             "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 0 rows, no "
@@ -374,49 +380,56 @@ __artifacts_v2__ = {
         "category": "Ford",
         "notes": "From lines of Windows/LogFiles/MsgLog<n>.txt that carry "
                  "'VehicleDataGPSChanged: CanSignal State: <state>/ GPS: LNG:<a>.<b>.<c> "
-                 "LAT:<a>.<b>.<c> Alt: COMP: HEAD: SPD: SAT: FAULTY: HLAT: HLONG:'. Tested on "
-                 "the log files of nine units read from their extracted file sets (eight SYNC "
-                 "Gen1, one SYNC Gen2); a second Gen2 set held no log file. Only the version 5 "
-                 "unit (Ford Fusion 2019) wrote such lines, 338 of them in two log files. 337 "
-                 "of the 338 are warnings that a message sink needed some milliseconds to "
-                 "process the reading, so the log holds the readings that were slow to process "
-                 "and not a continuous track; Processing Milliseconds is that number. It is "
-                 "empty on the other line, which is a fragment: it begins mid-word, follows a "
-                 "save line, and has no Tick. The position fields are three numbers each. On "
-                 "the tested unit the third number never started with a zero: of its 676 "
-                 "values none started with a zero, 64 ended with one, and 45 had fewer than "
-                 "four digits. The derived columns read it as ten-thousandths of the second "
-                 "number and not as digits after a decimal point. That reading rests on this "
-                 "pattern alone and is not taken from the unit's code. The derived columns "
-                 "read the second and third numbers as minutes and the first as degrees with "
-                 "89 subtracted for latitude and 179 for longitude, the minutes moving the "
-                 "value away from zero. When the first number equals its offset, the three numbers "
-                 "do not say which side of the equator or of Greenwich the position is on. HLAT "
-                 "and HLONG are not used to decide it, because their meaning is not established "
-                 "here. That derived value is left blank and the as stored column holds the "
-                 "reading. None of the 338 lines fell there. Those two offsets are not taken from the unit's own "
-                 "code. They are the ones that reproduce an independent parse of the same "
-                 "unit, which gave the same latitude on 320 and the same longitude on 311 of "
-                 "the 338 lines to four decimals; the remaining 18 and 27 lines all have a "
-                 "third number shorter than four digits, which that parse reads as decimal "
-                 "digits and this one as ten-thousandths. The lines where the two agree cannot "
-                 "decide between the readings, because a four-digit value reads the same both "
-                 "ways. Treat the derived columns as a reading to confirm, and the as stored "
-                 "columns as what the line holds. The units of Alt, HEAD and SPD are not "
-                 "established here and they are shown as stored: on the tested unit HEAD ran "
-                 "from 4 to 35994 and SPD from 0 to 56. FAULTY (as stored) held one value, 0, "
-                 "on all 338 rows, HLAT (as stored) and HLONG (as stored) each held one value, "
-                 "2, on all 338 rows, and Signal State held one value, Valid, on all 338 rows; "
-                 "what FAULTY, HLAT and HLONG stand for is not established here. Log lines "
-                 "start with a number, shown as Tick, whose unit is not established here; the "
-                 "fragment line has none. The log's only dated clock reading is in its 'start "
-                 "saving retailmsg' lines, and on the tested unit every such reading fell in "
-                 "2003, so it is the unit's own clock and not a calendar date to rely on. Last "
-                 "Log Save Clock Above is the nearest such reading above the line in the same "
-                 "file. It is context for ordering, not the time of the reading, and it is "
-                 "empty when no save line precedes the line. The log text saved beside a crash "
-                 "dump, Windows/DumpFiles/<dump>/<dump>.RTL, is read as well. Seven of the "
-                 "tested units had one or more, 13 files in all, and none held such a line.",
+                 "LAT:<a>.<b>.<c> Alt: COMP: HEAD: SPD: SAT: FAULTY: HLAT: HLONG:'. "
+                 "Tested on the log files of nine units read from their extracted file "
+                 "sets (eight SYNC Gen1, one SYNC Gen2); a second Gen2 set held no log "
+                 "file. Only the version 5 unit (Ford Fusion 2019) wrote such lines, 338 "
+                 "of them in two log files. 337 of the 338 are warnings that a message "
+                 "sink needed some milliseconds to process the reading, so the log holds "
+                 "the readings that were slow to process and not a continuous track; "
+                 "Processing Milliseconds is that number. It is empty on the other line, "
+                 "which is a fragment: it begins mid-word, follows a save line, and has "
+                 "no Tick. The position fields are three numbers each. On the tested unit "
+                 "the third number never started with a zero: of its 676 values none "
+                 "started with a zero, 64 ended with one, and 45 had fewer than four "
+                 "digits. The derived columns read it as ten-thousandths of the second "
+                 "number and not as digits after a decimal point. That reading rests on "
+                 "this pattern alone and is not taken from the unit's code. The derived "
+                 "columns read the second and third numbers as minutes and the first as "
+                 "degrees with 89 subtracted for latitude and 179 for longitude, the "
+                 "minutes moving the value away from zero. When the first number equals "
+                 "its offset, the three numbers do not say which side of the equator or "
+                 "of Greenwich the position is on. HLAT and HLONG are not used to decide "
+                 "it, because their meaning is not established here. That derived value "
+                 "is left blank and the as stored column holds the reading. None of the "
+                 "338 lines fell there. Those two offsets are not taken from the unit's "
+                 "own code. They are the ones that reproduce an independent parse of the "
+                 "same unit, which gave the same latitude on 320 and the same longitude "
+                 "on 311 of the 338 lines to four decimals; the remaining 18 and 27 lines "
+                 "all have a third number shorter than four digits, which that parse "
+                 "reads as decimal digits and this one as ten-thousandths. The lines "
+                 "where the two agree cannot decide between the readings, because a "
+                 "four-digit value reads the same both ways. Treat the derived columns as "
+                 "a reading to confirm, and the as stored columns as what the line holds. "
+                 "The units of Alt, HEAD and SPD are not established here and they are "
+                 "shown as stored: on the tested unit HEAD ran from 4 to 35994 and SPD "
+                 "from 0 to 56. FAULTY (as stored) held one value, 0, on all 338 rows, "
+                 "HLAT (as stored) and HLONG (as stored) each held one value, 2, on all "
+                 "338 rows, and Signal State held one value, Valid, on all 338 rows; what "
+                 "FAULTY, HLAT and HLONG stand for is not established here. Log lines "
+                 "start with a number, shown as Tick, whose unit is not established here; "
+                 "the fragment line has none. The clock used here is the reading in its "
+                 "'start saving retailmsg' lines, and on the tested unit every such "
+                 "reading fell in 2003, years before the vehicle was made, so it is not a "
+                 "calendar date to rely on. Last Log Save Clock Above is the nearest such "
+                 "reading above the line in the same file. It is context for ordering, "
+                 "not the time of the reading, and it is empty when no save line precedes "
+                 "the line. The log text saved beside a crash dump, "
+                 "Windows/DumpFiles/<dump>/<dump>.RTL, is read as well. Seven of the "
+                 "tested units had one or more, 13 files in all, and none held such a "
+                 "line. The log save line states no time zone. Its reading is reported as "
+                 "text with no offset applied, and which zone it is in is not established "
+                 "here.",
         "paths": ('*/Windows/LogFiles/MsgLog*.txt*', '*/Windows/DumpFiles/*.RTL'),
         "sample_data": {
             "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 0 rows, no "
@@ -450,31 +463,35 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.2",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
         "notes": "From 'GetOdometerReading() ODO = <a> (<b>)' lines of "
-                 "Windows/LogFiles/MsgLog<n>.txt. Tested on eight SYNC Gen1 units: Ford Escape "
-                 "2010 to 2014 (six units), Ford Edge 2013, and Ford Fusion 2019, covering "
-                 "Gen1 versions 2, 3, 4 and 5 and read from the file sets extracted from each "
-                 "unit's flash image. Six units carried such lines and two did not (the 2013 "
-                 "Edge and the version 5 Fusion). MsgLog files are the unit's rolling debug "
-                 "log: each line starts with a number, shown as Tick where it is reported, "
-                 "whose unit is not established here. The log's only wall clock is in its "
-                 "'start saving retailmsg' lines, and on all eight tested Gen1 units every "
-                 "such reading fell in 2003, so it is the unit's own clock and not a calendar "
-                 "date to rely on. The line does not label its two numbers. On every tested "
-                 "row the first divided by the second was between 1.6093 and 1.6094, the ratio "
-                 "of kilometres to miles, so the first is consistent with kilometres and the "
-                 "second with miles; that is a reading of the data, not a documented unit. The "
-                 "log repeats the value many times, so identical lines are folded into one row "
-                 "with a Line Count. Last Log Save Clock Above is the nearest log save reading "
-                 "above the first such line and is empty when none precedes it. The same lines "
-                 "are also read from the log text saved beside a crash dump, "
+                 "Windows/LogFiles/MsgLog<n>.txt. Tested on eight SYNC Gen1 units: Ford "
+                 "Escape 2010 to 2014 (six units), Ford Edge 2013, and Ford Fusion 2019, "
+                 "covering Gen1 versions 2, 3, 4 and 5 and read from the file sets "
+                 "extracted from each unit's flash image. Six units carried such lines "
+                 "and two did not (the 2013 Edge and the version 5 Fusion). MsgLog files "
+                 "are the unit's rolling debug log: each line starts with a number, shown "
+                 "as Tick where it is reported, whose unit is not established here. The "
+                 "clock used here is the reading in its 'start saving retailmsg' lines, "
+                 "and on all eight tested Gen1 units every such reading fell in 2003, "
+                 "years before the vehicles were made, so it is not a calendar date to "
+                 "rely on. The line does not label its two numbers. On every tested row "
+                 "the first divided by the second was between 1.6093 and 1.6094, the "
+                 "ratio of kilometres to miles, so the first is consistent with "
+                 "kilometres and the second with miles; that is a reading of the data, "
+                 "not a documented unit. The log repeats the value many times, so "
+                 "identical lines are folded into one row with a Line Count. Last Log "
+                 "Save Clock Above is the nearest log save reading above the first such "
+                 "line and is empty when none precedes it. The same lines are also read "
+                 "from the log text saved beside a crash dump, "
                  "Windows/DumpFiles/<dump>/<dump>.RTL, which seven of the tested units "
-                 "carried; of 830 lines sampled from it, one was also in the MsgLog files, and "
-                 "Source File tells the two apart. It gave 41 of the 95 rows on the tested "
-                 "units, and the ratio held on those too.",
+                 "carried; of 830 lines sampled from it, one was also in the MsgLog "
+                 "files, and Source File tells the two apart. It gave 41 of the 95 rows "
+                 "on the tested units, and the ratio held on those too. The log save line "
+                 "states no time zone. Its reading is reported as text with no offset "
+                 "applied, and which zone it is in is not established here.",
         "paths": ('*/Windows/LogFiles/MsgLog*.txt*', '*/Windows/DumpFiles/*.RTL'),
         "sample_data": {
             "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 0 rows, no "
@@ -503,26 +520,28 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.2",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "Ford",
         "notes": "From 'SYSHEALTH: start saving retailmsg at <date> <time>' lines of "
-                 "Windows/LogFiles/MsgLog<n>.txt. Tested on eight SYNC Gen1 units: Ford Escape "
-                 "2010 to 2014 (six units), Ford Edge 2013, and Ford Fusion 2019, covering "
-                 "Gen1 versions 2, 3, 4 and 5 and read from the file sets extracted from each "
-                 "unit's flash image. MsgLog files are the unit's rolling debug log: each line "
-                 "starts with a number, shown as Tick where it is reported, whose unit is not "
-                 "established here. The log's only wall clock is in its 'start saving "
-                 "retailmsg' lines, and on all eight tested Gen1 units every such reading fell "
-                 "in 2003, so it is the unit's own clock and not a calendar date to rely on. "
-                 "The date is read month first: across the 110 such lines on the tested units "
-                 "a value above 12 occurs 43 times in the second position and never in the "
-                 "first. The reading is written out as if it were UTC with no offset applied. "
-                 "These rows let an examiner place other log lines relative to the unit's own "
-                 "clock. They do not give a calendar date. A SYNC Gen2 unit (2014 Ford Edge "
-                 "SEL) wrote the same line six times, with readings from 2010 to 2019. The log "
-                 "text saved beside a crash dump, Windows/DumpFiles/<dump>/<dump>.RTL, is read "
-                 "as well; on the seven tested units that carried it, it held no such line.",
+                 "Windows/LogFiles/MsgLog<n>.txt. Tested on eight SYNC Gen1 units: Ford "
+                 "Escape 2010 to 2014 (six units), Ford Edge 2013, and Ford Fusion 2019, "
+                 "covering Gen1 versions 2, 3, 4 and 5 and read from the file sets "
+                 "extracted from each unit's flash image. MsgLog files are the unit's "
+                 "rolling debug log: each line starts with a number, shown as Tick where "
+                 "it is reported, whose unit is not established here. The clock used here "
+                 "is the reading in its 'start saving retailmsg' lines, and on all eight "
+                 "tested Gen1 units every such reading fell in 2003, years before the "
+                 "vehicles were made, so it is not a calendar date to rely on. The date "
+                 "is read month first: across the 110 such lines on the tested units a "
+                 "value above 12 occurs 43 times in the second position and never in the "
+                 "first. The line gives no time zone, so the reading is reported as text "
+                 "and not as a UTC time. These rows let an examiner place other log lines "
+                 "relative to these readings. They do not establish a calendar date. A "
+                 "SYNC Gen2 unit (2014 Ford Edge SEL) wrote the same line six times, with "
+                 "readings from 2010 to 2019. The log text saved beside a crash dump, "
+                 "Windows/DumpFiles/<dump>/<dump>.RTL, is read as well; on the seven "
+                 "tested units that carried it, it held no such line.",
         "paths": ('*/Windows/LogFiles/MsgLog*.txt*', '*/Windows/DumpFiles/*.RTL'),
         "sample_data": {
             "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 10 rows",
@@ -551,24 +570,22 @@ __artifacts_v2__ = {
         "last_update_date": "2026-10-09",
         "requirements": "none",
         "category": "Ford",
-        "notes": "From Windows/LogFiles/MsgLog<n>.txt. Tested on eight SYNC Gen1 units: Ford "
-                 "Escape 2010 to 2014 (six units), Ford Edge 2013, and Ford Fusion 2019, "
-                 "covering Gen1 versions 2, 3, 4 and 5 and read from the file sets extracted "
-                 "from each unit's flash image. Build Information lines were present on four "
-                 "units and a VinService VIN line on the version 5 unit only; three units gave "
-                 "no rows because their log window held neither. MsgLog files are the unit's "
-                 "rolling debug log: each line starts with a number, shown as Tick where it is "
-                 "reported, whose unit is not established here. The log's only wall clock is "
-                 "in its 'start saving retailmsg' lines, and on all eight tested Gen1 units "
-                 "every such reading fell in 2003, so it is the unit's own clock and not a "
-                 "calendar date to rely on. Values are reported as the log states them. The "
-                 "same lines are also read from the log text saved beside a crash dump, "
+        "notes": "From Windows/LogFiles/MsgLog<n>.txt. Tested on eight SYNC Gen1 units: "
+                 "Ford Escape 2010 to 2014 (six units), Ford Edge 2013, and Ford Fusion "
+                 "2019, covering Gen1 versions 2, 3, 4 and 5 and read from the file sets "
+                 "extracted from each unit's flash image. Build Information lines were "
+                 "present on four units and a VinService VIN line on the version 5 unit "
+                 "only; three units gave no rows because their log window held neither. "
+                 "MsgLog files are the unit's rolling debug log: each line starts with a "
+                 "number, shown as Tick where it is reported, whose unit is not "
+                 "established here. Values are reported as the log states them. The same "
+                 "lines are also read from the log text saved beside a crash dump, "
                  "Windows/DumpFiles/<dump>/<dump>.RTL, which seven of the tested units "
-                 "carried; of 830 lines sampled from it, one was also in the MsgLog files, and "
-                 "Source File tells the two apart. It gave 8 of the 16 rows on the tested "
-                 "units. The module's registry hives (Documents and Settings/system.hv and "
-                 "user.hv) are not read by this module, so identity values held only there are "
-                 "not reported.",
+                 "carried; of 830 lines sampled from it, one was also in the MsgLog "
+                 "files, and Source File tells the two apart. It gave 8 of the 16 rows on "
+                 "the tested units. The module's registry hives (Documents and "
+                 "Settings/system.hv and user.hv) are not read by this module, so "
+                 "identity values held only there are not reported.",
         "paths": ('*/Windows/LogFiles/MsgLog*.txt*', '*/Windows/DumpFiles/*.RTL'),
         "sample_data": {
             "xtrmp_item002_files": "2013 Ford Edge, SYNC Gen1v2, extracted file set | 6 rows",
@@ -692,7 +709,7 @@ def ford_sync_wince_call_history(context):
                     _unescape(attributes.get('num', '')), position, address,
                     context.get_relative_path(file_found)))
 
-    data_headers = (('Call Time', 'datetime'), 'Call List', 'Call List Type (as stored)',
+    data_headers = ('Call Time', 'Call List', 'Call List Type (as stored)',
                     'Name', 'Phone Number', 'Position In List', 'Handset Address',
                     'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
@@ -821,14 +838,18 @@ def _wide_string(record, start, end):
 
 
 def _system_time(raw):
-    """A 16-byte Windows SYSTEMTIME as 'YYYY-MM-DD HH:MM:SS', or None if not a valid one."""
+    """A 16-byte Windows SYSTEMTIME as text, or None if not a valid one.
+
+    Milliseconds are added when they are not zero.
+    """
     year, month, _weekday, day, hour, minute, second, millis = struct.unpack('<8H', raw)
     if millis > 999:
         return None
     try:
-        return datetime(year, month, day, hour, minute, second).strftime('%Y-%m-%d %H:%M:%S')
+        stamp = datetime(year, month, day, hour, minute, second).strftime('%Y-%m-%d %H:%M:%S')
     except ValueError:
         return None
+    return f'{stamp}.{millis:03d}' if millis else stamp
 
 
 def _parse_messages(data):
@@ -875,7 +896,7 @@ def ford_sync_wince_text_messages(context):
             data_list.append((stamp, number, name, body, flag, position, address,
                               context.get_relative_path(file_found)))
 
-    data_headers = (('Message Time', 'datetime'), 'Phone Number', 'Name', 'Message',
+    data_headers = ('Message Time', 'Phone Number', 'Name', 'Message',
                     'Flag (as stored)', 'Record Number', 'Handset Address', 'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
 
@@ -959,7 +980,7 @@ def _log_lines(path):
 
     The tick is the number the unit writes at the start of a line. The save clock is
     the wall-clock reading in the nearest 'start saving retailmsg' line above, which is
-    the only clock the log carries.
+    the clock the module uses from that log.
     """
     text = _read(path).decode('utf-8', 'replace')
     save_clock = ''
@@ -1029,7 +1050,7 @@ def ford_sync_wince_log_phone_connections(context):
         if found:
             source_paths.append(file_found)
 
-    data_headers = (('Last Log Save Clock Above', 'datetime'), 'Event', 'Device Name',
+    data_headers = ('Last Log Save Clock Above', 'Event', 'Device Name',
                     'Handset Address', 'Tick', 'Line', 'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
 
@@ -1072,7 +1093,7 @@ def ford_sync_wince_log_gps_positions(context):
         if found:
             source_paths.append(file_found)
 
-    data_headers = (('Last Log Save Clock Above', 'datetime'), 'Latitude (derived)',
+    data_headers = ('Last Log Save Clock Above', 'Latitude (derived)',
                     'Longitude (derived)', 'LAT (as stored)', 'LNG (as stored)',
                     'Alt (as stored)', 'COMP (as stored)', 'HEAD (as stored)',
                     'SPD (as stored)', 'SAT (as stored)', 'FAULTY (as stored)',
@@ -1103,7 +1124,7 @@ def ford_sync_wince_log_odometer(context):
             data_list.append((_valid_clock(counts[3]), first, second, counts[0], counts[1],
                               counts[2], context.get_relative_path(file_found)))
 
-    data_headers = (('Last Log Save Clock Above', 'datetime'), 'Odometer Value',
+    data_headers = ('Last Log Save Clock Above', 'Odometer Value',
                     'Value In Parentheses', 'Line Count', 'First Line', 'Last Line',
                     'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
@@ -1123,7 +1144,7 @@ def ford_sync_wince_log_clock_readings(context):
         if found:
             source_paths.append(file_found)
 
-    data_headers = (('Log Save Clock', 'datetime'), 'Tick', 'Line', 'Source File')
+    data_headers = ('Log Save Clock', 'Tick', 'Line', 'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
 
 
