@@ -32,26 +32,27 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "GM",
         "notes": "From table_devices in bluetooth.db (generation 2.5) or fc_bluetooth.db "
                  "(generation 2.0). Tested on six units: a 2014 Chevrolet Silverado 1500 "
-                 "(generation 2.0) and, on generation 2.5, a 2016 Chevrolet Silverado 1500, a "
-                 "2016 GMC Sierra 1500 and three Chevrolet Camaro (2017 and 2018). The store "
-                 "records no time zone, so each time is the unit's clock reading, written out "
-                 "as if it were UTC with no offset applied. Readings in 1970, 2013 and 2029 "
-                 "occur among the tested units beside readings years apart from them, so a "
-                 "reading on its own does not establish when an event happened. The address is "
-                 "stored as twelve hex digits and shown with colons. Voice Mail Number is the "
-                 "column col_szVoiceMailNumber as stored; what the unit puts there is not "
-                 "established here. Vendor ID, Product ID and Version are absent from the "
-                 "generation 2.0 table and shown empty for it. The link keys the table holds "
-                 "are not surfaced. The status and capability integers are not surfaced "
-                 "because nothing available here documents their values. A row records that "
-                 "the unit held a pairing record for the device. It does not establish who "
-                 "carried the device. The unit's own Bluetooth address, from "
-                 "Vehicle_Info_Table, is in the Unit Information artifact.",
+                 "(generation 2.0) and, on generation 2.5, a 2016 Chevrolet Silverado "
+                 "1500, a 2016 GMC Sierra 1500 and three Chevrolet Camaro (2017 and "
+                 "2018). The store records no time zone, so each time is a clock reading, "
+                 "reported as text and not as a UTC time. Readings in 1970, 2013 and 2029 "
+                 "occur among the tested units beside readings years apart from them, so "
+                 "a reading on its own does not establish when an event happened. The "
+                 "address is stored as twelve hex digits and shown with colons. Voice "
+                 "Mail Number is the column col_szVoiceMailNumber as stored; what the "
+                 "unit puts there is not established here. Vendor ID, Product ID and "
+                 "Version are absent from the generation 2.0 table and shown empty for "
+                 "it. The link keys the table holds are not surfaced. The status and "
+                 "capability integers are not surfaced because nothing available here "
+                 "documents their values. A row records that the unit held a pairing "
+                 "record for the device. It does not establish who carried the device. "
+                 "The unit's own Bluetooth address, from Vehicle_Info_Table, is in the "
+                 "Unit Information artifact.",
         "paths": (
             '*/connectivity/connectivity_mw/bluetooth.db*',
             '*/telematics/bluetoothdb/fc_bluetooth.db*',
@@ -128,33 +129,36 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "GM",
-        "notes": "From CallHist_DEVICE0 and CallHist_DEVICE1 in phonebook.db, and from table "
-                 "leaf pages on the database's freelist whose records have the eight-column "
-                 "shape of those tables with an eight-digit date and a six-digit time. Tested "
-                 "on six units: a 2014 Chevrolet Silverado 1500 (generation 2.0) and, on "
-                 "generation 2.5, a 2016 Chevrolet Silverado 1500, a 2016 GMC Sierra 1500 and "
-                 "three Chevrolet Camaro (2017 and 2018). Both tables were empty on all six, "
-                 "and the freelist gave 50, 135, 50, 63, 121 and 50 distinct rows. Which of "
-                 "the two tables a freelist row came from is not recorded, so Record Source "
-                 "names the page. Call Type is decoded as 1 Missed, 2 Incoming, 3 Outgoing, "
-                 "with the stored value alongside. That mapping was derived by comparison: on "
+        "notes": "From CallHist_DEVICE0 and CallHist_DEVICE1 in phonebook.db, and from "
+                 "table leaf pages on the database's freelist whose records have the "
+                 "eight-column shape of those tables with an eight-digit date and a "
+                 "six-digit time. Tested on six units: a 2014 Chevrolet Silverado 1500 "
+                 "(generation 2.0) and, on generation 2.5, a 2016 Chevrolet Silverado "
+                 "1500, a 2016 GMC Sierra 1500 and three Chevrolet Camaro (2017 and "
+                 "2018). Both tables were empty on all six, and the freelist gave 50, "
+                 "135, 50, 63, 121 and 50 distinct rows. Which of the two tables a "
+                 "freelist row came from is not recorded, so Record Source names the "
+                 "page. Call Type is decoded as 1 Missed, 2 Incoming, 3 Outgoing, with "
+                 "the stored value alongside. That mapping was derived by comparison: on "
                  "five units an independent parse of the same database labelled the same "
-                 "calls, and all 334 calls common to both agreed with no conflict. Any other "
-                 "value is shown as stored. That independent parse held 13 calls on two units "
-                 "that this artifact does not reach; it reads whole freelist leaf pages only, "
-                 "and does not carve free space inside pages or pages already reused. The "
-                 "store records no time zone, so each time is the unit's clock reading, "
-                 "written out as if it were UTC with no offset applied. Readings in 1970, 2013 "
-                 "and 2029 occur among the tested units beside readings years apart from them, "
-                 "so a reading on its own does not establish when an event happened. Device "
-                 "Handle and Bluetooth Address are filled only when the row's Contact Handle "
-                 "is still in PhoneBook_Master; the handle and address are then the ones "
-                 "recorded for that contact. Identical freelist rows are reported once. A row "
-                 "records that the unit held this call entry. How it came to be written is not "
-                 "established here, and it does not establish who used the handset.",
+                 "calls, and all 334 calls common to both agreed with no conflict. Any "
+                 "other value is shown as stored. That independent parse held 13 calls on "
+                 "two units that this artifact does not reach; it reads whole freelist "
+                 "leaf pages only, and does not carve free space inside pages or pages "
+                 "already reused. The store records no time zone and does not say whether "
+                 "the unit or the phone supplied the time, so each time is a clock "
+                 "reading, reported as text and not as a UTC time. Readings in 1970, 2013 "
+                 "and 2029 occur among the tested units beside readings years apart from "
+                 "them, so a reading on its own does not establish when an event "
+                 "happened. Device Handle and Bluetooth Address are filled only when the "
+                 "row's Contact Handle is still in PhoneBook_Master; the handle and "
+                 "address are then the ones recorded for that contact. Identical freelist "
+                 "rows are reported once. A row records that the unit held this call "
+                 "entry. How it came to be written is not established here, and it does "
+                 "not establish who used the handset.",
         "paths": (
             '*/connectivity/connectivity_mw/phonebook.db*',
             '*/telematics/addressdb/phonebook.db*',
@@ -180,34 +184,37 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "GM",
         "notes": "From the Devices table of media/db/MyMedia.db on generation 2.5 and the "
                  "Medium table on generation 2.0. Tested on six units: a 2014 Chevrolet "
-                 "Silverado 1500 (generation 2.0) and, on generation 2.5, a 2016 Chevrolet "
-                 "Silverado 1500, a 2016 GMC Sierra 1500 and three Chevrolet Camaro (2017 and "
-                 "2018). The store records no time zone, so each time is the unit's clock "
-                 "reading, written out as if it were UTC with no offset applied. Readings in "
-                 "1970, 2013 and 2029 occur among the tested units beside readings years apart "
-                 "from them, so a reading on its own does not establish when an event "
-                 "happened. The 2.5 database declares virtual tables this tool cannot load; "
-                 "Devices is an ordinary table and reads without them. On two units the "
-                 "current MyMedia.db was malformed and gave no rows, while a recovered earlier "
-                 "copy of the file in the same extraction read cleanly, so every file matching "
-                 "the name is read and Source File says which one a row came from. The same "
-                 "device can therefore appear once per file. Device Type, Connection Type and "
-                 "DiPO Capable are shown as stored because nothing available here documents "
-                 "their values. The Medium table has no serial number, firmware, mount point "
-                 "or connection type, and those columns are empty for it; its Medium value is "
-                 "shown under Device Type. Total and free size were 0 on every tested row but "
-                 "one and are not surfaced. Identifier is the UUID column as stored; on the "
-                 "tested units it held USB descriptor strings, serial-like strings, "
-                 "hexadecimal strings or nothing. The track library the same database indexes "
-                 "(hundreds to thousands of rows naming files on the attached media) is not "
-                 "listed; it describes the media's contents, and is in MediaObjects or "
-                 "MediaObject for an examiner who needs it. A row records that the unit "
-                 "registered the source. It does not establish what was played.",
+                 "Silverado 1500 (generation 2.0) and, on generation 2.5, a 2016 "
+                 "Chevrolet Silverado 1500, a 2016 GMC Sierra 1500 and three Chevrolet "
+                 "Camaro (2017 and 2018). The store records no time zone, so each time is "
+                 "a clock reading, reported as text and not as a UTC time. A stored value "
+                 "that is not a date and time is left blank; one tested row held 0. "
+                 "Readings in 1970, 2013 and 2029 occur among the tested units beside "
+                 "readings years apart from them, so a reading on its own does not "
+                 "establish when an event happened. The 2.5 database declares virtual "
+                 "tables this tool cannot load; Devices is an ordinary table and reads "
+                 "without them. On two units the current MyMedia.db was malformed and "
+                 "gave no rows, while a recovered earlier copy of the file in the same "
+                 "extraction read cleanly, so every file matching the name is read and "
+                 "Source File says which one a row came from. The same device can "
+                 "therefore appear once per file. Device Type, Connection Type and DiPO "
+                 "Capable are shown as stored because nothing available here documents "
+                 "their values. The Medium table has no serial number, firmware, mount "
+                 "point or connection type, and those columns are empty for it; its "
+                 "Medium value is shown under Device Type. Total and free size were 0 on "
+                 "every tested row but one and are not surfaced. Identifier is the UUID "
+                 "column as stored; on the tested units it held USB descriptor strings, "
+                 "serial-like strings, hexadecimal strings or nothing. The track library "
+                 "the same database indexes (hundreds to thousands of rows naming files "
+                 "on the attached media) is not listed; it describes the media's "
+                 "contents, and is in MediaObjects or MediaObject for an examiner who "
+                 "needs it. A row records that the unit registered the source. It does "
+                 "not establish what was played.",
         "paths": ('*/media/db/MyMedia.db*',),
         "sample_data": {
             "xtrmp_item021": "2014 Chevrolet Silverado 1500, HMI 2.0 | 5 rows",
@@ -267,25 +274,26 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "GM",
-        "notes": "From recent_dest_memory in navstorage/navstore.db. Present on the one tested "
-                 "unit with embedded navigation (2014 Chevrolet Silverado 1500, generation "
-                 "2.0), where it held 128 rows; the five generation 2.5 units had no "
-                 "navstore.db. The store records no time zone, so each time is the unit's "
-                 "clock reading, written out as if it were UTC with no offset applied. "
-                 "Readings in 1970, 2013 and 2029 occur among the tested units beside readings "
-                 "years apart from them, so a reading on its own does not establish when an "
-                 "event happened. Latitude and Longitude are the stored integers scaled by "
-                 "360/2^32 into degrees. That scale is derived from the data: 124 of the 128 "
-                 "rows named a US state in their text and all 124 decoded to a point inside "
-                 "that state's bounds. The table's telephone and zip code columns were empty "
-                 "on every row and are not surfaced. Position is the stored list position. A "
-                 "row records that the destination was in the unit's recent list with that "
-                 "access time. It does not establish that the vehicle travelled there. The "
-                 "tables tour_list, tour_name_list, favourites and weather_map in the same "
-                 "database held no rows on the tested unit and are not read.",
+        "notes": "From recent_dest_memory in navstorage/navstore.db. Present on the one "
+                 "tested unit with embedded navigation (2014 Chevrolet Silverado 1500, "
+                 "generation 2.0), where it held 128 rows; the five generation 2.5 units "
+                 "had no navstore.db. The store records no time zone, so each time is a "
+                 "clock reading, reported as text and not as a UTC time. The readings "
+                 "here run from 2016 to 2018, while two other artifacts from the same "
+                 "unit hold 2029 readings, so a reading on its own does not establish "
+                 "when an event happened. Latitude and Longitude are the stored integers "
+                 "scaled by 360/2^32 into degrees. That scale is derived from the data: "
+                 "124 of the 128 rows named a US state in their text and all 124 decoded "
+                 "to a point inside that state's bounds. The table's telephone and zip "
+                 "code columns were empty on every row and are not surfaced. Position is "
+                 "the stored list position. A row records that the destination was in the "
+                 "unit's recent list with that access time. It does not establish that "
+                 "the vehicle travelled there. The tables tour_list, tour_name_list, "
+                 "favourites and weather_map in the same database held no rows on the "
+                 "tested unit and are not read.",
         "paths": ('*/navstorage/navstore.db*',),
         "sample_data": {
             "xtrmp_item021": "2014 Chevrolet Silverado 1500, HMI 2.0 | 128 rows",
@@ -307,21 +315,22 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.1",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "GM",
-        "notes": "From autocomplete in navstorage/navstore.db, on the one tested unit with "
-                 "embedded navigation. Only rows with an access date are reported. The table "
-                 "also held 512 undated rows of type 10, at positions 1 to 512, whose text is "
-                 "point-of-interest category names (the list starts 24 H, AFRICAN, AIRPORTS); "
-                 "they are left out. Entry Type is AutoComplete_Type as stored; nothing "
-                 "available here documents its values. AutoCompleteEnumType held 1 on all nine "
-                 "dated rows and is not surfaced. The store records no time zone, so each time "
-                 "is the unit's clock reading, written out as if it were UTC with no offset "
-                 "applied. Readings in 1970, 2013 and 2029 occur among the tested units beside "
-                 "readings years apart from them, so a reading on its own does not establish "
-                 "when an event happened. A row records address text the unit kept for "
-                 "completion. Who entered it is not established.",
+        "notes": "From autocomplete in navstorage/navstore.db, on the one tested unit "
+                 "with embedded navigation. Only rows with an access date are reported. "
+                 "The table also held 512 undated rows of type 10, at positions 1 to 512, "
+                 "whose text is point-of-interest category names (the list starts 24 H, "
+                 "AFRICAN, AIRPORTS); they are left out. Entry Type is AutoComplete_Type "
+                 "as stored; nothing available here documents its values. "
+                 "AutoCompleteEnumType held 1 on all nine dated rows and is not surfaced. "
+                 "The store records no time zone, so each time is a clock reading, "
+                 "reported as text and not as a UTC time. The readings here are all in "
+                 "2018, while two other artifacts from the same unit hold 2029 readings, "
+                 "so a reading on its own does not establish when an event happened. A "
+                 "row records address text the unit kept for completion. Who entered it "
+                 "is not established.",
         "paths": ('*/navstorage/navstore.db*',),
         "sample_data": {
             "xtrmp_item021": "2014 Chevrolet Silverado 1500, HMI 2.0 | 9 rows",
@@ -390,33 +399,35 @@ __artifacts_v2__ = {
         "author": "@AlexisBrignoni, Claude",
         "version": "0.2",
         "creation_date": "2026-10-09",
-        "last_update_date": "2026-10-09",
+        "last_update_date": "2026-12-24",
         "requirements": "none",
         "category": "GM",
-        "notes": "From interactionlogger/pcm_recordings/record<date>_<time>.pcm. Tested on six "
-                 "units: a 2014 Chevrolet Silverado 1500 (generation 2.0) and, on generation "
-                 "2.5, a 2016 Chevrolet Silverado 1500, a 2016 GMC Sierra 1500 and three "
-                 "Chevrolet Camaro (2017 and 2018). They held between 3 and 10 such files "
-                 "each. The Timestamp is read from the file name. The store records no time "
-                 "zone, so each time is the unit's clock reading, written out as if it were "
-                 "UTC with no offset applied. Readings in 1970, 2013 and 2029 occur among the "
-                 "tested units beside readings years apart from them, so a reading on its own "
-                 "does not establish when an event happened. The files are headerless samples "
-                 "and do not state their format. Audio is the same bytes with a WAV header "
-                 "added that declares one channel, 16-bit little-endian samples at 16,000 per "
-                 "second; the evidence file is not changed. That format is a reading of the "
-                 "data and not documented: on every tested file with content the values run "
-                 "far more smoothly as 16-bit little-endian than as big-endian and adjacent "
-                 "samples are closer than alternate ones, which fits a single channel, and on "
-                 "one unit an independent parse gave ten durations that equal file size "
-                 "divided by 32,000. The wrapped audio from that unit was also played back and "
-                 "was clear speech at normal speed. If playback sounds wrong the declared rate "
-                 "or channel count is the first thing to doubt, and the original file is named "
-                 "in Source File. Duration At 16 kHz is the file size divided by 32,000. A "
-                 "zero-byte file is listed with no audio. Interactionlogger.txt beside the "
-                 "recordings is a hexadecimal event log with no documented layout and is not "
-                 "parsed. A recording establishes that the unit captured that audio. It does "
-                 "not establish who was speaking.",
+        "notes": "From interactionlogger/pcm_recordings/record<date>_<time>.pcm. Tested "
+                 "on six units: a 2014 Chevrolet Silverado 1500 (generation 2.0) and, on "
+                 "generation 2.5, a 2016 Chevrolet Silverado 1500, a 2016 GMC Sierra 1500 "
+                 "and three Chevrolet Camaro (2017 and 2018). They held between 3 and 10 "
+                 "such files each. The Timestamp is read from the file name. The file "
+                 "name gives no time zone, so each time is a clock reading, reported as "
+                 "text and not as a UTC time. Readings in 1970, 2013 and 2029 occur among "
+                 "the tested units beside readings years apart from them, so a reading on "
+                 "its own does not establish when an event happened. The files are "
+                 "headerless samples and do not state their format. Audio is the same "
+                 "bytes with a WAV header added that declares one channel, 16-bit "
+                 "little-endian samples at 16,000 per second; the evidence file is not "
+                 "changed. That format is a reading of the data and not documented: on "
+                 "every tested file with content the values run far more smoothly as "
+                 "16-bit little-endian than as big-endian and adjacent samples are closer "
+                 "than alternate ones, which fits a single channel, and on one unit an "
+                 "independent parse gave ten durations that equal file size divided by "
+                 "32,000. The wrapped audio from that unit was also played back and was "
+                 "clear speech at normal speed. If playback sounds wrong the declared "
+                 "rate or channel count is the first thing to doubt, and the original "
+                 "file is named in Source File. Duration At 16 kHz is the file size "
+                 "divided by 32,000. A zero-byte file is listed with no audio. "
+                 "Interactionlogger.txt beside the recordings is a hexadecimal event log "
+                 "with no documented layout and is not parsed. A recording establishes "
+                 "that the unit captured that audio. It does not establish who was "
+                 "speaking.",
         "paths": ('*/interactionlogger/pcm_recordings/record*.pcm*',),
         "sample_data": {
             "xtrmp_item021": "2014 Chevrolet Silverado 1500, HMI 2.0 | 10 rows",
@@ -776,7 +787,7 @@ def gm_bosch_hmi_bt_devices(context):
                 context.get_relative_path(file_found)))
         db.close()
 
-    data_headers = (('Paired Time', 'datetime'), ('Last Connected Time', 'datetime'),
+    data_headers = ('Paired Time', 'Last Connected Time',
                     'Device Handle', 'Device Name', 'Bluetooth Address',
                     'Voice Mail Number', 'Vendor ID', 'Product ID', 'Version',
                     'Source File')
@@ -992,7 +1003,7 @@ def gm_bosch_hmi_call_history(context):
         logfunc(f'GM Bosch HMI call history: {len(seen)} freelist rows, {skipped} freelist '
                 f'cells skipped, in {os.path.basename(file_found)}')
 
-    data_headers = (('Call Time', 'datetime'), 'Call Type', 'Call Type (as stored)',
+    data_headers = ('Call Time', 'Call Type', 'Call Type (as stored)',
                     'First Name', 'Last Name', 'Phone Number', 'Number Type (as stored)',
                     'Contact Handle', 'Device Handle', 'Bluetooth Address',
                     'Record Source', 'Source File')
@@ -1038,7 +1049,7 @@ def gm_bosch_hmi_media_devices(context):
         for row in rows:
             data_list.append(row + (context.get_relative_path(file_found),))
 
-    data_headers = (('Last Connected Time', 'datetime'), 'Device Name', 'Identifier',
+    data_headers = ('Last Connected Time', 'Device Name', 'Identifier',
                     'Serial Number', 'Firmware Version', 'Mount Point', 'Connection Count',
                     'Device Type (as stored)', 'Connection Type (as stored)',
                     'Number Of Files', 'DiPO Capable (as stored)', 'Row ID',
@@ -1105,7 +1116,7 @@ def gm_bosch_hmi_nav_recent_destinations(context):
                 context.get_relative_path(file_found)))
         db.close()
 
-    data_headers = (('Timestamp', 'datetime'), 'Name', 'House Number', 'Street', 'Town',
+    data_headers = ('Timestamp', 'Name', 'House Number', 'Street', 'Town',
                     'Country', 'POI Name', 'POI Category Text', 'Latitude', 'Longitude',
                     'Position', 'Record ID', 'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
@@ -1132,7 +1143,7 @@ def gm_bosch_hmi_nav_address_entries(context):
                               context.get_relative_path(file_found)))
         db.close()
 
-    data_headers = (('Access Time', 'datetime'), 'Address Text', 'Entry Type (as stored)',
+    data_headers = ('Access Time', 'Address Text', 'Entry Type (as stored)',
                     'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
 
@@ -1210,7 +1221,7 @@ def gm_bosch_hmi_voice_recordings(context):
                           context.get_relative_path(file_found)))
     data_list.sort(key=lambda row: (row[5], row[0]))
 
-    data_headers = (('Timestamp', 'datetime'), ('Audio', 'media'), 'File Name',
+    data_headers = ('Timestamp', ('Audio', 'media'), 'File Name',
                     'File Size (bytes)', 'Duration At 16 kHz (seconds)', 'Source File')
     return data_headers, data_list, '\n'.join(sorted(source_paths))
 
