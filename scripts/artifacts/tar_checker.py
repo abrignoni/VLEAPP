@@ -5,13 +5,14 @@ __artifacts_v2__ = {
                        "\"lon:\" and \"heading:\" in a pas_debug log inside a Chrysler "
                        "[H-M]_*.tar.gz archive.",
         "author": "@JaysonU25", "version": "0.2", "creation_date": "2024-11-20",
-        "last_update_date": "2026-06-29", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Latitude/Longitude exposed for the KML map. The log is read in memory from "
-                 "the tar.gz. pas_debug.log.1 is read when present; pas_debug.log is read only "
-                 "when it is not. Timestamp is the log line's clock reading. No zone is read "
-                 "from the line. The value is stored as if it were UTC, and the offset from UTC "
-                 "is not established. A line with a single digit month, day or hour is left as "
-                 "text.",
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Latitude/Longitude exposed for the KML map. The log is read in memory "
+                 "from the tar.gz. pas_debug.log.1 is read when present; pas_debug.log is "
+                 "read only when it is not. Timestamp is the log line's clock reading. No "
+                 "zone or offset is read from the line, so the time is reported as text "
+                 "and not as an instant. The log's date is read as month/day/year and "
+                 "written as year-month-day. A single digit month, day or hour is padded "
+                 "with a zero. The offset from UTC is not established.",
         "paths": ('*/[H-M]_*.tar.gz',),
         "output_types": ['html', 'tsv', 'timeline', 'lava', 'kml'], "artifact_icon": "map-pin",
     },
@@ -20,14 +21,12 @@ __artifacts_v2__ = {
         "description": "Speed limit values (no road name is reported) from a pas_debug log inside "
                        "a Chrysler [H-M]_*.tar.gz.",
         "author": "@JaysonU25", "version": "0.2", "creation_date": "2024-11-20",
-        "last_update_date": "2026-10-04", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Timestamp is the log line's clock "
-                 "reading. No zone is read from the line. "
-                 "The value is stored as if it were UTC, "
-                 "and the offset from UTC is not "
-                 "established. A line with a single digit "
-                 "month, day or hour is left as text. "
-                 "Lines containing \"Speed limit invalid\" "
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Timestamp is the log line's clock reading. No zone or offset is read "
+                 "from the line, so the time is reported as text and not as an instant. "
+                 "The log's date is read as month/day/year and written as year-month-day. "
+                 "A single digit month, day or hour is padded with a zero. The offset "
+                 "from UTC is not established. Lines containing \"Speed limit invalid\" "
                  "are left out.", "paths": ('*/[H-M]_*.tar.gz',),
         "output_types": "standard", "artifact_icon": "alert-triangle",
     },
@@ -37,39 +36,37 @@ __artifacts_v2__ = {
                        "the most recent \"Extracted BSSID\" line before it, from a pas_debug "
                        "log inside a Chrysler [H-M]_*.tar.gz.",
         "author": "@JaysonU25", "version": "0.2", "creation_date": "2024-11-20",
-        "last_update_date": "2026-10-04", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "BSSID Line Timestamp is the clock reading of the "
-                 "most recent \"Extracted BSSID\" line "
-                 "before the SSID line, not of the SSID "
-                 "line itself. No zone is read from the "
-                 "line. The value is stored as if it were "
-                 "UTC, and the offset from UTC is not "
-                 "established. A line with a single digit "
-                 "month, day or hour is left as text.", "paths": ('*/[H-M]_*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "BSSID Line Timestamp is the clock reading of the most recent "
+                 "\"Extracted BSSID\" line before the SSID line, not of the SSID line "
+                 "itself. No zone or offset is read from the line, so the time is "
+                 "reported as text and not as an instant. The log's date is read as "
+                 "month/day/year and written as year-month-day. A single digit month, day "
+                 "or hour is padded with a zero. The offset from UTC is not established.", "paths": ('*/[H-M]_*.tar.gz',),
         "output_types": "standard", "artifact_icon": "wifi",
     },
     "chryslerTarVSpeed": {
         "name": "PAS Debug Log (Chrysler archive) - Vehicle Speed",
         "description": "Vehicle speed (kmph) from a pas_debug log inside a Chrysler [H-M]_*.tar.gz.",
         "author": "@JaysonU25", "version": "0.2", "creation_date": "2024-11-20",
-        "last_update_date": "2026-06-29", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Timestamp is the log line's clock reading. No "
-                 "zone is read from the line. The value is "
-                 "stored as if it were UTC, and the offset from "
-                 "UTC is not established. A line with a single "
-                 "digit month, day or hour is left as text.", "paths": ('*/[H-M]_*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Timestamp is the log line's clock reading. No zone or offset is read "
+                 "from the line, so the time is reported as text and not as an instant. "
+                 "The log's date is read as month/day/year and written as year-month-day. "
+                 "A single digit month, day or hour is padded with a zero. The offset "
+                 "from UTC is not established.", "paths": ('*/[H-M]_*.tar.gz',),
         "output_types": "standard", "artifact_icon": "navigation",
     },
     "chryslerTarTransm": {
         "name": "PAS Debug Log (Chrysler archive) - Transmission Status",
         "description": "Transmission status from a pas_debug log inside a Chrysler [H-M]_*.tar.gz.",
         "author": "@JaysonU25", "version": "0.2", "creation_date": "2024-11-20",
-        "last_update_date": "2026-06-29", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Timestamp is the log line's clock reading. No "
-                 "zone is read from the line. The value is "
-                 "stored as if it were UTC, and the offset from "
-                 "UTC is not established. A line with a single "
-                 "digit month, day or hour is left as text.", "paths": ('*/[H-M]_*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Timestamp is the log line's clock reading. No zone or offset is read "
+                 "from the line, so the time is reported as text and not as an instant. "
+                 "The log's date is read as month/day/year and written as year-month-day. "
+                 "A single digit month, day or hour is padded with a zero. The offset "
+                 "from UTC is not established.", "paths": ('*/[H-M]_*.tar.gz',),
         "output_types": "standard", "artifact_icon": "settings",
     },
     "chryslerTarBrake": {
@@ -80,24 +77,20 @@ __artifacts_v2__ = {
                        "inside a "
                        "Chrysler [H-M]_*.tar.gz.",
         "author": "@JaysonU25", "version": "0.2", "creation_date": "2024-11-20",
-        "last_update_date": "2026-10-04", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Last Logged Latitude and Last Logged Longitude "
-                 "are the last coordinates "
-                 "the parser read before the event line, from "
-                 "either a 'Received Lat' line or a 'lat: ... "
-                 "lon: ... heading:' line. They are blank when "
-                 "the event's timestamp, less its last three "
-                 "characters, differs from that of the last "
-                 "'Received Lat' line, and stay blank until the "
-                 "next coordinate line. The pairing is by line "
-                 "order and is not a link the log records. Other "
-                 "eBrakePedalStatus values are not listed and a "
-                 "repeated row is listed once. Timestamp is the "
-                 "log line's clock reading. No zone is read "
-                 "from the line. The value is stored as if it "
-                 "were UTC, and the offset from UTC is not "
-                 "established. A line with a single digit month, "
-                 "day or hour is left as text.", "paths": ('*/[H-M]_*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Last Logged Latitude and Last Logged Longitude are the last coordinates "
+                 "the parser read before the event line, from either a 'Received Lat' "
+                 "line or a 'lat: ... lon: ... heading:' line. They are blank when no "
+                 "'Received Lat' line came before the event, or when the event's "
+                 "timestamp, less its last three characters, differs from that of the "
+                 "last one. They stay blank until the next coordinate line. The pairing "
+                 "is by line order and is not a link the log records. Other "
+                 "eBrakePedalStatus values are not listed and a repeated row is listed "
+                 "once. Timestamp is the log line's clock reading. No zone or offset is "
+                 "read from the line, so the time is reported as text and not as an "
+                 "instant. The log's date is read as month/day/year and written as "
+                 "year-month-day. A single digit month, day or hour is padded with a "
+                 "zero. The offset from UTC is not established.", "paths": ('*/[H-M]_*.tar.gz',),
         "output_types": "standard", "artifact_icon": "octagon",
     },
     "chryslerTarEngineTemp": {
@@ -107,28 +100,20 @@ __artifacts_v2__ = {
                        "pas_debug log "
                        "inside a Chrysler [H-M]_*.tar.gz.",
         "author": "@JaysonU25", "version": "0.2", "creation_date": "2024-11-20",
-        "last_update_date": "2026-10-04", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Last Logged Latitude and Last Logged Longitude "
-                 "are the last "
-                 "coordinates the parser read before the "
-                 "event line, from either a 'Received Lat' "
-                 "line or a 'lat: ... lon: ... heading:' "
-                 "line. They are blank when the event's "
-                 "timestamp, less its last three "
-                 "characters, differs from that of the "
-                 "last 'Received Lat' line, and stay blank "
-                 "until the next coordinate line. The "
-                 "pairing is by line order and is not a "
-                 "link the log records. Only the first two "
-                 "characters of the value after \"iTemp "
-                 "C:\" are kept, so a three digit or signed "
-                 "value is not shown in full. Timestamp "
-                 "is the log line's clock reading. No zone "
-                 "is read from the line. The value is "
-                 "stored as if it were UTC, and the offset "
-                 "from UTC is not established. A line "
-                 "with a single digit month, day or hour "
-                 "is left as text.", "paths": ('*/[H-M]_*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Last Logged Latitude and Last Logged Longitude are the last coordinates "
+                 "the parser read before the event line, from either a 'Received Lat' "
+                 "line or a 'lat: ... lon: ... heading:' line. They are blank when no "
+                 "'Received Lat' line came before the event, or when the event's "
+                 "timestamp, less its last three characters, differs from that of the "
+                 "last one. They stay blank until the next coordinate line. The pairing "
+                 "is by line order and is not a link the log records. Only the first two "
+                 "characters of the value after \"iTemp C:\" are kept, so a three digit "
+                 "or signed value is not shown in full. Timestamp is the log line's clock "
+                 "reading. No zone or offset is read from the line, so the time is "
+                 "reported as text and not as an instant. The log's date is read as "
+                 "month/day/year and written as year-month-day. A single digit month, day "
+                 "or hour is padded with a zero. The offset from UTC is not established.", "paths": ('*/[H-M]_*.tar.gz',),
         "output_types": "standard", "artifact_icon": "thermometer",
     },
     "chryslerTarInteriorTemp": {
@@ -137,27 +122,20 @@ __artifacts_v2__ = {
                        "each with the coordinates last logged before it, from a pas_debug log "
                        "inside a Chrysler [H-M]_*.tar.gz.",
         "author": "@JaysonU25", "version": "0.2", "creation_date": "2024-11-20",
-        "last_update_date": "2026-10-04", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Last Logged Latitude and Last Logged Longitude "
-                 "are the last "
-                 "coordinates the parser read before the "
-                 "event line, from either a 'Received Lat' "
-                 "line or a 'lat: ... lon: ... heading:' "
-                 "line. They are blank when the event's "
-                 "timestamp, less its last three "
-                 "characters, differs from that of the "
-                 "last 'Received Lat' line, and stay blank "
-                 "until the next coordinate line. The "
-                 "pairing is by line order and is not a "
-                 "link the log records. The value is the "
-                 "text after \"after scaling:\"; no unit is "
-                 "read from the line. Timestamp is the "
-                 "log line's clock reading. No zone is "
-                 "read from the line. The value is stored "
-                 "as if it were UTC, and the offset from "
-                 "UTC is not established. A line with a "
-                 "single digit month, day or hour is left "
-                 "as text.", "paths": ('*/[H-M]_*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Last Logged Latitude and Last Logged Longitude are the last coordinates "
+                 "the parser read before the event line, from either a 'Received Lat' "
+                 "line or a 'lat: ... lon: ... heading:' line. They are blank when no "
+                 "'Received Lat' line came before the event, or when the event's "
+                 "timestamp, less its last three characters, differs from that of the "
+                 "last one. They stay blank until the next coordinate line. The pairing "
+                 "is by line order and is not a link the log records. The value is the "
+                 "text after \"after scaling:\"; no unit is read from the line. Timestamp "
+                 "is the log line's clock reading. No zone or offset is read from the "
+                 "line, so the time is reported as text and not as an instant. The log's "
+                 "date is read as month/day/year and written as year-month-day. A single "
+                 "digit month, day or hour is padded with a zero. The offset from UTC is "
+                 "not established.", "paths": ('*/[H-M]_*.tar.gz',),
         "output_types": "standard", "artifact_icon": "thermometer",
     },
     "chryslerTarTirePressure": {
@@ -167,26 +145,21 @@ __artifacts_v2__ = {
                        "the coordinates last logged before it, from a pas_debug log "
                        "inside a Chrysler [H-M]_*.tar.gz.",
         "author": "@JaysonU25", "version": "0.2", "creation_date": "2024-11-20",
-        "last_update_date": "2026-10-04", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Last Logged Latitude and Last Logged Longitude "
-                 "are the last coordinates "
-                 "the parser read before the event line, from "
-                 "either a 'Received Lat' line or a 'lat: ... "
-                 "lon: ... heading:' line. They are blank when "
-                 "the event's timestamp, less its last three "
-                 "characters, differs from that of the last "
-                 "'Received Lat' line, and stay blank until the "
-                 "next coordinate line. The pairing is by line "
-                 "order and is not a link the log records. "
-                 "The Tire Position Token column shows the token "
-                 "as logged; which tire REAR_REAR or FRONT_REAR "
-                 "names is not established. A line with "
-                 "any other position token produces no row. "
-                 "Timestamp is the log line's clock reading. No "
-                 "zone is read from the line. The value is "
-                 "stored as if it were UTC, and the offset from "
-                 "UTC is not established. A line with a single "
-                 "digit month, day or hour is left as text.", "paths": ('*/[H-M]_*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Last Logged Latitude and Last Logged Longitude are the last coordinates "
+                 "the parser read before the event line, from either a 'Received Lat' "
+                 "line or a 'lat: ... lon: ... heading:' line. They are blank when no "
+                 "'Received Lat' line came before the event, or when the event's "
+                 "timestamp, less its last three characters, differs from that of the "
+                 "last one. They stay blank until the next coordinate line. The pairing "
+                 "is by line order and is not a link the log records. The Tire Position "
+                 "Token column shows the token as logged; which tire REAR_REAR or "
+                 "FRONT_REAR names is not established. A line with any other position "
+                 "token produces no row. Timestamp is the log line's clock reading. No "
+                 "zone or offset is read from the line, so the time is reported as text "
+                 "and not as an instant. The log's date is read as month/day/year and "
+                 "written as year-month-day. A single digit month, day or hour is padded "
+                 "with a zero. The offset from UTC is not established.", "paths": ('*/[H-M]_*.tar.gz',),
         "output_types": "standard", "artifact_icon": "disc",
     },
     "chryslerTarGearState": {
@@ -197,22 +170,19 @@ __artifacts_v2__ = {
                        "pas_debug log inside "
                        "a Chrysler [H-M]_*.tar.gz.",
         "author": "@JaysonU25", "version": "0.2", "creation_date": "2024-11-20",
-        "last_update_date": "2026-10-04", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Last Logged Latitude and Last Logged Longitude "
-                 "are the last coordinates "
-                 "the parser read before the event line, from "
-                 "either a 'Received Lat' line or a 'lat: ... "
-                 "lon: ... heading:' line. They are blank when "
-                 "the event's timestamp, less its last three "
-                 "characters, differs from that of the last "
-                 "'Received Lat' line, and stay blank until the "
-                 "next coordinate line. The pairing is by line "
-                 "order and is not a link the log records. "
-                 "Timestamp is the log line's clock reading. No "
-                 "zone is read from the line. The value is "
-                 "stored as if it were UTC, and the offset from "
-                 "UTC is not established. A line with a single "
-                 "digit month, day or hour is left as text.", "paths": ('*/[H-M]_*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Last Logged Latitude and Last Logged Longitude are the last coordinates "
+                 "the parser read before the event line, from either a 'Received Lat' "
+                 "line or a 'lat: ... lon: ... heading:' line. They are blank when no "
+                 "'Received Lat' line came before the event, or when the event's "
+                 "timestamp, less its last three characters, differs from that of the "
+                 "last one. They stay blank until the next coordinate line. The pairing "
+                 "is by line order and is not a link the log records. Timestamp is the "
+                 "log line's clock reading. No zone or offset is read from the line, so "
+                 "the time is reported as text and not as an instant. The log's date is "
+                 "read as month/day/year and written as year-month-day. A single digit "
+                 "month, day or hour is padded with a zero. The offset from UTC is not "
+                 "established.", "paths": ('*/[H-M]_*.tar.gz',),
         "output_types": "standard", "artifact_icon": "sliders",
     },
     "chryslerTarOutTemp": {
@@ -220,12 +190,12 @@ __artifacts_v2__ = {
         "description": "Outside air temperature from a pas_debug log inside a Chrysler "
                        "[H-M]_*.tar.gz.",
         "author": "@JaysonU25", "version": "0.2", "creation_date": "2024-11-20",
-        "last_update_date": "2026-06-29", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Timestamp is the log line's clock reading. No "
-                 "zone is read from the line. The value is "
-                 "stored as if it were UTC, and the offset from "
-                 "UTC is not established. A line with a single "
-                 "digit month, day or hour is left as text.", "paths": ('*/[H-M]_*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Timestamp is the log line's clock reading. No zone or offset is read "
+                 "from the line, so the time is reported as text and not as an instant. "
+                 "The log's date is read as month/day/year and written as year-month-day. "
+                 "A single digit month, day or hour is padded with a zero. The offset "
+                 "from UTC is not established.", "paths": ('*/[H-M]_*.tar.gz',),
         "output_types": "standard", "artifact_icon": "thermometer",
     },
     "chryslerTarDoor": {
@@ -236,24 +206,20 @@ __artifacts_v2__ = {
                        "from a pas_debug log "
                        "inside a Chrysler [H-M]_*.tar.gz.",
         "author": "@JaysonU25", "version": "0.2", "creation_date": "2024-11-20",
-        "last_update_date": "2026-10-04", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Last Logged Latitude and Last Logged Longitude "
-                 "are the last coordinates "
-                 "the parser read before the event line, from "
-                 "either a 'Received Lat' line or a 'lat: ... "
-                 "lon: ... heading:' line. They are blank when "
-                 "the event's timestamp, less its last three "
-                 "characters, differs from that of the last "
-                 "'Received Lat' line, and stay blank until the "
-                 "next coordinate line. The pairing is by line "
-                 "order and is not a link the log records. A row "
-                 "is produced only for _AJAR_ lines naming "
-                 "TRUNK_LIFT_GATE or containing DRIVE. Timestamp "
-                 "is the log line's clock reading. No zone is "
-                 "read from the line. The value is stored as if "
-                 "it were UTC, and the offset from UTC is not "
-                 "established. A line with a single digit month, "
-                 "day or hour is left as text.", "paths": ('*/[H-M]_*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Last Logged Latitude and Last Logged Longitude are the last coordinates "
+                 "the parser read before the event line, from either a 'Received Lat' "
+                 "line or a 'lat: ... lon: ... heading:' line. They are blank when no "
+                 "'Received Lat' line came before the event, or when the event's "
+                 "timestamp, less its last three characters, differs from that of the "
+                 "last one. They stay blank until the next coordinate line. The pairing "
+                 "is by line order and is not a link the log records. A row is produced "
+                 "only for _AJAR_ lines naming TRUNK_LIFT_GATE or containing DRIVE. "
+                 "Timestamp is the log line's clock reading. No zone or offset is read "
+                 "from the line, so the time is reported as text and not as an instant. "
+                 "The log's date is read as month/day/year and written as year-month-day. "
+                 "A single digit month, day or hour is padded with a zero. The offset "
+                 "from UTC is not established.", "paths": ('*/[H-M]_*.tar.gz',),
         "output_types": "standard", "artifact_icon": "log-out",
     },
     "chryslerTarOdometer": {
@@ -262,28 +228,26 @@ __artifacts_v2__ = {
                        "CAppLinkService line before it, not the time of the odometer line itself) "
                        "from a pas_debug log inside a Chrysler [H-M]_*.tar.gz.",
         "author": "@JaysonU25", "version": "0.2", "creation_date": "2024-11-20",
-        "last_update_date": "2026-10-04", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "CAppLinkService Line Timestamp is the clock "
-                 "reading of the most "
-                 "recent CAppLinkService line before the "
-                 "odometer line, not of the odometer line "
-                 "itself, and is blank when there is none. No "
-                 "zone is read from the line. The value is "
-                 "stored as if it were UTC, and the offset from "
-                 "UTC is not established. A line with a single "
-                 "digit month, day or hour is left as text.", "paths": ('*/[H-M]_*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "CAppLinkService Line Timestamp is the clock reading of the most recent "
+                 "CAppLinkService line before the odometer line, not of the odometer line "
+                 "itself, and is blank when there is none. No zone or offset is read from "
+                 "the line, so the time is reported as text and not as an instant. The "
+                 "log's date is read as month/day/year and written as year-month-day. A "
+                 "single digit month, day or hour is padded with a zero. The offset from "
+                 "UTC is not established.", "paths": ('*/[H-M]_*.tar.gz',),
         "output_types": "standard", "artifact_icon": "activity",
     },
     "chryslerTarCurRoad": {
         "name": "PAS Debug Log (Chrysler archive) - Current Road",
         "description": "Current road from a pas_debug log inside a Chrysler [H-M]_*.tar.gz.",
         "author": "@JaysonU25", "version": "0.2", "creation_date": "2024-11-20",
-        "last_update_date": "2026-06-29", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
-        "notes": "Timestamp is the log line's clock reading. No "
-                 "zone is read from the line. The value is "
-                 "stored as if it were UTC, and the offset from "
-                 "UTC is not established. A line with a single "
-                 "digit month, day or hour is left as text.", "paths": ('*/[H-M]_*.tar.gz',),
+        "last_update_date": "2026-12-24", "requirements": "none", "category": "Stellantis (Chrysler, RAM, Alfa Romeo)",
+        "notes": "Timestamp is the log line's clock reading. No zone or offset is read "
+                 "from the line, so the time is reported as text and not as an instant. "
+                 "The log's date is read as month/day/year and written as year-month-day. "
+                 "A single digit month, day or hour is padded with a zero. The offset "
+                 "from UTC is not established.", "paths": ('*/[H-M]_*.tar.gz',),
         "output_types": "standard", "artifact_icon": "map",
     },
     "chryslerTarVehicle": {
@@ -304,7 +268,6 @@ __artifacts_v2__ = {
 
 import os
 import tarfile
-from datetime import datetime, timezone
 
 from scripts.ilapfuncs import artifact_processor, logdevinfo
 
@@ -318,17 +281,20 @@ _TIRE = ('REAR_LEFT', 'REAR_REAR', 'FRONT_LEFT', 'FRONT_REAR')
 def timeorder(line):
     month, day, yeartime = line.split('/', 3)[0], line.split('/', 3)[1], line.split('/', 3)[2]
     year, time = yeartime.split(' ')[0], yeartime.split(' ')[1]
-    return f'{year}-{month}-{day} {time}'
+    try:
+        # Single digits are padded, so that the text sorts by time.
+        hour, minute, second = time.split(':', 2)
+        return f'{year}-{int(month):02d}-{int(day):02d} {int(hour):02d}:{minute}:{second}'
+    except ValueError:
+        return f'{year}-{month}-{day} {time}'
 
 
 def _ts(value):
-    value = (value or '').strip()
-    if not value:
-        return value
-    try:
-        return datetime.fromisoformat(value).replace(tzinfo=timezone.utc)
-    except ValueError:
-        return value
+    """The log line's own clock reading as text.
+
+    No zone is read from the line. Typed as a datetime, the reading would be shown and stored as UTC.
+    """
+    return (value or '').strip()
 
 
 def _read_log(file_found):
@@ -511,21 +477,21 @@ def _parse(context):
 @artifact_processor
 def chryslerTarGps(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Latitude', 'Longitude', 'Heading', 'Log Filename')
+    headers = ('Timestamp', 'Latitude', 'Longitude', 'Heading', 'Log Filename')
     return headers, sect['dev'], context.get_relative_path(source_path)
 
 
 @artifact_processor
 def chryslerTarSpeed(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Speed Limit', 'Log Filename')
+    headers = ('Timestamp', 'Speed Limit', 'Log Filename')
     return headers, sect['speed'], context.get_relative_path(source_path)
 
 
 @artifact_processor
 def chryslerTarApInfo(context):
     sect, source_path = _parse(context)
-    headers = (('BSSID Line Timestamp', 'datetime'), 'BSSID', 'SSID', 'Signal Strength',
+    headers = ('BSSID Line Timestamp', 'BSSID', 'SSID', 'Signal Strength',
                'Log Filename')
     return headers, sect['apinfo'], context.get_relative_path(source_path)
 
@@ -533,21 +499,21 @@ def chryslerTarApInfo(context):
 @artifact_processor
 def chryslerTarVSpeed(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Vehicle Speed KMPH')
+    headers = ('Timestamp', 'Vehicle Speed KMPH')
     return headers, sect['vspeed'], context.get_relative_path(source_path)
 
 
 @artifact_processor
 def chryslerTarTransm(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Transmission Status', 'Log Filename')
+    headers = ('Timestamp', 'Transmission Status', 'Log Filename')
     return headers, sect['transm'], context.get_relative_path(source_path)
 
 
 @artifact_processor
 def chryslerTarBrake(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Brake Status', 'Last Logged Latitude',
+    headers = ('Timestamp', 'Brake Status', 'Last Logged Latitude',
                'Last Logged Longitude')
     return headers, sect['brake'], context.get_relative_path(source_path)
 
@@ -555,7 +521,7 @@ def chryslerTarBrake(context):
 @artifact_processor
 def chryslerTarEngineTemp(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'iTemp C (first two characters)',
+    headers = ('Timestamp', 'iTemp C (first two characters)',
                'Last Logged Latitude',
                'Last Logged Longitude')
     return headers, sect['engine'], context.get_relative_path(source_path)
@@ -564,7 +530,7 @@ def chryslerTarEngineTemp(context):
 @artifact_processor
 def chryslerTarInteriorTemp(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Interior Temp (after scaling, as logged)',
+    headers = ('Timestamp', 'Interior Temp (after scaling, as logged)',
                'Last Logged Latitude',
                'Last Logged Longitude')
     return headers, sect['interior'], context.get_relative_path(source_path)
@@ -573,7 +539,7 @@ def chryslerTarInteriorTemp(context):
 @artifact_processor
 def chryslerTarTirePressure(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Tire Position Token', 'Tire Pressure',
+    headers = ('Timestamp', 'Tire Position Token', 'Tire Pressure',
                'Last Logged Latitude',
                'Last Logged Longitude')
     return headers, sect['tp'], context.get_relative_path(source_path)
@@ -582,7 +548,7 @@ def chryslerTarTirePressure(context):
 @artifact_processor
 def chryslerTarGearState(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Gear State', 'Last Logged Latitude',
+    headers = ('Timestamp', 'Gear State', 'Last Logged Latitude',
                'Last Logged Longitude')
     return headers, sect['gear'], context.get_relative_path(source_path)
 
@@ -590,14 +556,14 @@ def chryslerTarGearState(context):
 @artifact_processor
 def chryslerTarOutTemp(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Temperature', 'Log Filename')
+    headers = ('Timestamp', 'Temperature', 'Log Filename')
     return headers, sect['outtemp'], context.get_relative_path(source_path)
 
 
 @artifact_processor
 def chryslerTarDoor(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Door Status', 'Last Logged Latitude',
+    headers = ('Timestamp', 'Door Status', 'Last Logged Latitude',
                'Last Logged Longitude')
     return headers, sect['door'], context.get_relative_path(source_path)
 
@@ -605,14 +571,14 @@ def chryslerTarDoor(context):
 @artifact_processor
 def chryslerTarOdometer(context):
     sect, source_path = _parse(context)
-    headers = (('CAppLinkService Line Timestamp', 'datetime'), 'Odometer', 'Log Filename')
+    headers = ('CAppLinkService Line Timestamp', 'Odometer', 'Log Filename')
     return headers, sect['odometer'], context.get_relative_path(source_path)
 
 
 @artifact_processor
 def chryslerTarCurRoad(context):
     sect, source_path = _parse(context)
-    headers = (('Timestamp', 'datetime'), 'Current Road', 'Log Filename')
+    headers = ('Timestamp', 'Current Road', 'Log Filename')
     return headers, sect['curroad'], context.get_relative_path(source_path)
 
 
