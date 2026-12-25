@@ -125,23 +125,23 @@ __artifacts_v2__ = {
                  "parse of the 2014 Edge: of 167 door events with a clock, 100 matched a "
                  "door event of the same kind within two seconds. The other 67 have no "
                  "counterpart in it within two seconds, and why was not resolved. The "
-                 "clock can be wrong: readings in 2003 and 2010 occur. Clock Bias Minutes "
-                 "is the Bias value of the nearest clock service bias line in the same "
-                 "stretch, as stored; the log states it as time zone plus user offset, "
-                 "300 and 360 occurred on the 2014 Edge, and it is empty where the "
-                 "stretch has no such line. It is not applied to the clock. Value is the "
-                 "number on the line as stored: the gear position, park lamp status, "
-                 "ignition state, USB port, reboot source code or odometer reading. "
-                 "Nothing available here documents the gear, ignition or reboot values, "
-                 "and that independent parse labelled the same gear value differently at "
-                 "different times, so no label is given. Where a park lamp line matched "
-                 "one of its events by time, status 0 was labelled off 32 times and "
-                 "status 1 on 28 times and off 4 times; the value is left as stored. The "
-                 "Gen1 odometer line carries two numbers, shown as Value and Second "
-                 "Value; the Gen2 line carries one. The log repeats the odometer reading, "
-                 "so it is reported when it changes within a stretch. A stretch of the "
-                 "image starts where a cluster does, so an odometer line of the image can "
-                 "be one an extracted file held and left out as a repeat of the reading "
+                 "clock can be wrong: readings in 2003 and 2010 occur. Clock Bias is the "
+                 "Bias value of the nearest clock service bias line in the same stretch, "
+                 "as stored; the log states it as time zone plus user offset, 300 and 360 "
+                 "occurred on the 2014 Edge, and it is empty where the stretch has no "
+                 "such line. It is not applied to the clock. Value is the number on the "
+                 "line as stored: the gear position, park lamp status, ignition state, "
+                 "USB port, reboot source code or odometer reading. Nothing available "
+                 "here documents the gear, ignition or reboot values, and that "
+                 "independent parse labelled the same gear value differently at different "
+                 "times, so no label is given. Where a park lamp line matched one of its "
+                 "events by time, status 0 was labelled off 32 times and status 1 on 28 "
+                 "times and off 4 times; the value is left as stored. The Gen1 odometer "
+                 "line carries two numbers, shown as Value and Second Value; the Gen2 "
+                 "line carries one. The log repeats the odometer reading, so it is "
+                 "reported when it changes within a stretch. A stretch of the image "
+                 "starts where a cluster does, so an odometer line of the image can be "
+                 "one an extracted file held and left out as a repeat of the reading "
                  "before it. Any image odometer line whose text an extracted file left "
                  "out that way is left out of the image's reading too, which was 11 lines "
                  "on five Gen1 units. A line of the image that starts on a cluster "
@@ -183,10 +183,10 @@ __artifacts_v2__ = {
                  "tested image did. A row records that the module logged that line. It "
                  "does not establish who opened a door or drove the vehicle. A clock line "
                  "states no time zone itself. On Gen2 a separate Bias line states a time "
-                 "zone bias, shown in the Clock Bias Minutes column and not applied. The "
-                 "derived clocks are calculated from the clock lines. They are reported "
-                 "as text with no offset applied, and which zone they are in is not "
-                 "established here.",
+                 "zone bias, shown in the Clock Bias column and not applied. The derived "
+                 "clocks are calculated from the clock lines. They are reported as text "
+                 "with no offset applied, and which zone they are in is not established "
+                 "here.",
         "paths": (
             '*/Windows/LogFiles/MsgLog*.txt*',
             '*/Windows/DumpFiles/*.RTL',
@@ -1463,7 +1463,7 @@ def ford_sync_wince_log_events(context):
                     'Value (as stored)', 'Second Value (as stored)', 'Tick',
                     'Nearest Clock Line',
                     'Clock Line Kind', 'Seconds From Clock Line',
-                    'Clock Bias Minutes (as stored)', 'Times Found', 'Where Found', 'Offset',
+                    'Clock Bias (as stored)', 'Times Found', 'Where Found', 'Offset',
                     'Source File')
     return data_headers, data_list, '\n'.join(source_paths)
 
