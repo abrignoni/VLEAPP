@@ -2257,8 +2257,12 @@ class FileSeekerIva(FileSeekerBase):
         self.searched = self._inner.searched
         self.copied = self._inner.copied
         self._not_staged = self._inner._not_staged  # pylint: disable=protected-access
-        self._folders_not_listed = self._inner._folders_not_listed  # pylint: disable=protected-access
         self.file_infos = self._inner.file_infos
+
+    @property
+    def losses(self):
+        '''What the seeker that reads the export counted.'''
+        return self._inner.losses
 
     def search(self, filepattern, return_on_first_hit=False, force=False):
         found = list(self._inner.search(filepattern, force=force))

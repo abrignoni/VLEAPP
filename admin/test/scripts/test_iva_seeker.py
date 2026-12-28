@@ -26,6 +26,7 @@ REPO_ROOT = pathlib.Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(REPO_ROOT))
 
 import scripts.search_files  # pylint: disable=wrong-import-position
+from scripts import raw_image  # pylint: disable=wrong-import-position
 from scripts.search_files import FileSeekerIva  # pylint: disable=wrong-import-position
 
 FIXTURES = REPO_ROOT / 'admin' / 'test' / 'data' / 'raw_images'
@@ -125,6 +126,13 @@ class IvaSeekerTest(unittest.TestCase):
         finally:
             seeker.cleanup()
         self.assertFalse(os.path.exists(self.created[0]), 'cleanup removes the staging directory')
+
+    def test_what_the_image_lost_is_passed_on(self):
+        said = ['Evidence files or folders whose entry could not be read: 1.']
+        with mock.patch.object(raw_image.FileSeekerRaw, 'losses', said):
+            seeker = FileSeekerIva(self.iva_image, self.data)
+            self.addCleanup(seeker.cleanup)
+            self.assertEqual(seeker.losses, said)
 
     def test_an_export_without_an_image_reads_the_extracted_files(self):
         seeker = FileSeekerIva(self.iva_files, self.data)
