@@ -39,6 +39,7 @@ from datetime import datetime as _datetime, timedelta as _timedelta, timezone as
 import tempfile
 
 from pathlib import Path
+from leapp_functions.app.platform import full_path as full_input_path
 from scripts.ilapfuncs import *
 from shutil import copy2, copyfileobj
 import zipfile
@@ -2289,7 +2290,7 @@ class FileSeekerFile(FileSeekerBase):
 
     def __init__(self, file_path, data_folder):
         FileSeekerBase.__init__(self)
-        self.single_file_abs_path = os.path.abspath(file_path)
+        self.single_file_abs_path = full_input_path(file_path)
         self.data_folder = data_folder
 
         if not os.path.isfile(self.single_file_abs_path):
