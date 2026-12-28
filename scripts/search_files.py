@@ -695,6 +695,7 @@ class FileSeekerBase:
         self.copied = {}
         self._not_staged = set()
         self._folders_not_listed = 0
+        self._entries_not_read = 0
 
     def _say_not_staged(self, key, line):
         '''Log why a file of the evidence could not be read or written, and remember it.'''
@@ -709,9 +710,11 @@ class FileSeekerBase:
 
     @property
     def losses(self):
-        '''A sentence for each kind of loss: folders of the evidence that could not be listed, and
-        files that could not be read or written.'''
+        '''A sentence for each kind of loss: folders of the evidence that could not be listed, names
+        in a raw image behind which nothing could be read, so that no search finds them, and files
+        that could not be read or written.'''
         counts = (('Evidence folders that could not be listed', self._folders_not_listed),
+                  ('Evidence files or folders whose entry could not be read', self._entries_not_read),
                   ('Evidence files that could not be read or written', self.lost_files))
         return [f'{what}: {count:,}.' for what, count in counts if count]
 
@@ -2254,8 +2257,12 @@ class FileSeekerIva(FileSeekerBase):
         self.searched = self._inner.searched
         self.copied = self._inner.copied
         self._not_staged = self._inner._not_staged  # pylint: disable=protected-access
-        self._folders_not_listed = self._inner._folders_not_listed  # pylint: disable=protected-access
         self.file_infos = self._inner.file_infos
+
+    @property
+    def losses(self):
+        '''What the seeker that reads the export counted.'''
+        return self._inner.losses
 
     def search(self, filepattern, return_on_first_hit=False, force=False):
         found = list(self._inner.search(filepattern, force=force))
