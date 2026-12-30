@@ -19,6 +19,7 @@ from pathlib import Path
 from urllib.parse import quote
 import scripts.artifact_report as artifact_report
 from scripts.context import Context
+from scripts.utf16_halves import HALVES, storable
 
 # new location for modules imported for backward compatibility
 # existing functions that are moved should leave a commented out def line
@@ -223,6 +224,7 @@ def logfunc(message=""):
         log_text = GuiWindow.window_handle.nametowidget('logs_frame.log_text')
         sys.stdout.write = redirect_logs
 
+    message = storable(str(message))
     if OutputParameters.screen_output_file_path:
         _screen_log.write(OutputParameters.screen_output_file_path,
                           _html_log_line(message) + '<br>' + OutputParameters.nl)
@@ -262,7 +264,7 @@ def get_media_references_id(media_id, artifact_name, name):
     Returns:
         The media references ID.
     '''
-    return hashlib.sha1(f"{media_id}-{artifact_name}-{name}".encode()).hexdigest()
+    return hashlib.sha1(f"{media_id}-{artifact_name}-{name}".encode('utf-8', HALVES)).hexdigest()
 
 def set_media_references(media_ref_id, media_id, module_name, artifact_name, name):
     '''
@@ -487,6 +489,7 @@ def _check_in_media(media_id, source_path, is_embedded, name, media_data=None, c
         The media reference ID or None.
     '''
     output_params = Context.get_output_params()
+    name = storable(name)
 
     media_ref_id = get_media_references_id(media_id, Context.get_artifact_name(), name)
     if lava_get_media_references(media_ref_id):
@@ -618,7 +621,7 @@ def check_in_media(file_path, name="", converted_file_path=False, force_type=Non
             return None
         file_info = seeker.file_infos.get(extraction_path)
     if file_info:
-        media_id = hashlib.sha1(f"{file_info.source_path}".encode()).hexdigest()
+        media_id = hashlib.sha1(f"{file_info.source_path}".encode('utf-8', HALVES)).hexdigest()
         # Only the type sniffer reads media_data for a file on disk, and it looks at no more
         # than the first 8,192 bytes, so read just those instead of the whole file.
         file_data = get_signature_bytes(extraction_path)
@@ -1554,7 +1557,7 @@ def tsv(report_folder, data_headers, data_list, tsvname, source_file=None):  # p
     else:
         os.makedirs(tsv_report_folder)
     
-    with codecs.open(os.path.join(tsv_report_folder, tsvname + '.tsv'), 'a', 'utf-8-sig') as tsvfile:
+    with codecs.open(os.path.join(tsv_report_folder, tsvname + '.tsv'), 'a', 'utf-8-sig', HALVES) as tsvfile:
         tsv_writer = csv.writer(tsvfile, delimiter='\t')
         tsv_writer.writerow(data_headers)
         
@@ -1594,6 +1597,11 @@ def timeline(report_folder, tlactivity, data_list, data_headers):
         data_dict = dict(zip(data_headers, entry))
 
         data_str = json.dumps(data_dict)
+        if '\\ud' in data_str:
+            # an emoji or half of one, which json.dumps takes and the other outputs do not
+            shown = [storable(field) for field in entry]
+            if shown != entry:
+                entry, data_str = shown, json.dumps(dict(zip(data_headers, shown)))
         cursor.executemany(
             "INSERT INTO data VALUES(?,?,?)", [(str(entry[0]), tlactivity, data_str)])
 
@@ -1647,8 +1655,8 @@ def kmlgen(report_folder, kmlactivity, data_list, data_headers):
     kml = simplekml.Kml(open=1)    
     for row in data_list:
         modifiedDict = dict(zip(data_headers, row))
-        lon = modifiedDict['Longitude']
-        lat = modifiedDict['Latitude']
+        lon = storable(modifiedDict['Longitude'])
+        lat = storable(modifiedDict['Latitude'])
         times_header = "Timestamp"
         if _kml_has_point(lat, lon):
             pnt = kml.newpoint()
@@ -1659,6 +1667,7 @@ def kmlgen(report_folder, kmlactivity, data_list, data_headers):
                         times_header = key
                         times = value
                         break
+            times = storable(times)
             pnt.name = times
             pnt.description = f"{times_header}: {times} - {kmlactivity}"
             pnt.coords = [(lon, lat)]
@@ -1784,12 +1793,12 @@ def logdevinfo(message=""):
         line = f'<b>{_html_text(labelled.group(1))}</b>{_html_text(labelled.group(2))}'
     else:
         line = _html_text(message)
-    with open(OutputParameters.screen_output_file_path_devinfo, 'a', encoding='utf8') as b:
+    with open(OutputParameters.screen_output_file_path_devinfo, 'a', encoding='utf8', errors=HALVES) as b:
         b.write(line + '<br>' + OutputParameters.nl)
 
 
 def write_device_info():
-    with open(OutputParameters.screen_output_file_path_devinfo, 'a', encoding='utf8') as b:
+    with open(OutputParameters.screen_output_file_path_devinfo, 'a', encoding='utf8', errors=HALVES) as b:
         for category, values in identifiers.items():
             b.write('<b>--- <u>' + _html_text(category) + ' </u>---</b><br>' + OutputParameters.nl)
             b.write('<ul>' + OutputParameters.nl)
@@ -2185,7 +2194,8 @@ def usergen(report_folder, data_list_usernames):
         artifact = data_list_usernames[a][2]
         html_report = data_list_usernames[a][3]
         data = data_list_usernames[a][4]
-        cursor.execute("INSERT INTO data VALUES(?,?,?,?,?)", (user, app, artifact, html_report, data))
+        cursor.execute("INSERT INTO data VALUES(?,?,?,?,?)",
+                       [storable(value) for value in (user, app, artifact, html_report, data)])
         a += 1
     db.commit()
     db.close()
@@ -2223,7 +2233,8 @@ def ipgen(report_folder, data_list_ipaddress):
         artifact = data_list_ipaddress[a][2]
         html_report = data_list_ipaddress[a][3]
         data = data_list_ipaddress[a][4]
-        cursor.execute("INSERT INTO data VALUES(?,?,?,?,?)", (ip_address, app, artifact, html_report, data))
+        cursor.execute("INSERT INTO data VALUES(?,?,?,?,?)",
+                       [storable(value) for value in (ip_address, app, artifact, html_report, data)])
         a += 1
     db.commit()
     db.close()
