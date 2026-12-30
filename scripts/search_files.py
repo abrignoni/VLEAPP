@@ -2283,8 +2283,10 @@ class FileSeekerIva(FileSeekerBase):
                           and n.lower().endswith(('.img', '.bin', '.dd', '.raw'))]
                 image_path = None
                 if images:
-                    image_path = os.path.join(self._stage_dir,
-                                              os.path.basename(images[0]))
+                    # The name is the archive's: a drive letter in it would lead
+                    # out of the staging folder on Windows.
+                    image_path = os.path.join(self._stage_dir, sanitize_file_path(
+                        os.path.basename(images[0])))
                     logfunc(f'The export carries a raw image, {images[0]}; reading '
                             'the vehicle data from the image itself.')
                     with source.open(images[0]) as src, open(image_path, 'wb') as dst:

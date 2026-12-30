@@ -34,6 +34,7 @@ import json
 import os
 import shutil
 import sys
+import tempfile
 import zipfile
 
 SOURCE_FILES_MEMBER = "DCASourceFilesUpload.zip"
@@ -96,9 +97,11 @@ def unwrap(iva_path: str, out_dir: str, verify: bool = True) -> str:
             sys.exit("no inner .zip in this .iVa; nothing to unwrap")
         inner_name = inner_names[0]
 
-        inner_path = os.path.join(out_dir, os.path.basename(inner_name))
+        # Not the stored name: a drive letter in it would lead out of out_dir on Windows.
+        # A new name, because out_dir can already hold files and this one is removed below.
+        handle, inner_path = tempfile.mkstemp(prefix="inner-", suffix=".zip", dir=out_dir)
         print(f"\nlifting {inner_name} -> {inner_path}")
-        with outer.open(inner_name) as src, open(inner_path, "wb") as dst:
+        with outer.open(inner_name) as src, os.fdopen(handle, "wb") as dst:
             shutil.copyfileobj(src, dst, COPY_CHUNK)
 
     with zipfile.ZipFile(inner_path) as inner:
