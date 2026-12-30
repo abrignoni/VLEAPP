@@ -96,7 +96,8 @@ def unwrap(iva_path: str, out_dir: str, verify: bool = True) -> str:
             sys.exit("no inner .zip in this .iVa; nothing to unwrap")
         inner_name = inner_names[0]
 
-        inner_path = os.path.join(out_dir, os.path.basename(inner_name))
+        # Not the stored name: a drive letter in it would lead out of out_dir on Windows.
+        inner_path = os.path.join(out_dir, "inner.zip")
         print(f"\nlifting {inner_name} -> {inner_path}")
         with outer.open(inner_name) as src, open(inner_path, "wb") as dst:
             shutil.copyfileobj(src, dst, COPY_CHUNK)

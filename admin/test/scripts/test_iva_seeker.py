@@ -127,6 +127,28 @@ class IvaSeekerTest(unittest.TestCase):
             seeker.cleanup()
         self.assertFalse(os.path.exists(self.created[0]), 'cleanup removes the staging directory')
 
+    def test_a_stored_image_name_cannot_lead_out_of_the_staging_directory(self):
+        """basename() leaves a drive letter in the name, and joining it drops the folder on Windows."""
+        staged = []
+
+        def reader(image, _data_folder):
+            with open(image, 'rb') as handle:
+                staged.append((image, handle.read()))
+            return mock.MagicMock()
+
+        for stored, expected in (('D:x.img', 'D_x.img'), ('x.txt:y.img', 'x.txt_y.img'),
+                                 ('NUL.img', 'NUL_.img'), ('mmcblk0.img', 'mmcblk0.img')):
+            with self.subTest(stored=stored):
+                source = _zip_bytes({f'DiskImages/{stored}': b'image'})
+                inner = _zip_bytes({FileSeekerIva.SOURCE_FILES_MEMBER: source})
+                path = os.path.join(self.work, 'odd_name.iVa')
+                with open(path, 'wb') as handle:
+                    handle.write(_zip_bytes({'case.zip': inner}))
+                with mock.patch.object(raw_image, 'FileSeekerRaw', reader):
+                    seeker = FileSeekerIva(path, os.path.join(self.work, 'odd_name_data'))
+                shutil.rmtree(seeker._stage_dir)  # pylint: disable=protected-access
+                self.assertEqual(staged.pop(), (os.path.join(seeker._stage_dir, expected), b'image'))  # pylint: disable=protected-access
+
     def test_what_the_image_lost_is_passed_on(self):
         said = ['Evidence files or folders whose entry could not be read: 1.']
         with mock.patch.object(raw_image.FileSeekerRaw, 'losses', said):
